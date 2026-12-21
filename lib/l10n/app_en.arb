@@ -1,0 +1,1718 @@
+{
+  "@@locale": "en",
+  "appTitle": "AvanzarFIT",
+  "navHome": "Home",
+  "navRoutines": "Routines",
+  "navTimer": "Timer",
+  "navProgress": "Progress",
+  "navSettings": "Settings",
+  "comingSoon": "Coming soon",
+  "homeGreeting": "Hi",
+  "homeTodayTitle": "Today's routine",
+  "homeNoRoutineToday": "You don't have routines in your weekly plan yet.",
+  "homeLastWorkout": "Last workout",
+  "homeNoWorkouts": "You haven't logged any workouts yet.",
+  "homeFreeWorkout": "Free workout",
+  "homeQuickTimer": "Quick timer",
+  "routinesDescription": "Your routines will appear here. You'll be able to create, copy, assign them to weekdays, import and share them.",
+  "workoutTitle": "Workout",
+  "settingsAppearance": "Appearance",
+  "settingsLanguage": "Language",
+  "languageSystem": "System",
+  "languageEs": "Español",
+  "languageEn": "English",
+  "settingsTheme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsUnits": "Units",
+  "settingsWeightUnit": "Weight",
+  "settingsDistanceUnit": "Distance",
+  "unitKg": "kg",
+  "unitLb": "lb",
+  "unitKm": "km",
+  "unitMi": "mi",
+  "settingsData": "Data",
+  "settingsProfile": "Profile",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "copy": "Copy",
+  "archive": "Archive",
+  "discard": "Discard",
+  "discardChanges": "Discard changes?",
+  "saved": "Saved",
+  "requiredField": "Required field",
+  "invalidNumber": "Invalid number",
+  "notes": "Notes",
+  "date": "Date",
+  "profileTitle": "Profile",
+  "profileFirstName": "First name",
+  "profileLastName": "Last name",
+  "profileBirthDate": "Date of birth",
+  "profileAge": "{age} years old",
+  "profileHeight": "Height ({unit})",
+  "profileGoal": "Goal",
+  "goalMuscleGain": "Muscle gain",
+  "goalFatLoss": "Fat loss",
+  "goalDefinition": "Muscle definition",
+  "profileDisciplines": "Disciplines",
+  "profileHealthNote": "Date of birth, height and weight are stored only on this device. They only leave it if you export a backup.",
+  "profileSetUp": "Set up your profile",
+  "disciplineGym": "Gym",
+  "disciplineCalisthenics": "Calisthenics",
+  "disciplineRunning": "Running",
+  "disciplineCycling": "Cycling",
+  "bodyWeightTitle": "Body weight",
+  "bodyWeightAdd": "Log weight",
+  "bodyWeightField": "Weight ({unit})",
+  "bodyWeightEmpty": "You haven't logged your weight yet.",
+  "tabRoutines": "Routines",
+  "tabExercises": "Exercises",
+  "catalogSearch": "Search exercise (name or other name)",
+  "catalogAll": "All",
+  "catalogEmpty": "No exercises match this filter.",
+  "catalogCustom": "Custom",
+  "catalogNoGroup": "No muscle group",
+  "exerciseNew": "New exercise",
+  "exerciseEdit": "Edit exercise",
+  "exerciseBuiltin": "Built-in exercise. Its name and data can't be changed, but you can archive it to hide it.",
+  "exerciseName": "Name",
+  "exerciseDiscipline": "Discipline",
+  "exerciseMeasure": "How it's measured",
+  "measureWeightReps": "Weight and reps",
+  "measureBodyweightReps": "Bodyweight reps",
+  "measureHoldTime": "Hold time",
+  "measureDistanceTime": "Distance and time",
+  "exercisePrimaryGroup": "Primary muscle group",
+  "exerciseNewGroup": "New muscle group",
+  "exerciseGroupName": "Group name",
+  "exerciseUsesBodyweight": "Add body weight to volume",
+  "exerciseArchived": "Exercise archived",
+  "routineNew": "New routine",
+  "routineEdit": "Edit routine",
+  "routineName": "Routine name",
+  "routinesEmpty": "You don't have routines yet. Create the first one with the + button.",
+  "routineExerciseCount": "{count, plural, =0{No exercises} =1{1 exercise} other{{count} exercises}}",
+  "routineCopyName": "{name} (copy)",
+  "routineArchiveConfirm": "Archive \"{name}\"? It leaves the list and the weekly plan; history is kept.",
+  "routineItemsEmpty": "Add exercises with the button below.",
+  "routineAddExercise": "Add exercise",
+  "routinePickExercise": "Choose exercise",
+  "targetSets": "Sets",
+  "targetRepsMin": "Min reps",
+  "targetRepsMax": "Max reps",
+  "targetWeight": "Weight ({unit})",
+  "targetExtraWeight": "Added weight ({unit})",
+  "targetHold": "Time (s)",
+  "targetDistance": "Distance ({unit})",
+  "targetDuration": "Duration (min)",
+  "targetRest": "Rest (s)",
+  "restShort": "rest {seconds} s",
+  "weekdayShort1": "M",
+  "weekdayShort2": "T",
+  "weekdayShort3": "W",
+  "weekdayShort4": "T",
+  "weekdayShort5": "F",
+  "weekdayShort6": "S",
+  "weekdayShort7": "S",
+  "weekday1": "Monday",
+  "weekday2": "Tuesday",
+  "weekday3": "Wednesday",
+  "weekday4": "Thursday",
+  "weekday5": "Friday",
+  "weekday6": "Saturday",
+  "weekday7": "Sunday",
+  "homeGreetingName": "Hi, {name}",
+  "homeStart": "Start workout",
+  "homeCreateRoutine": "Create routine",
+  "timerTitle": "Timer",
+  "tabSchedule": "Schedule",
+  "splitNew": "New split",
+  "splitEdit": "Edit split",
+  "splitName": "Split name",
+  "splitType": "Split type",
+  "splitTypePpl": "Push-Pull-Legs (PPL)",
+  "splitTypeUpperLower": "Upper-Lower",
+  "splitTypeFullBody": "Full Body",
+  "splitTypeBroSplit": "Weider / Bro Split",
+  "splitTypeHybrid": "Hybrid",
+  "splitRoutines": "Split routines (in rotation order)",
+  "splitRoutinesEmpty": "This split has no routines yet.",
+  "splitSuggestTitle": "Suggested routines for this type",
+  "splitSuggestCreate": "Create these empty routines",
+  "splitAddRoutine": "Add existing routine",
+  "splitNewRoutine": "Create new routine",
+  "splitArchiveConfirm": "Archive the split \"{name}\"? Its routines are kept, without a split.",
+  "splitNone": "No split",
+  "routineSplit": "Split",
+  "routinesNewWhat": "What do you want to create?",
+  "routineNewHint": "One training session, e.g. Upper A.",
+  "splitNewHint": "A group of rotating routines, e.g. Upper-Lower.",
+  "scheduleActiveSplit": "Active split",
+  "scheduleActiveSplitHint": "If a day has no scheduled routine, Home suggests the next routine of this split.",
+  "scheduleDays": "Days (optional)",
+  "scheduleDaysHint": "Assign a routine to any days you want. Days without one use the active split's rotation.",
+  "scheduleNoRoutine": "Not scheduled",
+  "scheduleNeedsRoutines": "First create routines in the Routines tab.",
+  "homeSuggested": "Suggested: next in {split}",
+  "homeScheduled": "Scheduled for today",
+  "homeChooseRoutine": "Choose another routine",
+  "homeChooseTitle": "What are you training?",
+  "workoutFree": "Free workout",
+  "workoutFinish": "Finish",
+  "workoutFinishTitle": "Finish workout",
+  "workoutUnmarked": "There are {count} unmarked sets.",
+  "workoutUnmarkedKeep": "Mark them as done",
+  "workoutUnmarkedDrop": "Discard them",
+  "workoutSaved": "Workout saved",
+  "workoutDiscard": "Discard workout",
+  "workoutDiscardConfirm": "Discard this workout? Everything logged will be deleted.",
+  "workoutDelete": "Delete session",
+  "workoutDeleteConfirm": "Delete this session from history? This cannot be undone.",
+  "workoutEmpty": "Add the first exercise with the button below.",
+  "workoutAddExercise": "Add exercise",
+  "workoutAddSet": "Add set",
+  "workoutAddSegment": "Add segment",
+  "workoutSet": "Set",
+  "workoutPrevious": "Previous",
+  "workoutReps": "Reps",
+  "workoutSeconds": "Sec.",
+  "workoutWarmupShort": "W",
+  "workoutWarmup": "Warm-up set",
+  "workoutDeleteSet": "Delete set",
+  "workoutTarget": "Target: {summary}",
+  "workoutRemoveExercise": "Remove exercise",
+  "workoutMoveUp": "Move up",
+  "workoutMoveDown": "Move down",
+  "workoutRest": "Rest",
+  "workoutRestSkip": "Skip",
+  "workoutRestDone": "Next set!",
+  "workoutDateTime": "Date and time",
+  "workoutStart": "Start",
+  "workoutDurationMin": "Duration (min)",
+  "workoutSegment": "Segment",
+  "workoutDistance": "Distance ({unit})",
+  "workoutTime": "Time (mm:ss)",
+  "workoutPace": "Pace",
+  "workoutInvalidTime": "Use minutes:seconds, e.g. 5:30",
+  "workoutActiveTitle": "Workout in progress",
+  "workoutContinue": "Continue",
+  "workoutActiveExists": "You have a workout in progress. What do you want to do?",
+  "workoutDiscardAndStart": "Discard it and start",
+  "workoutLogPast": "Log a past workout",
+  "workoutLogPastRoutine": "Which routine?",
+  "historyTitle": "History",
+  "historyEmpty": "No workouts logged yet.",
+  "historySeeAll": "See history",
+  "summaryExercises": "{count, plural, =1{1 exercise} other{{count} exercises}}",
+  "summarySets": "{count, plural, =1{1 set} other{{count} sets}}",
+  "summaryVolume": "Volume {value}",
+  "summaryMinutes": "{count} min",
+  "methodTabata": "Tabata",
+  "methodHiit": "Tabata HIIT",
+  "methodEmom": "EMOM",
+  "methodEtot": "ETOT",
+  "methodAmrap": "AMRAP",
+  "methodAfap": "AFAP / For Time",
+  "methodChipper": "Chipper",
+  "methodDeathBy": "Death By",
+  "methodCircuit": "Circuit",
+  "methodTabataHint": "20 s work, 10 s rest, 8 rounds.",
+  "methodHiitHint": "Work and rest in rounds. Starts with classic Tabata: 20 s work, 10 s rest, 8 rounds; adjust it as you like.",
+  "methodEmomHint": "Every minute do the block and rest the remainder.",
+  "methodEtotHint": "Like EMOM, in 30-second windows.",
+  "methodAmrapHint": "As many rounds as possible in a fixed time.",
+  "methodAfapHint": "As fast as possible; the clock counts up.",
+  "methodChipperHint": "A list of exercises in order, for time.",
+  "methodDeathByHint": "One more rep each minute, until you can't.",
+  "methodCircuitHint": "Stations with work and rest, in rounds.",
+  "timerMethodologies": "Methodologies",
+  "timerSaved": "Saved",
+  "timerSetup": "Set up",
+  "timerPrepare": "Get ready",
+  "timerWork": "Work",
+  "timerRest": "Rest",
+  "timerRestStations": "Rest between stations",
+  "timerRounds": "Rounds",
+  "timerLaps": "Laps",
+  "timerCycles": "Blocks",
+  "timerCycleRest": "Rest between blocks",
+  "timerLapRest": "Rest between laps",
+  "timerInterval": "Window",
+  "timerMinutes": "Minutes",
+  "timerMaxMinutes": "Maximum minutes",
+  "timerStartReps": "Reps in the first minute",
+  "timerRepsIncrement": "Reps added each minute",
+  "timerDurationMin": "Duration",
+  "timerCapMin": "Time cap (empty = no cap)",
+  "timerTotal": "Total time: {time}",
+  "timerOpenEnded": "Ends when you mark it",
+  "timerExercises": "Exercises (optional)",
+  "timerExercisesHint": "They are logged as sets when you save the workout.",
+  "timerAddExercise": "Add exercise",
+  "timerExerciseReps": "Reps",
+  "timerExerciseWeight": "Weight or extra load ({unit})",
+  "timerStart": "Start",
+  "timerSavePreset": "Save setup",
+  "timerPresetName": "Name",
+  "timerPresetSaved": "Setup saved",
+  "timerPresetDeleteConfirm": "Delete the setup \"{name}\"?",
+  "phasePrepare": "Get ready",
+  "phaseWork": "Work",
+  "phaseRest": "Rest",
+  "phaseCycleRest": "Long rest",
+  "phaseDone": "Done!",
+  "phasePaused": "Paused",
+  "timerRoundOf": "Round {round} / {total}",
+  "timerMinuteOf": "Minute {round} / {total}",
+  "timerBlockOf": "Block {cycle} / {total}",
+  "timerNext": "Next: {what}",
+  "timerRepsCount": "{count} reps",
+  "timerPause": "Pause",
+  "timerResume": "Resume",
+  "timerSkip": "Skip phase",
+  "timerStop": "Stop",
+  "timerStopConfirm": "Stop the timer? What you did so far can be saved.",
+  "timerAddRound": "+1 round",
+  "timerRoundsDone": "{count, plural, =1{1 round} other{{count} rounds}}",
+  "timerFinished": "I'm done",
+  "timerNextExercise": "Next exercise",
+  "timerFailed": "I couldn't finish",
+  "timerResultTime": "Time: {time}",
+  "timerResultMinutes": "{count, plural, =1{1 minute completed} other{{count} minutes completed}}",
+  "timerSaveSession": "Save workout",
+  "timerDiscard": "Discard",
+  "progressTabExercises": "Exercises",
+  "progressTabSessions": "Sessions",
+  "progressTabBody": "Body",
+  "progressEmpty": "Once you finish workouts, your progress will show here.",
+  "progressSessionsCount": "{count, plural, =1{1 session} other{{count} sessions}} · last: {date}",
+  "progressPickExercise": "Pick an exercise to see its progress.",
+  "metricWeight": "Load",
+  "metricExtraWeight": "Extra load",
+  "metricReps": "Reps",
+  "metricVolume": "Volume",
+  "metricOneRm": "1RM",
+  "metricHold": "Time",
+  "metricDistance": "Distance",
+  "metricPace": "Pace",
+  "metricDuration": "Duration",
+  "metricSets": "Sets",
+  "metricBodyWeight": "Weight",
+  "range1m": "1 month",
+  "range3m": "3 months",
+  "range6m": "6 months",
+  "range1y": "1 year",
+  "rangeAll": "All",
+  "chartNoData": "No data in this period.",
+  "compareTitle": "Comparison with your last session",
+  "compareTitleBody": "Comparison with your latest entry",
+  "compareLatest": "Latest: {date}",
+  "compareWeek": "vs 1 week",
+  "compareFortnight": "vs 15 days",
+  "compareMonth": "vs 1 month",
+  "compareQuarter": "vs 3 months",
+  "compareHalf": "vs 6 months",
+  "compareYear": "vs 1 year",
+  "compareNone": "No session",
+  "compareNeedTwo": "You need at least two sessions to compare.",
+  "recordsTitle": "Records",
+  "recordHint": "1RM is estimated with the Epley formula.",
+  "progressRecentSessions": "Sessions",
+  "progressAllRoutines": "All sessions",
+  "progressFreeOnly": "Free workouts",
+  "bodyAdd": "Log weight",
+  "bodyEmpty": "You haven't logged your body weight yet.",
+  "bodyLatest": "Current: {value}",
+  "backupExport": "Export backup",
+  "backupExportHint": "All your data and photos in a ZIP file.",
+  "backupImport": "Import backup",
+  "backupImportHint": "From another device or an earlier backup.",
+  "backupSaved": "Backup saved.",
+  "fileSavedAt": "Saved to {path}",
+  "backupImportTitle": "Import backup",
+  "backupContents": "Backup from {date}",
+  "backupContentsUnknownDate": "Backup",
+  "backupCounts": "{sessions} sessions · {routines} routines · {exercises} custom exercises · {weights} weight entries",
+  "backupHowTitle": "How do you want to import it?",
+  "backupMerge": "Merge",
+  "backupMergeHint": "Adds what you don't have. If something exists on both sides, the most recently modified version is kept.",
+  "backupReplace": "Replace",
+  "backupReplaceHint": "Deletes this device's data and keeps only the backup's.",
+  "backupReplaceConfirm": "All workouts, routines, custom exercises and weight entries on this device will be deleted and replaced with the backup's. This can't be undone. Continue?",
+  "backupReplaceTip": "If you're not sure, export a backup of what you have first.",
+  "backupImported": "Backup imported.",
+  "fileErrorNotJson": "The file isn't valid JSON.",
+  "fileErrorWrongFormatBackup": "The file isn't an AvanzarFIT backup.",
+  "fileErrorWrongFormatRoutines": "The file isn't a shared AvanzarFIT routine.",
+  "fileErrorNewer": "The file comes from a newer AvanzarFIT version. Update the app to import it.",
+  "fileErrorCorrupt": "The file is damaged or incomplete. Nothing was changed.",
+  "fileErrorOpen": "Couldn't open the file picker.",
+  "fileErrorSave": "Couldn't save the file.",
+  "share": "Share",
+  "routineShared": "Routine ready to share.",
+  "splitShare": "Share split",
+  "routinesImport": "Import routines",
+  "routinesImportTitle": "Import routines",
+  "routinesImportSplit": "Split: {name} ({type})",
+  "routinesImportRoutines": "Routines: {names}",
+  "routinesImportNewExercises": "New exercises to add to your catalog: {names}",
+  "routinesImportNote": "They're created as new copies; your routines and schedule don't change.",
+  "routinesImportAction": "Import",
+  "routinesImported": "{count, plural, =1{1 routine imported.} other{{count} routines imported.}}",
+  "profileSaved": "Profile saved",
+  "photoTake": "Take photo",
+  "photoChoose": "Choose image",
+  "photoRemove": "Remove photo",
+  "photoChange": "Change photo",
+  "photoSwitchCamera": "Switch camera",
+  "photoCapture": "Capture",
+  "photoCameraError": "Couldn't use this device's camera.",
+  "photoError": "Couldn't open the image.",
+  "photoProcessing": "Processing photo…",
+  "progressPhotosTitle": "Progress photos",
+  "progressPhotosHint": "A full-body front and side photo, dated, to see your progress.",
+  "progressPhotosAdd": "Add",
+  "progressPhotosEmpty": "You have no progress photos yet.",
+  "progressPhotosSeeAll": "See all",
+  "progressPhotoNew": "New photos",
+  "progressPhotoEdit": "Edit photos",
+  "photoFront": "Front",
+  "photoSide": "Side",
+  "progressPhotoNeedOne": "Add at least one photo.",
+  "progressPhotoDeleteConfirm": "Delete this day's photos? This can't be undone.",
+  "progressPhotosCompare": "Compare",
+  "progressPhotosCompareHint": "Tap two dates to compare them.",
+  "progressPhotosCompareTitle": "Compare photos",
+  "progressPhotoTip": "Tip: use the same place, light, distance and pose for every photo.",
+  "progressPhotoNoPhoto": "No photo",
+  "progressPhotoDaysApart": "{days, plural, =0{Same day} =1{1 day apart} other{{days} days apart}}",
+  "backupPhotoCount": "{count, plural, =0{No photos} =1{1 photo} other{{count} photos}}",
+  "routineSplitTitle": "Split (optional)",
+  "splitVariant": "How is it organized?",
+  "splitVariantFree": "Free (you define the routines)",
+  "routineSplitSlot": "Which routine of the split is this?",
+  "routineSplitNewHint": "The split is created when you save. When you create its other routines, they'll show up here as suggestions.",
+  "exerciseAliases": "Other names (optional)",
+  "exerciseAliasesHint": "Comma-separated, e.g. Dips, Bar dips",
+  "exerciseAlsoKnownAs": "Also known as: {names}",
+  "timerFinalRest": "Final rest",
+  "timerFinalRestHint": "Done at the end, before the next part.",
+  "phaseFinalRest": "Final rest",
+  "timerPartOf": "Part {n} / {total}",
+  "@timerPartOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "timerChainTitle": "Chain",
+  "timerChainHint": "When this part and its final rest end, the next one starts by itself. Each part has its own methodology, exercises or routine and final rest.",
+  "timerChainAdd": "Add another part",
+  "timerChainChoose": "Which methodology comes next?",
+  "timerPartDone": "Done",
+  "timerUseRoutine": "Use a routine",
+  "timerRoutineLoaded": "Routine: {name}",
+  "@timerRoutineLoaded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timerNoRoutines": "You have no routines yet.",
+  "timerReviewTitle": "How much did you do?",
+  "timerReviewHint": "Check the reps and weight of each exercise before saving.",
+  "timerChainSummary": "Chain: {names}",
+  "@timerChainSummary": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "timerNewConfig": "New setup",
+  "settingsAbout": "About",
+  "aboutDeveloper": "Developer",
+  "aboutEmail": "Email",
+  "aboutLocation": "Location",
+  "aboutRepository": "GitHub repository",
+  "aboutVersion": "Version",
+  "aboutVersionDate": "Version date",
+  "aboutCopy": "Copy",
+  "aboutLicenses": "Open source licenses",
+  "aboutCopied": "Copied: {text}",
+  "@aboutCopied": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersionLine": "Version {version} · {date}",
+  "@aboutVersionLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restPickTitle": "Rest between sets",
+  "restCustom": "Other time",
+  "unitSeconds": "sec",
+  "unitMinutes": "min",
+  "restNone": "No rest",
+  "ok": "OK",
+  "restConfigure": "Set rest",
+  "restOf": "Rest: {time}",
+  "@restOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutRestNow": "Rest",
+  "workoutRestStart": "Rest {time}",
+  "@workoutRestStart": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "routineStartQuestion": "Do you want to start the workout?",
+  "routineStart": "Start",
+  "workoutLastTime": "Last time ({date}): {sets}",
+  "@workoutLastTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutExerciseHistory": "Exercise history",
+  "workoutFirstTime": "First time doing this exercise",
+  "timerStopwatch": "Stopwatch",
+  "timerStopwatchHint": "Counts up, with laps.",
+  "timerRestQuick": "Rest",
+  "timerRestQuickHint": "Countdown to rest; it sounds when it ends.",
+  "swStart": "Start",
+  "swLap": "Lap",
+  "swReset": "Reset",
+  "swLapN": "Lap {n}",
+  "@swLapN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "restqChoose": "How long will you rest?",
+  "restqStart": "Start",
+  "restqDone": "Back to work!",
+  "restqRepeat": "Repeat {time}",
+  "@restqRepeat": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "restqOther": "Other time",
+  "restqAdd30": "+30 s",
+  "profileSex": "Sex",
+  "profileSexHint": "Optional. The calorie calculator uses it.",
+  "sexMale": "Male",
+  "sexFemale": "Female",
+  "toolsTitle": "Tools",
+  "toolsHint": "Calculators and helpers for your training.",
+  "toolEnergy": "Calories and protein",
+  "toolEnergyHint": "How much to eat for your goal and how much protein you need.",
+  "energyYourData": "Your data",
+  "energyUseProfile": "Use profile data",
+  "energyAge": "Age (years)",
+  "energyHeight": "Height (cm)",
+  "energyWeight": "Weight (kg)",
+  "energyFat": "Body fat % (optional)",
+  "energyActivity": "Activity",
+  "energyFormula": "Formula",
+  "energyGoal": "Goal",
+  "energyProtein": "Protein by activity",
+  "energyVegetarian": "Vegetarian diet",
+  "energyMeals": "Meals a day",
+  "energyActivity0": "Sedentary",
+  "energyActivity1": "Light activity",
+  "energyActivity2": "Moderate activity",
+  "energyActivity3": "Intense activity",
+  "energyActivity4": "Very intense activity",
+  "energyActivityHint0": "little or no exercise, desk job",
+  "energyActivityHint1": "light exercise 1 to 3 days a week",
+  "energyActivityHint2": "moderate exercise 3 to 5 days a week",
+  "energyActivityHint3": "intense exercise 6 or 7 days a week",
+  "energyActivityHint4": "very intense exercise, or physical work plus daily training",
+  "energyFormula0": "Mifflin-St Jeor (1990)",
+  "energyFormula1": "Harris-Benedict revised (1984)",
+  "energyFormula2": "Harris-Benedict original (1918)",
+  "energyFormula3": "Katch-McArdle (uses body fat %)",
+  "energyGoal0": "Maintain weight",
+  "energyGoal1": "Lose 0.25 kg per week",
+  "energyGoal2": "Lose 0.5 kg per week",
+  "energyGoal3": "Lose 1 kg per week",
+  "energyGoal4": "Gain muscle (5 % surplus)",
+  "energyGoal5": "Gain muscle (10 % surplus)",
+  "energyProtein0": "Little physical activity",
+  "energyProtein1": "Aerobic or endurance exercise",
+  "energyProtein2": "Strength training, to gain muscle",
+  "energyProtein3": "Fat loss with strength training",
+  "energyProtein4": "Older adult (65 or over)",
+  "energyErrorAge": "Age must be between 15 and 100: the formulas are for adults and older teenagers.",
+  "energyErrorHeight": "Height must be between 120 and 230 cm.",
+  "energyErrorWeight": "Weight must be between 30 and 300 kg.",
+  "energyErrorFat": "The Katch-McArdle formula needs the body fat % (between 3 and 70).",
+  "energyKcalDay": "kcal a day",
+  "energyProteinDay": "g of protein a day",
+  "energyBmr": "Basal metabolic rate: {bmr} kcal/day",
+  "@energyBmr": {
+    "placeholders": {
+      "bmr": {
+        "type": "String"
+      }
+    }
+  },
+  "energyTdee": "Daily expenditure: {tdee} kcal/day (× {factor})",
+  "@energyTdee": {
+    "placeholders": {
+      "tdee": {
+        "type": "String"
+      },
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "energyBmi": "Body mass index: {bmi} kg/m²",
+  "@energyBmi": {
+    "placeholders": {
+      "bmi": {
+        "type": "String"
+      }
+    }
+  },
+  "energyFor": "For \"{goal}\"",
+  "@energyFor": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "energyRaised": "The minimum of {kcal} kcal is used: eating less is not advisable without professional supervision.",
+  "@energyRaised": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "energyProteinLine": "Protein: {low} to {high} g a day ({gLow} to {gHigh} g/kg), about {perMeal} g in each of {meals} meals",
+  "@energyProteinLine": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      },
+      "gLow": {
+        "type": "String"
+      },
+      "gHigh": {
+        "type": "String"
+      },
+      "perMeal": {
+        "type": "String"
+      },
+      "meals": {
+        "type": "int"
+      }
+    }
+  },
+  "energyReference": "With a BMI of 30 or more the reference weight is used: {kg} kg.",
+  "@energyReference": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "energySplit": "Split",
+  "energyProteinMacro": "Protein",
+  "energyFatMacro": "Fat",
+  "energyCarbMacro": "Carbohydrates",
+  "energyGoalsTable": "All goals",
+  "energyColKcal": "kcal/day",
+  "energyColDiff": "Difference",
+  "energyColRate": "kg/week",
+  "energyNoteBelowMin": "below the minimum",
+  "energyNoteOver1": "over 1 % of weight",
+  "energyDisclaimer": "These are estimates for healthy adults: real expenditure can differ by 10 % or more. Check your weight over 2 to 4 weeks and adjust. Not a substitute for a doctor's or dietitian's advice (pregnancy, breastfeeding, diabetes, kidney disease...).",
+  "timeUnitSwitch": "Switch between seconds and minutes",
+  "splitVariantCustom": "Custom",
+  "splitVariantCustomHint": "Type the names of your routines",
+  "splitVariantCustomNames": "Routine names, separated by commas",
+  "splitVariantCustomExample": "E.g.: Chest-Back, Legs, Shoulders-Arms",
+  "splitVariantCount": "{count, plural, =1{1 routine} other{{count} routines}}",
+  "@splitVariantCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTabMuscles": "Sets",
+  "musclesThisWeek": "This week",
+  "musclesWeek": "Week",
+  "musclesPrevWeek": "Previous week",
+  "musclesNextWeek": "Next week",
+  "musclesRange": "Reference: {min} to {max} sets per week",
+  "@musclesRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesHowCounted": "Each set adds 1 to the main muscle and 0.5 to the secondary ones. Warm-ups don't count.",
+  "musclesEmpty": "No sets logged this week.",
+  "musclesSummary": "{optimal} of {total} groups in range",
+  "@musclesSummary": {
+    "placeholders": {
+      "optimal": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesMissing": "No sets this week",
+  "musclesOptimal": "Optimal",
+  "musclesLow": "Low",
+  "musclesHigh": "High",
+  "musclesPrevious": "Previous week: {sets}",
+  "@musclesPrevious": {
+    "placeholders": {
+      "sets": {
+        "type": "String"
+      }
+    }
+  },
+  "musclesRangeTitle": "Reference range",
+  "musclesRangeHint": "Sets per muscle group per week. 12 to 20 is the most common reference; beginners progress with fewer too.",
+  "musclesRangeMin": "Minimum",
+  "musclesRangeMax": "Maximum",
+  "musclesRangeReset": "12 to 20",
+  "musclesRangeError": "The minimum must be at least 1 and not above the maximum (up to 60).",
+  "range1w": "1 week",
+  "range15d": "15 days",
+  "rangeCustom": "Custom",
+  "toolOneRm": "1RM calculator",
+  "toolOneRmHint": "Estimate your one-rep max with Epley, Brzycki and Lander.",
+  "oneRmYourSet": "Your set",
+  "oneRmWeight": "Weight lifted",
+  "oneRmReps": "Reps",
+  "oneRmUseBest": "Use my best set",
+  "oneRmFrom": "Best set of {exercise} ({date})",
+  "@oneRmFrom": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "oneRmNoSets": "No weighted sets of 1 to 12 reps logged for {exercise}.",
+  "@oneRmNoSets": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "oneRmErrorWeight": "Enter the weight you lifted.",
+  "oneRmErrorReps": "Reps must be between 1 and {max}: with more, the estimate isn't reliable.",
+  "@oneRmErrorReps": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "oneRmEstimated": "Estimated 1RM",
+  "oneRmAverageHint": "Average of the three formulas",
+  "oneRmLessPrecise": "With more than {reps} reps the estimate is less precise.",
+  "@oneRmLessPrecise": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "oneRmTable": "Percentages of your 1RM",
+  "oneRmTableHint": "Weight rounded to {step} {unit} and approximate reps.",
+  "@oneRmTableHint": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "oneRmColWeight": "Weight",
+  "oneRmColReps": "Reps",
+  "oneRmDisclaimer": "This is an estimate: the formulas lose precision with high reps and vary by person and exercise. To test a real 1RM, warm up well and train with a spotter or safety bars.",
+  "introTagline": "Train · Track · Progress",
+  "introCopyright": "© 2027 JLMLSoft · All rights reserved.",
+  "toolBilbo": "Bilbo method",
+  "toolBilboHint": "One explosive set per session that goes up in weight. Track your cycles and progress.",
+  "bilboWhatIs": "What is the Bilbo method?",
+  "bilboWhatIsHint": "How it works, how to progress and precautions.",
+  "bilboPlans": "Your plans",
+  "bilboNoPlans": "No plans yet. Create one for the exercise you want to progress, for example the bench press.",
+  "bilboNewPlan": "New plan",
+  "bilboCycleN": "Cycle {n}",
+  "@bilboCycleN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboNext": "Next set: {weight}",
+  "@bilboNext": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "bilboCycleEnded": "Cycle finished",
+  "bilboExercise": "Exercise",
+  "bilboChooseExercise": "Choose exercise",
+  "bilboStartWeight": "Starting weight",
+  "bilboIncrement": "Increase per session",
+  "bilboMinReps": "Minimum reps",
+  "bilboSuggested": "Suggested: {weight} (50 % of your estimated 1RM of {oneRm})",
+  "@bilboSuggested": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "oneRm": {
+        "type": "String"
+      }
+    }
+  },
+  "bilboNoOneRm": "No logged sets for this exercise: enter a weight you can do about 25 to 35 fast reps with.",
+  "bilboCreate": "Create plan",
+  "bilboErrorExercise": "Choose an exercise.",
+  "bilboErrorWeight": "Enter a weight above 0.",
+  "bilboErrorReps": "The minimum must be between 5 and 50.",
+  "bilboToday": "Today",
+  "bilboTodayHint": "A single set, as fast as possible. Don't go to failure: keep 1 to 3 reps in reserve.",
+  "bilboRegister": "Log set",
+  "bilboRepsDone": "Reps done",
+  "bilboWeightUsed": "Weight used",
+  "bilboTooSoon": "You trained this exercise {hours} h ago. The method asks for at least 48 h of rest for the same muscle.",
+  "@bilboTooSoon": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboEndedTitle": "Cycle {n} finished",
+  "@bilboEndedTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboEndedBody": "You did {reps} reps, below the minimum of {min}. This cycle had {sessions} sessions and you reached {best} with the minimum.",
+  "@bilboEndedBody": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      },
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "bilboEndedNoBest": "You did {reps} reps, below the minimum of {min}.",
+  "@bilboEndedNoBest": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboStartNext": "Start cycle {n}",
+  "@bilboStartNext": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboStartNextHint": "Jesús Varela suggests starting the next cycle with the same starting weight. You can change it.",
+  "bilboChart": "Weight of each set",
+  "bilboChartHint": "Each cycle has its own color.",
+  "bilboCycles": "Cycles",
+  "bilboCycleSummary": "{sessions} sessions · from {start} to {last} · started with {reps} reps",
+  "@bilboCycleSummary": {
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      },
+      "start": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboCycleBest": "Best weight with the minimum: {weight}",
+  "@bilboCycleBest": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "bilboSets": "Logged sets",
+  "bilboSetLine": "{weight} × {reps} reps",
+  "@bilboSetLine": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboDeleteSet": "Delete set",
+  "bilboDeleteSetConfirm": "Delete this set? The plan is recalculated without it.",
+  "bilboSettings": "Plan settings",
+  "bilboArchive": "Archive plan",
+  "bilboArchiveConfirm": "Archive this plan? It won't appear in the list anymore.",
+  "bilboSuggestedRoutine": "Create suggested routine",
+  "bilboRoutineName": "Bilbo · {exercise}",
+  "@bilboRoutineName": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "bilboRoutineBilboNote": "Bilbo set: just one, explosive, not to failure (1 to 3 in reserve). The weight is shown in Tools → Bilbo method.",
+  "bilboRoutineWorkNote": "Hypertrophy work after the Bilbo set: 8 to 12 reps with your usual weight.",
+  "bilboRoutineCreated": "Routine created in Routines.",
+  "bilboInfo1Title": "What it is",
+  "bilboInfo1Body": "The Bilbo method was created by Jesús Varela, a bench press champion. At the start of the exercise you do a single set with a light weight, about 50 % of your max (1RM), as fast as possible: between 15 and 50 reps, in about 30 to 45 seconds. Each session you add a little weight. Over time that one set builds strength and muscle with less load on the joints.",
+  "bilboInfo2Title": "How to progress",
+  "bilboInfo2Body": "1. Start with about 50 % of your 1RM: usually 25 to 35 reps.\n2. Each session add weight (2.5 kg is typical) and repeat the explosive set.\n3. Reps will go down. While you get 15 or more, keep adding.\n4. When you can't reach 15, the cycle ends.",
+  "bilboInfo3Title": "Cycles",
+  "bilboInfo3Body": "When a cycle ends, start another. Jesús Varela suggests going back to the same starting weight as the first cycle: since you're stronger, you'll do more reps and get further. After a couple of cycles you can do a strength phase or test your 1RM.",
+  "bilboInfo4Title": "The rest of the session",
+  "bilboInfo4Body": "After the Bilbo set, continue your normal training: 5 to 10 sets per muscle of 8 to 12 reps. Do the Bilbo set about twice a week and leave at least 48 hours before training the same muscle again. It works best if you eat slightly above your expenditure.",
+  "bilboInfo5Title": "Exercises",
+  "bilboInfo5Body": "It was born on the bench press, but it works with exercises you can do explosively and safely: squat, overhead press, dips, pull-ups and machines.",
+  "bilboInfo6Title": "Precautions",
+  "bilboInfo6Body": "• Warm up well before the set.\n• Don't go to failure: keep 1 to 3 reps in reserve.\n• Technique comes before speed.\n• If you have an injury or pain, see a professional.",
+  "bilboInfo7Title": "What the science says",
+  "bilboInfo7Body": "A 2025 study in Applied Sciences (MDPI) compared, in powerlifters, light initial sets of many reps with traditional heavy bench press training and found similar gains in strength and muscle size. It doesn't test the Bilbo protocol exactly, but it supports the idea.",
+  "bilboInfoApp": "How to use it in AvanzarFIT",
+  "bilboInfoAppBody": "Create a plan for an exercise: the app suggests the starting weight from your estimated 1RM. Each time you train, log the reps of your Bilbo set and the app tells you the next weight. When the cycle ends you'll see its summary and can start the next one. \"Create suggested routine\" builds a routine with the Bilbo set and the 8 to 12 rep work.",
+  "bilboSources": "Sources: BilboTeam (Jesús Varela's site), interview in Mundo Entrenamiento and the MDPI Applied Sciences study (2025).",
+  "progressGroupByMuscle": "Muscle group",
+  "progressGroupByRoutine": "Routine",
+  "progressGroupOther": "Other",
+  "progressGroupNoRoutine": "No routine",
+  "progressInRoutines": "Routines: {names}",
+  "@progressInRoutines": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutDuration": "Duration {time}",
+  "@workoutDuration": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "toolReport": "Progress report",
+  "toolReportHint": "Your summary by week, month, year or any dates. Export it as an image or Excel.",
+  "reportFull": "Full report",
+  "reportCard": "Card",
+  "reportExportImage": "Export image",
+  "reportExportExcel": "Export Excel",
+  "reportSaved": "Report saved.",
+  "reportEmpty": "No finished workouts in this period.",
+  "reportOf": "Report · {period}",
+  "@reportOf": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAge": "{years} years",
+  "@reportAge": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "reportGoal": "Goal: {goal}",
+  "@reportGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reportSummary": "Summary",
+  "reportSessions": "sessions",
+  "reportDuration": "total time",
+  "reportSets": "sets",
+  "reportVolume": "volume ({unit})",
+  "@reportVolume": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTraining": "training",
+  "reportVsPrevious": "{change} vs previous period",
+  "@reportVsPrevious": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reportMuscles": "Sets per muscle group (weekly average · target {min}–{max})",
+  "@reportMuscles": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reportNoMuscles": "No sets logged per muscle group.",
+  "reportImproved": "You improved",
+  "reportWorsened": "You dropped",
+  "reportStable": "No change",
+  "reportExercise": "Exercise",
+  "reportBefore": "Before",
+  "reportNow": "Now",
+  "reportChange": "Change",
+  "reportNoChanges": "No exercises to compare with the previous period.",
+  "reportCompareHint": "Best mark of each exercise vs the previous period of the same length (estimated 1RM, reps, time or pace).",
+  "reportGenerated": "Generated on {date}",
+  "@reportGenerated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTopGains": "Top gains",
+  "reportMuscleGroups": "Muscle groups",
+  "reportMuscleCount": "{ok} on target · {low} low · {high} high",
+  "@reportMuscleCount": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "xlsSummary": "Summary",
+  "xlsMuscles": "Sets per group",
+  "xlsExercises": "Exercises",
+  "xlsSessions": "Sessions",
+  "xlsBodyWeight": "Body weight",
+  "xlsField": "Field",
+  "xlsValue": "Value",
+  "xlsName": "Name",
+  "xlsAge": "Age",
+  "xlsHeight": "Height (cm)",
+  "xlsGoal": "Goal",
+  "xlsFrom": "From",
+  "xlsTo": "To",
+  "xlsGenerated": "Generated",
+  "xlsPeriod": "Period",
+  "xlsDurationMin": "Total time (min)",
+  "xlsVolume": "Total volume ({unit})",
+  "@xlsVolume": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "xlsPrevVolume": "Previous period volume ({unit})",
+  "@xlsPrevVolume": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "xlsPrevSessions": "Previous period sessions",
+  "xlsMuscle": "Muscle group",
+  "xlsWeeklySets": "Sets per week",
+  "xlsStatus": "Status",
+  "xlsMetric": "Measure",
+  "xlsChangePct": "Change %",
+  "xlsResult": "Result",
+  "xlsDate": "Date",
+  "xlsRoutine": "Routine",
+  "xlsMinutes": "Minutes",
+  "xlsExerciseCount": "Exercises",
+  "xlsSets": "Sets",
+  "xlsWeight": "Weight ({unit})",
+  "@xlsWeight": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutFailure": "Set to failure",
+  "workoutFailureShort": "F",
+  "workoutTotals": "{sets} sets · {volume}",
+  "@workoutTotals": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "presetsTitle": "Preset routines",
+  "presetsMenuHint": "Ready-made programs: Upper-Lower, Push-Pull-Legs, Full Body and Swimming.",
+  "presetsHint": "They only include the exercises and sets. You set the reps, weight and rest in each routine.",
+  "presetsSets": "{count, plural, =1{1 set} other{{count} sets}}",
+  "@presetsSets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "presetsAdd": "Add to my routines",
+  "presetsAdded": "“{name}” was added to your routines.",
+  "@presetsAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "presetsEmptyButton": "See preset routines",
+  "areaBack": "Back",
+  "areaChest": "Chest",
+  "areaCore": "Core",
+  "areaShoulders": "Shoulders",
+  "areaArms": "Arms",
+  "areaLegs": "Legs",
+  "periodLastWeek": "Last week",
+  "periodLast15": "Last 15 days",
+  "periodLastMonth": "Last month",
+  "periodLast3m": "Last 3 months",
+  "periodLast6m": "Last 6 months",
+  "periodLastYear": "Last year",
+  "periodCurrent": "Current",
+  "periodPrevious": "Previous",
+  "periodWorkouts": "Workouts",
+  "periodDuration": "Duration",
+  "periodSets": "Sets",
+  "periodBest": "Best {metric}",
+  "@periodBest": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "periodTitle": "This period vs the previous one",
+  "workoutInProgress": "Workout in progress",
+  "workoutOpen": "Open",
+  "workoutClear": "Clear",
+  "workoutCleared": "Reps cleared",
+  "undo": "Undo",
+  "routineEmptyCannotStart": "This routine has no exercises. Add at least one to start it.",
+  "routineAddExercises": "Add exercises",
+  "homeTipTitle": "Tip",
+  "homeTipNext": "Another tip",
+  "disciplineSwimming": "Swimming",
+  "measureSwim": "Swim (reps × distance)",
+  "swimBlockWarmup": "Warm-up",
+  "swimBlockDrill": "Drill",
+  "swimBlockKick": "Kick",
+  "swimBlockPull": "Pull",
+  "swimBlockMain": "Main set",
+  "swimBlockCooldown": "Cool-down",
+  "swimBlock": "Block",
+  "swimReps": "Repetitions",
+  "swimDistance": "Distance of each",
+  "swimSendOff": "Send-off every",
+  "swimRest": "Rest",
+  "swimTime": "Average time per repetition",
+  "swimTimeHint": "m:ss",
+  "swimSetTitle": "{reps} × {distance}",
+  "@swimSetTitle": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "swimSendOffShort": "Send-off {time}",
+  "@swimSendOffShort": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "swimRestShort": "Rest {time}",
+  "@swimRestShort": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "swimTimeShort": "Time {time}",
+  "@swimTimeShort": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "swimTotals": "Total {distance} · {lengths} lengths",
+  "@swimTotals": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "lengths": {
+        "type": "String"
+      }
+    }
+  },
+  "swimPaceAvg": "Average pace {pace}",
+  "@swimPaceAvg": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "swimEditTitle": "Swim set",
+  "swimAddSet": "Add set",
+  "swimSendOffOrRest": "Use a send-off (fixed interval) or rest between repetitions.",
+  "settingsPool": "Pool",
+  "settingsPoolHint": "For swimming: distances and pace per 100.",
+  "poolUnitM": "Meters",
+  "poolUnitYd": "Yards",
+  "poolLength": "Pool length",
+  "metricSwimDistance": "Distance",
+  "metricSwimPace": "Pace /100",
+  "cssTitle": "Critical swim speed (CSS)",
+  "cssSubtitle": "Your threshold pace per 100 from a 400 and 200 test",
+  "cssIntro": "Warm up well and swim 400 all out; rest 5–10 minutes and swim 200 all out. Enter both times.",
+  "css400": "400 time",
+  "css200": "200 time",
+  "cssResult": "Your CSS",
+  "cssZones": "Training paces per 100",
+  "cssZoneEasy": "Easy / technique",
+  "cssZoneEndurance": "Endurance",
+  "cssZoneThreshold": "Threshold (CSS)",
+  "cssZoneVo2": "VO₂ max / speed",
+  "cssSendOff": "Suggested send-off for 100 at CSS pace: {time}",
+  "@cssSendOff": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cssInvalid": "The 400 time must be longer than the 200 time.",
+  "cssShortTitle": "Swimming · CSS",
+  "workoutCountMenu": "Rep options",
+  "workoutResetCounts": "Reset",
+  "workoutCountsReset": "Reps reset",
+  "routineDeleteTitle": "Delete “{name}”?",
+  "@routineDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routineDeleteWarning": "The routine is deleted for good, with its exercises and its day in the weekly plan. This can't be undone.",
+  "routineDeleteHistory": "It has {count, plural, =1{1 workout} other{{count} workouts}} in your history. If you don't delete them, they stay as free workouts.",
+  "@routineDeleteHistory": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routineDeleteHistoryToo": "Also delete {count, plural, =1{that workout} other{those {count} workouts}} (that history is lost)",
+  "@routineDeleteHistoryToo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routineDeleteArchiveHint": "To just remove it from the list without losing anything, use Archive.",
+  "bodyCompositionTitle": "Body composition (optional)",
+  "bodyCompositionHint": "Weight alone doesn't tell you whether you gained muscle or fat. If your scale or test gives you these values, log them with the same weigh-in.",
+  "bodyMuscleField": "Muscle mass ({unit})",
+  "@bodyMuscleField": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyFatField": "Body fat (%)",
+  "bodySkeletalField": "Skeletal mass ({unit})",
+  "@bodySkeletalField": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyMassTooHigh": "Can't be more than your total weight",
+  "bodyMuscle": "Muscle mass",
+  "bodyFat": "Body fat",
+  "bodySkeletal": "Skeletal mass",
+  "weightUnitMenu": "Weight unit for this exercise",
+  "weightUnitUse": "Log in {unit}",
+  "@weightUnitUse": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "weightUnitFix": "What I typed was in {unit}",
+  "@weightUnitFix": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "weightUnitFixed": "Weights fixed: now in {unit}",
+  "@weightUnitFixed": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "restStartButton": "Start rest",
+  "bodyAssessmentTitle": "Assessment",
+  "bodyBmi": "Body mass index (BMI)",
+  "bodyFfmi": "Fat-free mass index",
+  "bodyBmiLevel": "{level, select, low{Low} normal{Normal} high{Overweight} other{Obese}}",
+  "@bodyBmiLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyLevel": "{level, select, low{Low} normal{Normal} high{High} veryHigh{Very high} other{Excellent}}",
+  "@bodyLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyChangeSince": "Since {date}: fat-free mass {lean} · fat {fat}",
+  "@bodyChangeSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "lean": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyAssessmentNeedsFat": "Log your body fat to see whether the change is muscle or fat.",
+  "bodyAssessmentNeedsProfile": "Add your birth date, sex and height in your profile to see the full assessment.",
+  "bodyAssessmentOpenProfile": "Open profile",
+  "bodyAssessmentNote": "BMI can't tell muscle from fat. The fat-free mass index (lean weight ÷ height²) shows how much muscle you carry for your height. Ranges: WHO BMI, body fat by sex and age (Gallagher, 2000) and normal fat-free mass per Kyle and Schutz (2003). A guide, not a diagnosis.",
+  "nutriTitle": "Nutrition calculator",
+  "nutriHint": "523 foods: portions, plate, vitamins and healthy plate",
+  "nutriSearch": "Search food",
+  "nutriGroup": "Group",
+  "nutriAllGroups": "All",
+  "nutriResults": "{count, plural, =1{1 food} other{{count} foods}}",
+  "@nutriResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nutriNoResults": "No food matches the search.",
+  "nutriPer100": "{kcal} kcal/100 g",
+  "@nutriPer100": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriChoose": "Choose a food from the list.",
+  "nutriQty": "Amount",
+  "nutriMeasure": "Measure",
+  "nutriTypeNumber": "Type a number.",
+  "nutriGrams": "= {grams} g",
+  "@nutriGrams": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriMacros": "{kcal} kcal · Protein {protein} g · Fat {fat} g · Carbohydrates {carbs} g · Fibre {fiber} g",
+  "@nutriMacros": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      },
+      "carbs": {
+        "type": "String"
+      },
+      "fiber": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriTotal": "Total: {line}",
+  "@nutriTotal": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriSplit": "Calories from: protein {protein} % · fat {fat} % · carbohydrates {carbs} %",
+  "@nutriSplit": {
+    "placeholders": {
+      "protein": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      },
+      "carbs": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriAdd": "Add to plate",
+  "nutriAdded": "{food}: added to plate",
+  "@nutriAdded": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriSource": "Source: USDA FoodData Central",
+  "nutriSourceRecord": "USDA FoodData Central · record {id}",
+  "@nutriSourceRecord": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "nutriSourceCopied": "Link to the USDA record copied",
+  "nutriPlate": "Plate",
+  "nutriClear": "Clear",
+  "nutriEmpty": "The plate is empty: choose a food and press Add to plate.",
+  "nutriItem": "{qty} × {measure} · {grams} g · {kcal} kcal",
+  "@nutriItem": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "measure": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriGoal": "This plate covers {kcalPct} % of your {kcal} kcal goal and {proteinPct} % of your {protein} g of protein.",
+  "@nutriGoal": {
+    "placeholders": {
+      "kcalPct": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      },
+      "proteinPct": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriGoalMissing": "Fill in Calories and protein to see how much of your daily goal this plate covers.",
+  "nutriMicros": "Vitamins and minerals",
+  "nutriMinerals": "Minerals",
+  "nutriVitamins": "Vitamins",
+  "nutriAmount": "Amount",
+  "nutriDaily": "% daily",
+  "nutriMicroNote": "“—”: the USDA has no figure (it does not mean zero). “≥”: the figure is missing for some food on the plate, so the sum is a minimum. % daily: FDA label daily value for adults; the one for sodium is a limit best not exceeded. Source: USDA FoodData Central. Not a substitute for the advice of a doctor or dietitian.",
+  "nutriHealthyPlate": "Healthy plate",
+  "nutriModelMinsa": "Minsa (Peru)",
+  "nutriModelHarvard": "Harvard and Canada",
+  "nutriModelMinsaHint": "Half vegetables, a quarter proteins and a quarter carbohydrates. Fruit and nuts go off the plate; legumes count as carbohydrates.",
+  "nutriModelHarvardHint": "Half vegetables, a quarter proteins and a quarter carbohydrates. Fruit goes with the vegetables; legumes and nuts with the proteins.",
+  "nutriPlateCheckEmpty": "Add foods to the plate to compare it with the healthy plate: half vegetables, a quarter proteins and a quarter carbohydrates.",
+  "nutriPartVegetables": "Vegetables",
+  "nutriPartProteins": "Proteins",
+  "nutriPartCarbs": "Carbohydrates",
+  "nutriChartHint": "Ring: the goal · Centre: your plate",
+  "unitM": "m",
+  "restAfterSet": "Start when the set is done",
+  "restAfterSetHint": "The rest starts by itself each time you mark a set as done, in this workout.",
+  "restApply": "Apply",
+  "restAutoSet": "Automatic rest: {time} after each set",
+  "@restAutoSet": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTitle": "Summary",
+  "summaryDone": "Workout done!",
+  "summaryDuration": "Total time",
+  "summarySetsLabel": "Sets",
+  "summaryVolumeLabel": "Total volume",
+  "summaryImprovements": "Improvements over last time",
+  "summaryNoImprovements": "You didn't beat your previous mark on any exercise this time. Consistency counts too!",
+  "summaryImprovementLine": "{metric}: {before} → {after}",
+  "@summaryImprovementLine": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryRecord": "Record",
+  "summaryClose": "Done",
+  "scheduleRestDay": "Rest",
+  "homeRestDay": "Today is a rest day",
+  "homeRestDayHint": "Muscle grows while you rest. If you still want to train, choose a routine.",
+  "calendarTitle": "Training calendar",
+  "calendarPrev": "Previous month",
+  "calendarNext": "Next month",
+  "calendarMonthCount": "{count, plural, =0{No workouts this month} =1{1 workout this month} other{{count} workouts this month}}",
+  "@calendarMonthCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarMonthList": "Workouts this month",
+  "calendarNothing": "No workouts.",
+  "calendarRestDay": "Rest day.",
+  "workoutNoTime": "No time",
+  "workoutTimeOptional": "Time (mm:ss, optional)",
+  "workoutTimeOptionalHint": "If you don't know it, leave it empty: you confirm it when finishing.",
+  "routeConfirmTitle": "Confirm your route",
+  "routeConfirmHint": "Adjust the real time if you finished before tapping Finish.",
+  "summaryCardioTime": "Route time",
+  "summaryDistance": "Distance",
+  "summarySpeed": "Average speed",
+  "summarySwimTime": "Swim time",
+  "reportByMuscle": "Exercises by muscle group",
+  "reportTotalReps": "Total reps",
+  "reportMaxWeight": "Max weight",
+  "reportMaxReps": "Max reps",
+  "reportOtherMuscles": "Other",
+  "reportDistances": "Routes",
+  "reportDetailTitle": "Workout detail",
+  "reportSet": "Set",
+  "reportWeight": "Weight",
+  "reportRest": "Rest",
+  "reportWarmup": "warm-up",
+  "reportFailure": "failure",
+  "reportSegment": "Segment",
+  "reportDetail": "Detail",
+  "reportCustomize": "Customize report",
+  "reportCustomizeTitle": "What to include in the report?",
+  "reportOptByMuscle": "Exercises by muscle group",
+  "reportOptTotalReps": "Total reps per exercise",
+  "reportOptMaxWeight": "Max weight per exercise",
+  "reportOptMaxReps": "Max reps per exercise",
+  "reportOptDistances": "Routes (running, cycling, swimming)",
+  "reportOptRest": "Real rest between sets (in the detail)",
+  "reportOptRestHint": "Time between one marked set and the next.",
+  "reportDay": "Pick a day",
+  "reportCycle": "Split cycle",
+  "reportCycleOf": "{split} cycle",
+  "@reportCycleOf": {
+    "placeholders": {
+      "split": {
+        "type": "String"
+      }
+    }
+  },
+  "reportCycleNone": "There are no workouts of that split yet.",
+  "reportCycleChoose": "Choose a split",
+  "nutriSaveTitle": "Save plate",
+  "nutriSaveName": "Plate name",
+  "nutriSaveNameMissing": "Type a name.",
+  "nutriMealTime": "Meal",
+  "nutriSaved": "Plate “{name}” saved",
+  "@nutriSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriMyPlates": "My plates",
+  "nutriNoSaved": "You have no saved plates yet. Build a plate and tap Save plate.",
+  "nutriProteinShort": "protein",
+  "mealBreakfast": "Breakfast",
+  "mealMidMorning": "Mid-morning snack",
+  "mealBrunch": "Brunch",
+  "mealLunch": "Lunch",
+  "mealAfternoon": "Afternoon snack",
+  "mealDinner": "Dinner",
+  "reportDayName": "Day",
+  "reportPeriod": "Period",
+  "reportDetailedOf": "Detailed report · {period}",
+  "@reportDetailedOf": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "reportNoRoute": "No route logged",
+  "reportSwimDistance": "Swim distance",
+  "reportSplit": "Split: {split}",
+  "@reportSplit": {
+    "placeholders": {
+      "split": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeToday": "Today",
+  "reportOptGeneralSummary": "Overall summary",
+  "reportOptGeneralSummaryHint": "Sessions, time, volume and sets across all disciplines",
+  "reportOptDistanceSummary": "Distance summary",
+  "reportOptDistanceSummaryHint": "Distance, time and average speed for running, cycling and swimming"
+}

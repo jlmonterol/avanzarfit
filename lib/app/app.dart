@@ -1,0 +1,73 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/db/database_provider.dart';
+import '../data/db/enums.dart';
+import '../features/catalog/data/catalog_repository.dart';
+import '../features/workout/presentation/active_workout.dart';
+import '../l10n/app_localizations.dart';
+import 'intro.dart';
+import 'router.dart';
+import 'theme.dart';
+
+const _supportedLanguages = {'es', 'en'};
+
+/// Idioma del sistema si es español o inglés; si no, español.
+Locale resolveLocale(Locale? device, Iterable<Locale> supported) {
+  final code = device?.languageCode;
+  return Locale(code != null && _supportedLanguages.contains(code) ? code : 'es');
+}
+
+class AvanzarFitApp extends ConsumerStatefulWidget {
+  const AvanzarFitApp({super.key});
+
+  @override
+  ConsumerState<AvanzarFitApp> createState() => _AvanzarFitAppState();
+}
+
+class _AvanzarFitAppState extends ConsumerState<AvanzarFitApp> {
+  late final GoRouter _router = buildRouter();
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Carga el catálogo inicial y agrega lo que falte (una vez por arranque).
+    ref.watch(seedCatalogProvider);
+    // Mientras se leen los ajustes se usan los valores por defecto.
+    final settings = ref.watch(settingsProvider).value;
+    final language = settings?.language;
+
+    return MaterialApp.router(
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
+      themeMode: toThemeMode(settings?.themeMode ?? AppThemeMode.system),
+      locale: language == null ? null : Locale(language),
+      localeResolutionCallback: resolveLocale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      routerConfig: _router,
+      // En Android la app se dibuja hasta el borde de la pantalla y los
+      // botones del sistema (atrás, inicio, recientes) quedaban encima del
+      // contenido. Se deja ese espacio libre abajo en todas las pantallas.
+      // Al abrir, el intro cubre toda la pantalla unos segundos.
+      builder: (context, child) => ActiveWorkoutNotification(
+        // Tocar la notificación abre el entrenamiento en pantalla completa.
+        onOpen: (id) => _router.push(Routes.session(id)),
+        child: IntroGate(
+          child: ColoredBox(
+            color: Theme.of(context).colorScheme.surface,
+            child: SafeArea(top: false, child: child!),
+          ),
+        ),
+      ),
+    );
+  }
+}

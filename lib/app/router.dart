@@ -1,0 +1,181 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/catalog/presentation/exercise_editor_screen.dart';
+import '../features/catalog/presentation/exercise_picker_screen.dart';
+import '../features/home/presentation/home_screen.dart';
+import '../features/profile/presentation/profile_screen.dart';
+import '../features/profile/presentation/progress_photos_screen.dart';
+import '../features/progress/presentation/exercise_progress.dart';
+import '../features/progress/presentation/progress_screen.dart';
+import '../features/routines/presentation/routine_editor_screen.dart';
+import '../features/routines/presentation/routines_screen.dart';
+import '../features/routines/presentation/split_editor_screen.dart';
+import '../features/settings/presentation/settings_screen.dart';
+import '../features/timer/domain/timer_config.dart';
+import '../features/timer/presentation/timer_run_screen.dart';
+import '../features/timer/presentation/timer_screen.dart';
+import '../features/timer/presentation/timer_setup_screen.dart';
+import '../features/workout/presentation/history_screen.dart';
+import '../features/workout/presentation/workout_screen.dart';
+import '../features/settings/presentation/about_screen.dart';
+import '../features/timer/presentation/quick_timers.dart';
+import '../features/report/presentation/report_screen.dart';
+import '../features/progress/presentation/body_screen.dart';
+import '../features/routines/presentation/routine_presets_screen.dart';
+import '../features/tools/presentation/bilbo_screens.dart';
+import '../features/tools/presentation/css_screen.dart';
+import '../features/tools/presentation/nutrition_screen.dart';
+import '../features/workout/presentation/session_summary_screen.dart';
+import '../features/routines/presentation/training_calendar_screen.dart';
+import '../features/tools/presentation/energy_screen.dart';
+import '../features/tools/presentation/one_rm_screen.dart';
+import '../features/tools/presentation/tools_screen.dart';
+import 'adaptive_scaffold.dart';
+
+abstract final class Routes {
+  static const home = '/inicio';
+  static const routines = '/rutinas';
+  static const timer = '/temporizador';
+  static const progress = '/progreso';
+  static const settings = '/ajustes';
+
+  // Pantallas completas, fuera de la barra de navegación.
+  static String session(String id) => '/sesion/$id';
+  static String sessionSummary(String id) => '/sesion/$id/resumen';
+  static const history = '/historial';
+  static const trainingCalendar = '/rutinas/calendario';
+  static const timerSetup = '/temporizador/configurar';
+  static const timerRun = '/temporizador/correr';
+  static const stopwatch = '/temporizador/cronometro';
+  static const quickRest = '/temporizador/descanso';
+  static String progressExercise(String id) => '/progreso/ejercicio/$id';
+  static const profile = '/perfil';
+  static const about = '/ajustes/acerca';
+  static const tools = '/herramientas';
+  static const toolEnergy = '/herramientas/calorias';
+  static const toolOneRm = '/herramientas/1rm';
+  static const toolCss = '/herramientas/natacion-css';
+  static const toolNutrition = '/herramientas/nutricion';
+  static const report = '/herramientas/informe';
+  static const body = '/progreso/cuerpo';
+  static const bilbo = '/herramientas/bilbo';
+  static const bilboInfo = '/herramientas/bilbo/que-es';
+  static const bilboNew = '/herramientas/bilbo/nuevo';
+  static String bilboPlan(String id) => '/herramientas/bilbo/plan/$id';
+  static const progressPhotos = '/perfil/fotos';
+  static const progressPhotoNew = '/perfil/fotos/nueva';
+  static String progressPhoto(String id) => '/perfil/fotos/$id';
+  static String progressPhotoCompare(String a, String b) => '/perfil/fotos/comparar/$a/$b';
+  static const routineNew = '/rutina/nueva';
+  static const routinePresets = '/rutinas/preestablecidas';
+  static String routine(String id) => '/rutina/$id';
+  static const exerciseNew = '/ejercicio/nuevo';
+  static String exercise(String id) => '/ejercicio/$id';
+  static const exercisePicker = '/elegir-ejercicio';
+  static const splitNew = '/division/nueva';
+  static String split(String id) => '/division/$id';
+}
+
+GoRouter buildRouter() => GoRouter(
+      initialLocation: Routes.home,
+      routes: [
+        StatefulShellRoute.indexedStack(
+          builder: (context, state, shell) => AdaptiveScaffold(shell: shell),
+          branches: [
+            StatefulShellBranch(routes: [
+              GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen()),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(path: Routes.routines, builder: (_, _) => const RoutinesScreen()),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(path: Routes.timer, builder: (_, _) => const TimerScreen()),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(path: Routes.progress, builder: (_, _) => const ProgressScreen()),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(path: Routes.settings, builder: (_, _) => const SettingsScreen()),
+            ]),
+          ],
+        ),
+        GoRoute(
+          path: '/sesion/:id',
+          builder: (_, state) => WorkoutScreen(sessionId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/sesion/:id/resumen',
+          builder: (_, state) => SessionSummaryScreen(sessionId: state.pathParameters['id']!),
+        ),
+        GoRoute(path: Routes.history, builder: (_, _) => const HistoryScreen()),
+        GoRoute(path: Routes.trainingCalendar, builder: (_, _) => const TrainingCalendarScreen()),
+        GoRoute(
+          path: '/progreso/ejercicio/:id',
+          builder: (_, state) => ExerciseProgressScreen(exerciseId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: Routes.timerSetup,
+          builder: (_, state) => TimerSetupScreen(args: state.extra! as TimerSetupArgs),
+        ),
+        GoRoute(path: Routes.stopwatch, builder: (_, _) => const StopwatchScreen()),
+        GoRoute(path: Routes.quickRest, builder: (_, _) => const RestCountdownScreen()),
+        GoRoute(
+          path: Routes.timerRun,
+          builder: (_, state) => TimerRunScreen(config: state.extra! as TimerConfig),
+        ),
+        GoRoute(path: Routes.profile, builder: (_, _) => const ProfileScreen()),
+        GoRoute(path: Routes.about, builder: (_, _) => const AboutScreen()),
+        GoRoute(path: Routes.tools, builder: (_, _) => const ToolsScreen()),
+        GoRoute(path: Routes.toolEnergy, builder: (_, _) => const EnergyScreen()),
+        GoRoute(path: Routes.toolOneRm, builder: (_, _) => const OneRmScreen()),
+        GoRoute(path: Routes.toolCss, builder: (_, _) => const CssScreen()),
+        GoRoute(path: Routes.toolNutrition, builder: (_, _) => const NutritionScreen()),
+        GoRoute(path: Routes.report, builder: (_, _) => const ReportScreen()),
+        GoRoute(path: Routes.body, builder: (_, _) => const BodyScreen()),
+        GoRoute(path: Routes.routinePresets, builder: (_, _) => const RoutinePresetsScreen()),
+        GoRoute(path: Routes.bilbo, builder: (_, _) => const BilboScreen()),
+        GoRoute(path: Routes.bilboInfo, builder: (_, _) => const BilboInfoScreen()),
+        GoRoute(path: Routes.bilboNew, builder: (_, _) => const BilboNewPlanScreen()),
+        GoRoute(
+            path: '/herramientas/bilbo/plan/:id',
+            builder: (_, state) => BilboPlanScreen(planId: state.pathParameters['id']!)),
+        GoRoute(path: Routes.progressPhotos, builder: (_, _) => const ProgressPhotosScreen()),
+        GoRoute(
+            path: Routes.progressPhotoNew, builder: (_, _) => const ProgressPhotoEditorScreen()),
+        GoRoute(
+          path: '/perfil/fotos/comparar/:a/:b',
+          builder: (_, state) => ProgressPhotoCompareScreen(
+            firstId: state.pathParameters['a']!,
+            secondId: state.pathParameters['b']!,
+          ),
+        ),
+        GoRoute(
+          path: '/perfil/fotos/:id',
+          builder: (_, state) => ProgressPhotoEditorScreen(entryId: state.pathParameters['id']),
+        ),
+        GoRoute(path: Routes.routineNew, builder: (_, _) => const RoutineEditorScreen()),
+        GoRoute(
+          path: '/rutina/:id',
+          builder: (_, state) => RoutineEditorScreen(routineId: state.pathParameters['id']),
+        ),
+        GoRoute(path: Routes.splitNew, builder: (_, _) => const SplitEditorScreen()),
+        GoRoute(
+          path: '/division/:id',
+          builder: (_, state) => SplitEditorScreen(splitId: state.pathParameters['id']),
+        ),
+        GoRoute(path: Routes.exerciseNew, builder: (_, _) => const ExerciseEditorScreen()),
+        GoRoute(
+          path: '/ejercicio/:id',
+          builder: (_, state) => ExerciseEditorScreen(exerciseId: state.pathParameters['id']),
+        ),
+        GoRoute(
+          path: Routes.exercisePicker,
+          pageBuilder: (_, state) => MaterialPage(
+            key: state.pageKey,
+            fullscreenDialog: true,
+            child: const ExercisePickerScreen(),
+          ),
+        ),
+      ],
+    );
