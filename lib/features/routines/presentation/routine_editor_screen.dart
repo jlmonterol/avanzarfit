@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
 import '../../../core/labels.dart';
+import '../../../core/supersets.dart';
 import '../../../core/units.dart';
 import '../../../data/db/database.dart';
 import '../../../data/db/database_provider.dart';
@@ -73,9 +74,7 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
   String _exerciseName(String id) {
     final e = ref.read(exerciseByIdProvider).value?[id];
     if (e == null) return '…';
-    return ref
-        .read(catalogNamesProvider)
-        .exercise(e.exercise, Localizations.localeOf(context).languageCode);
+    return ref.read(catalogNamesProvider).exercise(e.exercise, Localizations.localeOf(context).languageCode);
   }
 
   /// Ajustes con la unidad de peso propia del ejercicio (kg o lb).
@@ -95,7 +94,8 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
             exerciseId: id,
             targetSets: 4,
             targetDistanceM: Units.displayToPool(100, settings.poolUnit),
-            swimBlock: SwimBlock.main)
+            swimBlock: SwimBlock.main,
+          )
         : RoutineItemDraft(exerciseId: id);
     final draft = await showRoutineItemSheet(
       context,
@@ -121,11 +121,32 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
       settings: _settingsOf(ref.read(settingsProvider).value!, it.exerciseId),
     );
     if (draft == null) return;
+    draft.supersetGroup = it.supersetGroup;
     setState(() {
       _items = [..._items]..[index] = draft;
       _dirty = true;
     });
   }
+
+  List<int?> get _groups => [for (final it in _items) it.supersetGroup];
+
+  void _setGroups(List<int?> groups) {
+    for (final (i, g) in groups.indexed) {
+      _items[i].supersetGroup = g;
+    }
+    _dirty = true;
+  }
+
+  /// Une o separa el ejercicio con el siguiente. El descanso de la ronda es
+  /// el del último: si no tiene, toma el de los otros.
+  void _link(int i, bool linked) => setState(() {
+    _setGroups(linkNext(_groups, i, linked: linked));
+    final slot = supersetSlots(_groups)[i];
+    if (!linked || slot == null) return;
+    final start = i - slot.index;
+    final last = _items[start + slot.size - 1];
+    last.restS ??= roundRest([for (var k = 0; k < slot.size; k++) _items[start + k].restS]);
+  });
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
@@ -141,7 +162,9 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
         routineIds: const [],
       );
     }
-    await ref.read(routineRepositoryProvider).saveRoutine(
+    await ref
+        .read(routineRepositoryProvider)
+        .saveRoutine(
           id: widget.routineId,
           name: _name.text,
           notes: _notes.text,
@@ -173,9 +196,9 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
   }
 
   void _pickSlot(String name) => setState(() {
-        _name.text = name;
-        _dirty = true;
-      });
+    _name.text = name;
+    _dirty = true;
+  });
 
   Widget _splitSection(List<SplitWithRoutines> splits) {
     final l = AppLocalizations.of(context);
@@ -184,10 +207,10 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
     final current = _name.text.trim().toLowerCase();
 
     void choose({String? splitId, bool create = false}) => setState(() {
-          _splitId = splitId;
-          _creatingSplit = create;
-          _dirty = true;
-        });
+      _splitId = splitId;
+      _creatingSplit = create;
+      _dirty = true;
+    });
 
     return Card(
       margin: EdgeInsets.zero,
@@ -318,13 +341,7 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(widget.routineId == null ? l.routineNew : l.routineEdit),
-          actions: [
-            TextButton(
-              key: const Key('routine.save'),
-              onPressed: _save,
-              child: Text(l.save),
-            ),
-          ],
+          actions: [TextButton(key: const Key('routine.save'), onPressed: _save, child: Text(l.save))],
         ),
         floatingActionButton: _loading
             ? null
@@ -355,8 +372,7 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
                                 decoration: InputDecoration(labelText: l.routineName),
                                 textCapitalization: TextCapitalization.sentences,
                                 onChanged: (_) => setState(() {}),
-                                validator: (v) =>
-                                    (v == null || v.trim().isEmpty) ? l.requiredField : null,
+                                validator: (v) => (v == null || v.trim().isEmpty) ? l.requiredField : null,
                               ),
                               const SizedBox(height: 12),
                               TextFormField(
@@ -380,19 +396,50 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
                             final item = list.removeAt(from);
                             list.insert(to, item);
                             _items = list;
-                            _dirty = true;
+                            _setGroups(
+                              supersetsAfterDrop(
+                                _groups,
+                                to,
+                                canJoin: canSuperset(_measureOf(item.exerciseId)),
+                              ),
+                            );
                           }),
                           itemBuilder: (context, i) {
                             final it = _items[i];
-                            final summary = itemSummary(l, it, _measureOf(it.exerciseId), _settingsOf(settings, it.exerciseId));
+                            final summary = itemSummary(
+                              l,
+                              it,
+                              _measureOf(it.exerciseId),
+                              _settingsOf(settings, it.exerciseId),
+                            );
+                            final slots = supersetSlots(_groups);
+                            final slot = slots[i];
+                            // En una superserie se descansa después del último.
+                            final restsAfter = slot == null || slot.index == slot.size - 1;
+                            final rest = slot == null
+                                ? it.restS
+                                : roundRest([for (var k = i - slot.index; k <= i; k++) _items[k].restS]);
+                            final linked = !restsAfter;
+                            final canLink =
+                                i + 1 < _items.length &&
+                                canSuperset(_measureOf(it.exerciseId)) &&
+                                canSuperset(_measureOf(_items[i + 1].exerciseId));
+                            final theme = Theme.of(context);
                             return Material(
                               key: ObjectKey(it),
+                              shape: slot == null
+                                  ? null
+                                  : Border(left: BorderSide(color: theme.colorScheme.primary, width: 4)),
                               child: ListTile(
                                 leading: ReorderableDragStartListener(
                                   index: i,
                                   child: const Icon(Icons.drag_handle),
                                 ),
-                                title: Text(_exerciseName(it.exerciseId)),
+                                title: Text(
+                                  slot == null
+                                      ? _exerciseName(it.exerciseId)
+                                      : '${supersetLabel(slot)} · ${_exerciseName(it.exerciseId)}',
+                                ),
                                 subtitle: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -403,21 +450,47 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
                                         _measureOf(it.exerciseId) != MeasureType.swim)
                                       Padding(
                                         padding: const EdgeInsets.only(top: 4),
-                                        child: ActionChip(
-                                          key: Key('routine.item.rest.$i'),
-                                          avatar: const Icon(Icons.timer_outlined, size: 18),
-                                          label: Text((it.restS ?? 0) > 0
-                                              ? l.restOf(formatRest(it.restS!))
-                                              : l.restConfigure),
-                                          visualDensity: VisualDensity.compact,
-                                          onPressed: () async {
-                                            final s = await pickRest(context, current: it.restS);
-                                            if (s == null) return;
-                                            setState(() {
-                                              it.restS = s == 0 ? null : s;
-                                              _dirty = true;
-                                            });
-                                          },
+                                        child: Wrap(
+                                          spacing: 8,
+                                          runSpacing: 4,
+                                          crossAxisAlignment: WrapCrossAlignment.center,
+                                          children: [
+                                            if (!restsAfter)
+                                              Text(l.supersetNoRest(supersetLabel(slots[i + 1]!)))
+                                            else
+                                              ActionChip(
+                                                key: Key('routine.item.rest.$i'),
+                                                avatar: const Icon(Icons.timer_outlined, size: 18),
+                                                label: Text(
+                                                  (rest ?? 0) <= 0
+                                                      ? l.restConfigure
+                                                      : slot == null
+                                                      ? l.restOf(formatRest(rest!))
+                                                      : l.supersetRest(formatRest(rest!)),
+                                                ),
+                                                visualDensity: VisualDensity.compact,
+                                                onPressed: () async {
+                                                  final s = await pickRest(context, current: rest);
+                                                  if (s == null) return;
+                                                  setState(() {
+                                                    it.restS = s == 0 ? null : s;
+                                                    // El descanso de la ronda es uno solo.
+                                                    for (var k = 1; slot != null && k <= slot.index; k++) {
+                                                      _items[i - k].restS = null;
+                                                    }
+                                                    _dirty = true;
+                                                  });
+                                                },
+                                              ),
+                                            if (canLink || linked)
+                                              ActionChip(
+                                                key: Key('routine.item.link.$i'),
+                                                avatar: Icon(linked ? Icons.link_off : Icons.link, size: 18),
+                                                label: Text(linked ? l.supersetUnlink : l.supersetLink),
+                                                visualDensity: VisualDensity.compact,
+                                                onPressed: () => _link(i, !linked),
+                                              ),
+                                          ],
                                         ),
                                       ),
                                   ],
@@ -428,7 +501,7 @@ class _RoutineEditorScreenState extends ConsumerState<RoutineEditorScreen> {
                                   icon: const Icon(Icons.close),
                                   onPressed: () => setState(() {
                                     _items = [..._items]..removeAt(i);
-                                    _dirty = true;
+                                    _setGroups(normalizeSupersets(_groups));
                                   }),
                                 ),
                               ),

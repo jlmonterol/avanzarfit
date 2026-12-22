@@ -15,6 +15,7 @@ import '../../routines/presentation/routine_item_sheet.dart';
 import '../../catalog/data/catalog_repository.dart';
 import '../data/session_repository.dart';
 import '../domain/progression.dart';
+import '../domain/superset_view.dart';
 import 'progression_hint.dart';
 import 'rest_timer.dart';
 import 'swim_sets.dart';
@@ -42,7 +43,15 @@ class ExerciseLogCard extends ConsumerWidget {
     required this.active,
     required this.isFirst,
     required this.isLast,
+    this.superset,
+    this.canLinkNext = false,
   });
+
+  /// Superserie a la que pertenece, si va unido a otro.
+  final SupersetView? superset;
+
+  /// Se puede unir con el ejercicio que le sigue.
+  final bool canLinkNext;
 
   final SessionExerciseDetail detail;
   final String name;
@@ -61,6 +70,8 @@ class ExerciseLogCard extends ConsumerWidget {
     final measure = detail.exercise.measureType;
     final cardio = measure == MeasureType.distanceTime;
     final swim = measure == MeasureType.swim;
+    final index = superset?.members.indexWhere((m) => m.id == detail.id) ?? -1;
+    final linkedNext = superset != null && index < superset!.members.length - 1;
     final target = detail.target;
     final targetText = target == null
         ? ''
@@ -80,7 +91,8 @@ class ExerciseLogCard extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 8),
-                      Text(name, style: theme.textTheme.titleMedium),
+                      Text(superset == null ? name : '${superset!.labelOf(index)} · $name',
+                          style: theme.textTheme.titleMedium),
                       Text(
                         targetText.isEmpty ? l.measure(measure) : l.workoutTarget(targetText),
                         style: theme.textTheme.bodySmall,
@@ -112,6 +124,13 @@ class ExerciseLogCard extends ConsumerWidget {
                         await repo.moveExercise(detail.entry.sessionId, detail.id, -1);
                       case 'down':
                         await repo.moveExercise(detail.entry.sessionId, detail.id, 1);
+                      case 'link':
+                        await repo.linkNextExercise(detail.entry.sessionId, detail.id, linked: true);
+                      case 'unlink':
+                        await repo.linkNextExercise(detail.entry.sessionId, detail.id, linked: false);
+                      case 'unlinkPrevious':
+                        await repo.linkNextExercise(
+                            detail.entry.sessionId, superset!.members[index - 1].id, linked: false);
                       case 'step':
                         await showProgressionStepDialog(context, ref, detail.exercise, settings,
                             referenceKg: detail.sets.fold(0.0, (a, s) => (s.weightKg ?? 0) > a ? s.weightKg! : a));
@@ -122,6 +141,12 @@ class ExerciseLogCard extends ConsumerWidget {
                   itemBuilder: (_) => [
                     if (!isFirst) PopupMenuItem(value: 'up', child: Text(l.workoutMoveUp)),
                     if (!isLast) PopupMenuItem(value: 'down', child: Text(l.workoutMoveDown)),
+                    if (linkedNext)
+                      PopupMenuItem(value: 'unlink', child: Text(l.supersetUnlink))
+                    else if (canLinkNext)
+                      PopupMenuItem(value: 'link', child: Text(l.supersetLink)),
+                    if (superset != null && !linkedNext)
+                      PopupMenuItem(value: 'unlinkPrevious', child: Text(l.supersetUnlinkPrevious)),
                     if (active && settings.progressionHints)
                       PopupMenuItem(
                           key: Key('log.step.${detail.exercise.builtinKey ?? detail.exercise.id}'),
@@ -187,6 +212,9 @@ class ExerciseLogCard extends ConsumerWidget {
     final header = theme.textTheme.labelMedium;
 
     var workingNumber = 0;
+    // En una superserie se descansa al completar la ronda.
+    final restS = superset == null ? detail.restS : superset!.restS;
+    final restEntryId = superset?.last.id ?? detail.id;
     // El esfuerzo se pregunta solo en la última serie marcada.
     WorkoutSet? lastDone;
     for (final s in detail.sets) {
@@ -227,7 +255,7 @@ class ExerciseLogCard extends ConsumerWidget {
           measure: measure,
           settings: settings,
           active: active,
-          restS: detail.restS,
+          restS: superset == null ? restS : superset!.restAfter(detail.sets[i].id),
           lastDone: lastDone?.id == detail.sets[i].id,
         ),
       Wrap(
@@ -248,12 +276,12 @@ class ExerciseLogCard extends ConsumerWidget {
                 final messenger = ScaffoldMessenger.of(context);
                 // La casilla empieza desmarcada: confirmar descansa ya; marcarla
                 // deja el tiempo como descanso automático de cada serie.
-                final c = await pickRestChoice(context, current: detail.restS, afterSet: false);
+                final c = await pickRestChoice(context, current: restS, afterSet: false);
                 if (c == null || c.seconds <= 0) return;
                 final repo = ref.read(sessionRepositoryProvider);
                 if (c.afterSet) {
                   // Queda como descanso automático de este ejercicio.
-                  await repo.setEntryRest(detail.id, c.seconds);
+                  await repo.setEntryRest(restEntryId, c.seconds);
                   messenger
                     ..hideCurrentSnackBar()
                     ..showSnackBar(SnackBar(content: Text(l.restAutoSet(formatRest(c.seconds)))));
@@ -262,9 +290,9 @@ class ExerciseLogCard extends ConsumerWidget {
                 ref.read(restTimerProvider.notifier).start(c.seconds);
               },
               icon: const Icon(Icons.timer_outlined),
-              label: Text(detail.restS == null
+              label: Text(restS == null
                   ? l.workoutRestNow
-                  : l.workoutRestStart(formatRest(detail.restS!))),
+                  : l.workoutRestStart(formatRest(restS))),
             ),
         ],
       ),

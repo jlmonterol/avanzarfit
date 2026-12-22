@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/supersets.dart';
 import '../../../data/db/database.dart';
 import '../../../data/db/database_provider.dart';
 import '../../../data/db/tables.dart' show nowUtc;
@@ -36,6 +37,7 @@ class RoutineItemDraft {
     this.restS,
     this.notes,
     this.swimBlock,
+    this.supersetGroup,
   });
 
   factory RoutineItemDraft.fromRow(RoutineItem i) => RoutineItemDraft(
@@ -51,6 +53,7 @@ class RoutineItemDraft {
         restS: i.restS,
         notes: i.notes,
         swimBlock: i.swimBlock,
+        supersetGroup: i.supersetGroup,
       );
 
   String? id;
@@ -68,6 +71,9 @@ class RoutineItemDraft {
   /// Natación: bloque de la sesión (calentamiento, principal…).
   SwimBlock? swimBlock;
 
+  /// Superserie: ejercicios seguidos con el mismo número.
+  int? supersetGroup;
+
   RoutineItemDraft copyWith({bool keepId = true}) => RoutineItemDraft(
         id: keepId ? id : null,
         exerciseId: exerciseId,
@@ -81,6 +87,7 @@ class RoutineItemDraft {
         restS: restS,
         notes: notes,
         swimBlock: swimBlock,
+        supersetGroup: supersetGroup,
       );
 }
 
@@ -198,6 +205,7 @@ class RoutineRepository {
       await (_db.delete(_db.routineItems)
             ..where((t) => t.routineId.equals(routineId)))
           .go();
+      final groups = normalizeSupersets([for (final it in items) it.supersetGroup]);
       for (var i = 0; i < items.length; i++) {
         final it = items[i];
         await _db.into(_db.routineItems).insert(RoutineItemsCompanion(
@@ -215,6 +223,7 @@ class RoutineRepository {
               restS: Value(it.restS),
               notes: Value(it.notes),
               swimBlock: Value(it.swimBlock),
+              supersetGroup: Value(groups[i]),
               updatedAt: Value(nowUtc()),
             ));
       }

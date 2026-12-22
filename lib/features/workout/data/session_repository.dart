@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/supersets.dart';
 import '../../../data/db/database.dart';
 import '../../../data/db/database_provider.dart';
 import '../../../data/db/tables.dart' show nowUtc;
@@ -56,9 +57,12 @@ class SessionExerciseDetail {
   /// entrenamiento o, si no se eligió, el de la rutina. Sin él (o en 0) no
   /// hay cuenta atrás automática.
   int? get restS {
-    final s = entry.restS ?? target?.restS ?? 0;
+    final s = configuredRestS ?? 0;
     return s > 0 ? s : null;
   }
+
+  /// Lo configurado tal cual: null = nada; 0 = sin descanso a propósito.
+  int? get configuredRestS => entry.restS ?? target?.restS;
 }
 
 class SessionDetail {
@@ -163,6 +167,7 @@ class SessionRepository {
             sessionId: sessionId,
             exerciseId: exerciseId,
             position: await _nextExercisePosition(sessionId),
+            supersetGroup: Value(item?.supersetGroup),
           ),
         );
     if (exercise.measureType == MeasureType.distanceTime) return;
@@ -365,17 +370,46 @@ class SessionRepository {
   Future<void> removeExercise(String entryId) =>
       (_db.delete(_db.sessionExercises)..where((t) => t.id.equals(entryId))).go();
 
-  /// Mueve un ejercicio una posición arriba (-1) o abajo (+1).
+  Future<List<SessionExercise>> _entriesOf(String sessionId) => (_db.select(_db.sessionExercises)
+        ..where((t) => t.sessionId.equals(sessionId))
+        ..orderBy([(t) => OrderingTerm.asc(t.position)]))
+      .get();
+
+  /// Une (o separa) un ejercicio con el siguiente en una superserie.
+  Future<void> linkNextExercise(String sessionId, String entryId, {required bool linked}) =>
+      _db.transaction(() async {
+        final list = await _entriesOf(sessionId);
+        final i = list.indexWhere((e) => e.id == entryId);
+        if (i < 0) return;
+        final groups = linkNext([for (final e in list) e.supersetGroup], i, linked: linked);
+        for (var k = 0; k < list.length; k++) {
+          if (list[k].supersetGroup == groups[k]) continue;
+          await (_db.update(_db.sessionExercises)..where((t) => t.id.equals(list[k].id)))
+              .write(SessionExercisesCompanion(supersetGroup: Value(groups[k]), updatedAt: Value(nowUtc())));
+        }
+      });
+
+  /// Mueve un ejercicio arriba (-1) o abajo (+1). Dentro de su superserie
+  /// cambia de lugar; en el borde, se mueve la superserie completa. Las otras
+  /// superseries se saltan enteras.
   Future<void> moveExercise(String sessionId, String entryId, int delta) =>
       _db.transaction(() async {
-        final list = await (_db.select(_db.sessionExercises)
-              ..where((t) => t.sessionId.equals(sessionId))
-              ..orderBy([(t) => OrderingTerm.asc(t.position)]))
-            .get();
+        var list = await _entriesOf(sessionId);
         final i = list.indexWhere((e) => e.id == entryId);
         final j = i + delta;
         if (i < 0 || j < 0 || j >= list.length) return;
-        list.insert(j, list.removeAt(i));
+        final group = list[i].supersetGroup;
+        if (group != null && list[j].supersetGroup == group) {
+          list.insert(j, list.removeAt(i));
+        } else {
+          final blocks = [
+            for (final r in supersetRuns([for (final e in list) e.supersetGroup]))
+              list.sublist(r.start, r.start + r.size),
+          ];
+          final b = blocks.indexWhere((x) => x.any((e) => e.id == entryId));
+          blocks.insert(b + delta, blocks.removeAt(b));
+          list = [for (final x in blocks) ...x];
+        }
         for (var k = 0; k < list.length; k++) {
           await (_db.update(_db.sessionExercises)..where((t) => t.id.equals(list[k].id)))
               .write(SessionExercisesCompanion(position: Value(k)));

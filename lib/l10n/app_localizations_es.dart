@@ -3648,4 +3648,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String stepHint(String step) {
     return 'Vacío: $step, el paso normal.';
   }
+
+  @override
+  String supersetTitle(String letter) {
+    return 'Superserie $letter';
+  }
+
+  @override
+  String supersetRound(int n, int total) {
+    return 'Ronda $n de $total';
+  }
+
+  @override
+  String supersetNext(String label) {
+    return 'sigue $label';
+  }
+
+  @override
+  String get supersetDone => 'completa';
+
+  @override
+  String get supersetLink => 'Unir con el siguiente';
+
+  @override
+  String get supersetUnlink => 'Separar del siguiente';
+
+  @override
+  String get supersetUnlinkPrevious => 'Separar del anterior';
+
+  @override
+  String supersetNoRest(String label) {
+    return 'Sin descanso: sigue $label';
+  }
+
+  @override
+  String supersetRest(String rest) {
+    return 'Tras la ronda: $rest';
+  }
 }

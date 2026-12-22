@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
+import '../../../core/supersets.dart';
 import '../../../core/units.dart';
 import '../../../core/feedback.dart' show clockProvider;
 import '../../../core/widgets/keep_screen_on.dart';
@@ -15,6 +16,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../catalog/data/catalog_repository.dart';
 import '../../routines/data/routine_repository.dart';
 import '../data/session_repository.dart';
+import '../domain/superset_view.dart';
 import 'active_workout.dart';
 import 'exercise_log_card.dart';
 import 'rest_timer.dart';
@@ -107,6 +109,7 @@ class WorkoutScreen extends ConsumerWidget {
       );
     }
     final active = detail.isActive;
+    final supersets = supersetViews(detail.exercises);
     final repo = ref.read(sessionRepositoryProvider);
 
     final scaffold = Scaffold(
@@ -189,17 +192,26 @@ class WorkoutScreen extends ConsumerWidget {
                   ),
                 for (var i = 0; i < detail.exercises.length; i++)
                   Center(
+                    key: ValueKey(detail.exercises[i].id),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 720),
-                      child: ExerciseLogCard(
-                        key: ValueKey(detail.exercises[i].id),
-                        detail: detail.exercises[i],
-                        name: names.exercise(detail.exercises[i].exercise, lang),
-                        // Con la unidad de peso propia del ejercicio (kg o lb).
-                        settings: Units.forExercise(settings, detail.exercises[i].exercise.weightUnit),
+                      child: _SupersetFrame(
+                        superset: supersets[i],
+                        entryId: detail.exercises[i].id,
                         active: active,
-                        isFirst: i == 0,
-                        isLast: i == detail.exercises.length - 1,
+                        child: ExerciseLogCard(
+                          detail: detail.exercises[i],
+                          name: names.exercise(detail.exercises[i].exercise, lang),
+                          // Con la unidad de peso propia del ejercicio (kg o lb).
+                          settings: Units.forExercise(settings, detail.exercises[i].exercise.weightUnit),
+                          active: active,
+                          isFirst: i == 0,
+                          isLast: i == detail.exercises.length - 1,
+                          superset: supersets[i],
+                          canLinkNext: i + 1 < detail.exercises.length &&
+                              canSuperset(detail.exercises[i].exercise.measureType) &&
+                              canSuperset(detail.exercises[i + 1].exercise.measureType),
+                        ),
                       ),
                     ),
                   ),
@@ -485,4 +497,59 @@ class _ElapsedState extends ConsumerState<_Elapsed> {
         formatClock(ref.read(clockProvider)().difference(widget.since).inSeconds),
         key: const Key('workout.elapsed'),
       );
+}
+
+/// Barra a la izquierda que une las tarjetas de una superserie; la primera
+/// lleva el título con la ronda y lo que sigue.
+class _SupersetFrame extends StatelessWidget {
+  const _SupersetFrame({required this.superset, required this.entryId, required this.active, required this.child});
+  final SupersetView? superset;
+  final String entryId;
+  final bool active;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = superset;
+    if (s == null) return child;
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final first = s.members.first.id == entryId;
+    final next = s.next;
+    final letter = supersetLetter(s.letter);
+    final text = [
+      l.supersetTitle(letter),
+      if (active && s.rounds > 0)
+        if (next == null) l.supersetDone else ...[
+          l.supersetRound(next.round + 1, s.rounds),
+          l.supersetNext(s.labelOf(next.member)),
+        ],
+    ].join(' · ');
+    return Padding(
+      padding: EdgeInsets.only(top: first ? 8 : 0, bottom: s.last.id == entryId ? 8 : 0),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(left: BorderSide(color: theme.colorScheme.primary, width: 4)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.only(left: 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (first)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
+                  child: Text(
+                    text,
+                    key: Key('superset.$letter'),
+                    style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary),
+                  ),
+                ),
+              child,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

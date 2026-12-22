@@ -132,6 +132,8 @@ void main() {
     expect((settings.rirEnabled, settings.progressionHints), (false, true));
     expect(ws.map((c) => c.data['name']), contains('rir'));
     expect((await db.select(db.exercises).getSingle()).progressionStepKg, isNull);
-    expect(version.data.values.single, 16);
+    // v17: superseries en el entrenamiento.
+    expect(se.map((c) => c.data['name']), contains('superset_group'));
+    expect(version.data.values.single, 17);
   });
 }

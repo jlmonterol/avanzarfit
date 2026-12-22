@@ -2142,5 +2142,19 @@
   "stepField": "Subir de a ({unit})",
   "@stepField": {"placeholders": {"unit": {"type": "String"}}},
   "stepHint": "Vacío: {step}, el paso normal.",
-  "@stepHint": {"placeholders": {"step": {"type": "String"}}}
+  "@stepHint": {"placeholders": {"step": {"type": "String"}}},
+  "supersetTitle": "Superserie {letter}",
+  "@supersetTitle": {"placeholders": {"letter": {"type": "String"}}},
+  "supersetRound": "Ronda {n} de {total}",
+  "@supersetRound": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "supersetNext": "sigue {label}",
+  "@supersetNext": {"placeholders": {"label": {"type": "String"}}},
+  "supersetDone": "completa",
+  "supersetLink": "Unir con el siguiente",
+  "supersetUnlink": "Separar del siguiente",
+  "supersetUnlinkPrevious": "Separar del anterior",
+  "supersetNoRest": "Sin descanso: sigue {label}",
+  "@supersetNoRest": {"placeholders": {"label": {"type": "String"}}},
+  "supersetRest": "Tras la ronda: {rest}",
+  "@supersetRest": {"placeholders": {"rest": {"type": "String"}}}
 }

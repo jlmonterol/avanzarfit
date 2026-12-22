@@ -273,6 +273,10 @@ class SessionExercises extends Table with UuidPrimaryKey, Timestamps {
   /// Descanso automático elegido durante el entrenamiento (v13): null = el
   /// de la rutina; 0 = ninguno; > 0 = segundos al marcar cada serie.
   IntColumn get restS => integer().nullable()();
+
+  /// Superserie dentro de este entrenamiento (v17), copiada de la rutina:
+  /// ejercicios seguidos con el mismo número.
+  IntColumn get supersetGroup => integer().nullable()();
 }
 
 /// Serie de fuerza o calistenia.

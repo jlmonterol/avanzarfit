@@ -6310,6 +6310,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Vacío: {step}, el paso normal.'**
   String stepHint(String step);
+
+  /// No description provided for @supersetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Superserie {letter}'**
+  String supersetTitle(String letter);
+
+  /// No description provided for @supersetRound.
+  ///
+  /// In es, this message translates to:
+  /// **'Ronda {n} de {total}'**
+  String supersetRound(int n, int total);
+
+  /// No description provided for @supersetNext.
+  ///
+  /// In es, this message translates to:
+  /// **'sigue {label}'**
+  String supersetNext(String label);
+
+  /// No description provided for @supersetDone.
+  ///
+  /// In es, this message translates to:
+  /// **'completa'**
+  String get supersetDone;
+
+  /// No description provided for @supersetLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Unir con el siguiente'**
+  String get supersetLink;
+
+  /// No description provided for @supersetUnlink.
+  ///
+  /// In es, this message translates to:
+  /// **'Separar del siguiente'**
+  String get supersetUnlink;
+
+  /// No description provided for @supersetUnlinkPrevious.
+  ///
+  /// In es, this message translates to:
+  /// **'Separar del anterior'**
+  String get supersetUnlinkPrevious;
+
+  /// No description provided for @supersetNoRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin descanso: sigue {label}'**
+  String supersetNoRest(String label);
+
+  /// No description provided for @supersetRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Tras la ronda: {rest}'**
+  String supersetRest(String rest);
 }
 
 class _AppLocalizationsDelegate

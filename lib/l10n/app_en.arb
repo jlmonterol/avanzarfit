@@ -1810,5 +1810,19 @@
   "stepField": "Increase by ({unit})",
   "@stepField": {"placeholders": {"unit": {"type": "String"}}},
   "stepHint": "Empty: {step}, the usual step.",
-  "@stepHint": {"placeholders": {"step": {"type": "String"}}}
+  "@stepHint": {"placeholders": {"step": {"type": "String"}}},
+  "supersetTitle": "Superset {letter}",
+  "@supersetTitle": {"placeholders": {"letter": {"type": "String"}}},
+  "supersetRound": "Round {n} of {total}",
+  "@supersetRound": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "supersetNext": "next: {label}",
+  "@supersetNext": {"placeholders": {"label": {"type": "String"}}},
+  "supersetDone": "complete",
+  "supersetLink": "Link with next",
+  "supersetUnlink": "Unlink from next",
+  "supersetUnlinkPrevious": "Unlink from previous",
+  "supersetNoRest": "No rest: {label} is next",
+  "@supersetNoRest": {"placeholders": {"label": {"type": "String"}}},
+  "supersetRest": "After the round: {rest}",
+  "@supersetRest": {"placeholders": {"rest": {"type": "String"}}}
 }

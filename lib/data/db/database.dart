@@ -40,7 +40,7 @@ class AppDatabase extends _$AppDatabase {
   /// Subir este número cada vez que cambie el esquema y agregar el paso
   /// correspondiente en [migration].
   @override
-  int get schemaVersion => 16;
+  int get schemaVersion => 17;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -127,6 +127,10 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(exercises, exercises.progressionStepKg);
             await m.addColumn(appSettings, appSettings.rirEnabled);
             await m.addColumn(appSettings, appSettings.progressionHints);
+          }
+          if (from < 17) {
+            // Superseries en el entrenamiento.
+            await m.addColumn(sessionExercises, sessionExercises.supersetGroup);
           }
         },
         beforeOpen: (details) async {
