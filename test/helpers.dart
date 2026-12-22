@@ -11,6 +11,7 @@ import 'package:avanzarfit/core/feedback.dart';
 import 'package:avanzarfit/data/db/database.dart';
 import 'package:avanzarfit/data/db/database_provider.dart';
 import 'package:avanzarfit/features/catalog/data/catalog_repository.dart';
+import 'package:avanzarfit/features/welcome/welcome_screen.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -34,6 +35,7 @@ Future<AppDatabase> pumpApp(
   MemoryPhotoStore? photos,
   FakePhotoPicker? picker,
   bool intro = false,
+  bool welcome = false,
   List<Override> overrides = const [],
 }) async {
   tester.view.physicalSize = size;
@@ -47,6 +49,7 @@ Future<AppDatabase> pumpApp(
     overrides: [
       databaseProvider.overrideWithValue(db),
       introEnabledProvider.overrideWithValue(intro),
+      welcomeEnabledProvider.overrideWithValue(welcome),
       feedbackProvider.overrideWithValue(feedback ?? SilentFeedback()),
       if (clock != null) clockProvider.overrideWithValue(() => clock.now),
       fileIoProvider.overrideWithValue(files ?? FakeFileIo()),

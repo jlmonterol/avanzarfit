@@ -32,9 +32,12 @@ import '../features/routines/presentation/training_calendar_screen.dart';
 import '../features/tools/presentation/energy_screen.dart';
 import '../features/tools/presentation/one_rm_screen.dart';
 import '../features/tools/presentation/tools_screen.dart';
+import '../features/welcome/welcome_screen.dart';
 import 'adaptive_scaffold.dart';
 
 abstract final class Routes {
+  static const welcome = '/bienvenida';
+  static const guide = '/ajustes/guia';
   static const home = '/inicio';
   static const routines = '/rutinas';
   static const timer = '/temporizador';
@@ -127,6 +130,8 @@ GoRouter buildRouter() => GoRouter(
           builder: (_, state) => TimerRunScreen(config: state.extra! as TimerConfig),
         ),
         GoRoute(path: Routes.profile, builder: (_, _) => const ProfileScreen()),
+        GoRoute(path: Routes.welcome, builder: (_, _) => const WelcomeScreen()),
+        GoRoute(path: Routes.guide, builder: (_, _) => const WelcomeScreen(replay: true)),
         GoRoute(path: Routes.archived, builder: (_, _) => const ArchivedScreen()),
         GoRoute(path: Routes.about, builder: (_, _) => const AboutScreen()),
         GoRoute(path: Routes.tools, builder: (_, _) => const ToolsScreen()),

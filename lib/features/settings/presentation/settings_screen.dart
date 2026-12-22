@@ -142,6 +142,13 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const Divider(),
           ListTile(
+            key: const Key('settings.guide'),
+            leading: const Icon(Icons.auto_stories_outlined),
+            title: Text(l.settingsGuide),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.guide),
+          ),
+          ListTile(
             key: const Key('settings.about'),
             leading: const Icon(Icons.info_outline),
             title: Text(l.settingsAbout),

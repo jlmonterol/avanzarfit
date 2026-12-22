@@ -6,6 +6,7 @@ import '../core/units.dart';
 import '../data/db/database_provider.dart';
 import '../data/db/enums.dart';
 import '../features/catalog/data/catalog_repository.dart';
+import '../features/welcome/welcome_screen.dart';
 import '../features/workout/presentation/active_workout.dart';
 import '../l10n/app_localizations.dart';
 import 'intro.dart';
@@ -29,6 +30,7 @@ class AvanzarFitApp extends ConsumerStatefulWidget {
 
 class _AvanzarFitAppState extends ConsumerState<AvanzarFitApp> {
   late final GoRouter _router = buildRouter();
+  bool _welcomeChecked = false;
 
   @override
   void dispose() {
@@ -43,6 +45,13 @@ class _AvanzarFitAppState extends ConsumerState<AvanzarFitApp> {
     // Mientras se leen los ajustes se usan los valores por defecto.
     final settings = ref.watch(settingsProvider).value;
     final language = settings?.language;
+    // La primera vez se abre la guía, debajo del logo de arranque.
+    if (settings != null && !_welcomeChecked) {
+      _welcomeChecked = true;
+      if (!settings.welcomeDone && ref.read(welcomeEnabledProvider)) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _router.go(Routes.welcome));
+      }
+    }
 
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

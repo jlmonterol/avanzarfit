@@ -3377,4 +3377,116 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get archivedSplitHint =>
       'It comes back without routines: add them when you edit it.';
+
+  @override
+  String get welcomeSkip => 'Skip';
+
+  @override
+  String get welcomeNext => 'Next';
+
+  @override
+  String get welcomeDone => 'Done';
+
+  @override
+  String get settingsGuide => 'See the welcome guide';
+
+  @override
+  String get welcomeLogTitle => 'Log';
+
+  @override
+  String get welcomeLogBody => 'Write down each set in seconds.';
+
+  @override
+  String get welcomeLogArt =>
+      'A person lifts a barbell and their set gets checked.';
+
+  @override
+  String get welcomeImproveTitle => 'Beat yourself';
+
+  @override
+  String get welcomeImproveBody =>
+      'See what you did last time and go for more.';
+
+  @override
+  String get welcomeImproveArt =>
+      'The same person lifted 40 kg last time and 42.5 kg today.';
+
+  @override
+  String get welcomeDisciplinesTitle => 'Your way';
+
+  @override
+  String get welcomeDisciplinesBody =>
+      'Each discipline measures your progress differently.';
+
+  @override
+  String get welcomeDisciplinesArt =>
+      'Gym, calisthenics, running, cycling and swimming, each with its own measure.';
+
+  @override
+  String get welcomeProgressTitle => 'See your progress';
+
+  @override
+  String get welcomeProgressBody =>
+      'Records, charts and reports of your effort.';
+
+  @override
+  String get welcomeProgressArt =>
+      'A chart climbs up to a record and a person lifts a trophy.';
+
+  @override
+  String get welcomeLastTime => 'Last time';
+
+  @override
+  String get welcomeToday => 'Today';
+
+  @override
+  String get welcomeRecord => 'Record';
+
+  @override
+  String get welcomeMeasureWeight => 'Weight';
+
+  @override
+  String get welcomeMeasureReps => 'Reps';
+
+  @override
+  String get welcomeMeasurePace => 'Pace';
+
+  @override
+  String get welcomeMeasureDistance => 'Distance';
+
+  @override
+  String get welcomeMeasureTime => 'Time';
+
+  @override
+  String get welcomeStartTitle => 'How do you want to start?';
+
+  @override
+  String get welcomeStartBody => 'You can change everything later in Settings.';
+
+  @override
+  String get welcomeStartProfile => 'Create my profile';
+
+  @override
+  String get welcomeStartSkip => 'Start without a profile';
+
+  @override
+  String get welcomeStartImport => 'I already have a backup';
+
+  @override
+  String get welcomeProfileTitle => 'Your profile';
+
+  @override
+  String get welcomeProfileBody =>
+      'Just enough to start. Fill in the rest whenever you like.';
+
+  @override
+  String get welcomeProfileDisciplines => 'What do you train?';
+
+  @override
+  String welcomeProfileWeight(String unit) {
+    return 'Body weight ($unit, optional)';
+  }
+
+  @override
+  String get welcomeProfileSave => 'Start';
 }

@@ -65,7 +65,9 @@ Future<void> exportBackup(BuildContext context, WidgetRef ref) async {
       () => ref.read(fileIoProvider).saveBytes(backupFileName(DateTime.now()), zip), l.backupSaved);
 }
 
-Future<void> importBackup(BuildContext context, WidgetRef ref) async {
+/// Devuelve si se importó. Con [intoEmpty] (primera vez en este equipo) no
+/// pregunta cómo importarla: no hay datos que combinar ni reemplazar.
+Future<bool> importBackup(BuildContext context, WidgetRef ref, {bool intoEmpty = false}) async {
   final l = AppLocalizations.of(context);
   final service = ref.read(backupServiceProvider);
   final Uint8List? bytes;
@@ -73,22 +75,24 @@ Future<void> importBackup(BuildContext context, WidgetRef ref) async {
     bytes = await ref.read(fileIoProvider).openBytes();
   } catch (_) {
     if (context.mounted) _snack(context, l.fileErrorOpen);
-    return;
+    return false;
   }
-  if (bytes == null || !context.mounted) return;
+  if (bytes == null || !context.mounted) return false;
   final ParsedBackup parsed;
   try {
     parsed = service.parseBytes(bytes);
   } on BackupFormatException catch (e) {
     _snack(context, _errorText(l, e.reason, routines: false));
-    return;
+    return false;
   }
 
-  final mode = await showDialog<ImportMode>(
-    context: context,
-    builder: (context) => _ImportModeDialog(summary: parsed.summary),
-  );
-  if (mode == null || !context.mounted) return;
+  final mode = intoEmpty
+      ? ImportMode.merge
+      : await showDialog<ImportMode>(
+          context: context,
+          builder: (context) => _ImportModeDialog(summary: parsed.summary),
+        );
+  if (mode == null || !context.mounted) return false;
   if (mode == ImportMode.replace) {
     final ok = await showDialog<bool>(
       context: context,
@@ -114,13 +118,15 @@ Future<void> importBackup(BuildContext context, WidgetRef ref) async {
         ],
       ),
     );
-    if (ok != true || !context.mounted) return;
+    if (ok != true || !context.mounted) return false;
   }
   try {
     await service.import(parsed, mode);
     if (context.mounted) _snack(context, l.backupImported);
+    return true;
   } catch (_) {
     if (context.mounted) _snack(context, l.fileErrorCorrupt);
+    return false;
   }
 }
 

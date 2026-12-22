@@ -40,7 +40,7 @@ class AppDatabase extends _$AppDatabase {
   /// Subir este número cada vez que cambie el esquema y agregar el paso
   /// correspondiente en [migration].
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -115,6 +115,11 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(workoutSets, workoutSets.completedAt);
             await m.createTable(savedPlates);
             await m.addColumn(appSettings, appSettings.reportOptionsJson);
+          }
+          if (from < 15) {
+            // Guía de la primera vez: quien ya usaba la app no la ve.
+            await m.addColumn(appSettings, appSettings.welcomeDone);
+            await update(appSettings).write(const AppSettingsCompanion(welcomeDone: Value(true)));
           }
         },
         beforeOpen: (details) async {

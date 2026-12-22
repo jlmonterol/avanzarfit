@@ -5872,6 +5872,210 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Vuelve sin rutinas: agrégalas al editarla.'**
   String get archivedSplitHint;
+
+  /// No description provided for @welcomeSkip.
+  ///
+  /// In es, this message translates to:
+  /// **'Saltar'**
+  String get welcomeSkip;
+
+  /// No description provided for @welcomeNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get welcomeNext;
+
+  /// No description provided for @welcomeDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo'**
+  String get welcomeDone;
+
+  /// No description provided for @settingsGuide.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver la guía de inicio'**
+  String get settingsGuide;
+
+  /// No description provided for @welcomeLogTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra'**
+  String get welcomeLogTitle;
+
+  /// No description provided for @welcomeLogBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Anota cada serie en segundos.'**
+  String get welcomeLogBody;
+
+  /// No description provided for @welcomeLogArt.
+  ///
+  /// In es, this message translates to:
+  /// **'Una persona levanta una barra y su serie queda marcada.'**
+  String get welcomeLogArt;
+
+  /// No description provided for @welcomeImproveTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Supérate'**
+  String get welcomeImproveTitle;
+
+  /// No description provided for @welcomeImproveBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Ves lo que hiciste la última vez y vas por más.'**
+  String get welcomeImproveBody;
+
+  /// No description provided for @welcomeImproveArt.
+  ///
+  /// In es, this message translates to:
+  /// **'La misma persona levantó 40 kg la última vez y 42,5 kg hoy.'**
+  String get welcomeImproveArt;
+
+  /// No description provided for @welcomeDisciplinesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'A tu manera'**
+  String get welcomeDisciplinesTitle;
+
+  /// No description provided for @welcomeDisciplinesBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada disciplina mide tu progreso a su modo.'**
+  String get welcomeDisciplinesBody;
+
+  /// No description provided for @welcomeDisciplinesArt.
+  ///
+  /// In es, this message translates to:
+  /// **'Gimnasio, calistenia, running, ciclismo y natación, cada una con su medida.'**
+  String get welcomeDisciplinesArt;
+
+  /// No description provided for @welcomeProgressTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira tu avance'**
+  String get welcomeProgressTitle;
+
+  /// No description provided for @welcomeProgressBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Récords, gráficas e informes de tu esfuerzo.'**
+  String get welcomeProgressBody;
+
+  /// No description provided for @welcomeProgressArt.
+  ///
+  /// In es, this message translates to:
+  /// **'Una gráfica sube hasta un récord y una persona levanta un trofeo.'**
+  String get welcomeProgressArt;
+
+  /// No description provided for @welcomeLastTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Última vez'**
+  String get welcomeLastTime;
+
+  /// No description provided for @welcomeToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy'**
+  String get welcomeToday;
+
+  /// No description provided for @welcomeRecord.
+  ///
+  /// In es, this message translates to:
+  /// **'Récord'**
+  String get welcomeRecord;
+
+  /// No description provided for @welcomeMeasureWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso'**
+  String get welcomeMeasureWeight;
+
+  /// No description provided for @welcomeMeasureReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Repeticiones'**
+  String get welcomeMeasureReps;
+
+  /// No description provided for @welcomeMeasurePace.
+  ///
+  /// In es, this message translates to:
+  /// **'Ritmo'**
+  String get welcomeMeasurePace;
+
+  /// No description provided for @welcomeMeasureDistance.
+  ///
+  /// In es, this message translates to:
+  /// **'Distancia'**
+  String get welcomeMeasureDistance;
+
+  /// No description provided for @welcomeMeasureTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo'**
+  String get welcomeMeasureTime;
+
+  /// No description provided for @welcomeStartTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cómo quieres empezar?'**
+  String get welcomeStartTitle;
+
+  /// No description provided for @welcomeStartBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes cambiarlo todo después en Ajustes.'**
+  String get welcomeStartBody;
+
+  /// No description provided for @welcomeStartProfile.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear mi perfil'**
+  String get welcomeStartProfile;
+
+  /// No description provided for @welcomeStartSkip.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar sin perfil'**
+  String get welcomeStartSkip;
+
+  /// No description provided for @welcomeStartImport.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya tengo una copia de seguridad'**
+  String get welcomeStartImport;
+
+  /// No description provided for @welcomeProfileTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu perfil'**
+  String get welcomeProfileTitle;
+
+  /// No description provided for @welcomeProfileBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo justo para empezar. El resto lo completas cuando quieras.'**
+  String get welcomeProfileBody;
+
+  /// No description provided for @welcomeProfileDisciplines.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué entrenas?'**
+  String get welcomeProfileDisciplines;
+
+  /// No description provided for @welcomeProfileWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso corporal ({unit}, opcional)'**
+  String welcomeProfileWeight(String unit);
+
+  /// No description provided for @welcomeProfileSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar'**
+  String get welcomeProfileSave;
 }
 
 class _AppLocalizationsDelegate

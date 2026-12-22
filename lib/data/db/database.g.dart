@@ -152,6 +152,21 @@ class $AppSettingsTable extends AppSettings
     requiredDuringInsert: false,
     defaultValue: const Constant(25),
   );
+  static const VerificationMeta _welcomeDoneMeta = const VerificationMeta(
+    'welcomeDone',
+  );
+  @override
+  late final GeneratedColumn<bool> welcomeDone = GeneratedColumn<bool>(
+    'welcome_done',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("welcome_done" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -167,6 +182,7 @@ class $AppSettingsTable extends AppSettings
     weeklySetsMax,
     poolUnit,
     poolLength,
+    welcomeDone,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -246,6 +262,15 @@ class $AppSettingsTable extends AppSettings
         poolLength.isAcceptableOrUnknown(data['pool_length']!, _poolLengthMeta),
       );
     }
+    if (data.containsKey('welcome_done')) {
+      context.handle(
+        _welcomeDoneMeta,
+        welcomeDone.isAcceptableOrUnknown(
+          data['welcome_done']!,
+          _welcomeDoneMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -315,6 +340,10 @@ class $AppSettingsTable extends AppSettings
         DriftSqlType.int,
         data['${effectivePrefix}pool_length'],
       )!,
+      welcomeDone: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}welcome_done'],
+      )!,
     );
   }
 
@@ -364,6 +393,9 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
   /// Piscina para natación (v9): unidad y largo (25 o 50).
   final PoolUnit poolUnit;
   final int poolLength;
+
+  /// Ya se vio la guía de la primera vez (v15).
+  final bool welcomeDone;
   const AppSetting({
     required this.id,
     this.language,
@@ -378,6 +410,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     required this.weeklySetsMax,
     required this.poolUnit,
     required this.poolLength,
+    required this.welcomeDone,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -419,6 +452,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       );
     }
     map['pool_length'] = Variable<int>(poolLength);
+    map['welcome_done'] = Variable<bool>(welcomeDone);
     return map;
   }
 
@@ -445,6 +479,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       weeklySetsMax: Value(weeklySetsMax),
       poolUnit: Value(poolUnit),
       poolLength: Value(poolLength),
+      welcomeDone: Value(welcomeDone),
     );
   }
 
@@ -477,6 +512,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
         serializer.fromJson<String>(json['poolUnit']),
       ),
       poolLength: serializer.fromJson<int>(json['poolLength']),
+      welcomeDone: serializer.fromJson<bool>(json['welcomeDone']),
     );
   }
   @override
@@ -504,6 +540,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
         $AppSettingsTable.$converterpoolUnit.toJson(poolUnit),
       ),
       'poolLength': serializer.toJson<int>(poolLength),
+      'welcomeDone': serializer.toJson<bool>(welcomeDone),
     };
   }
 
@@ -521,6 +558,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     int? weeklySetsMax,
     PoolUnit? poolUnit,
     int? poolLength,
+    bool? welcomeDone,
   }) => AppSetting(
     id: id ?? this.id,
     language: language.present ? language.value : this.language,
@@ -539,6 +577,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     weeklySetsMax: weeklySetsMax ?? this.weeklySetsMax,
     poolUnit: poolUnit ?? this.poolUnit,
     poolLength: poolLength ?? this.poolLength,
+    welcomeDone: welcomeDone ?? this.welcomeDone,
   );
   AppSetting copyWithCompanion(AppSettingsCompanion data) {
     return AppSetting(
@@ -573,6 +612,9 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       poolLength: data.poolLength.present
           ? data.poolLength.value
           : this.poolLength,
+      welcomeDone: data.welcomeDone.present
+          ? data.welcomeDone.value
+          : this.welcomeDone,
     );
   }
 
@@ -591,7 +633,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           ..write('weeklySetsMin: $weeklySetsMin, ')
           ..write('weeklySetsMax: $weeklySetsMax, ')
           ..write('poolUnit: $poolUnit, ')
-          ..write('poolLength: $poolLength')
+          ..write('poolLength: $poolLength, ')
+          ..write('welcomeDone: $welcomeDone')
           ..write(')'))
         .toString();
   }
@@ -611,6 +654,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     weeklySetsMax,
     poolUnit,
     poolLength,
+    welcomeDone,
   );
   @override
   bool operator ==(Object other) =>
@@ -628,7 +672,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           other.weeklySetsMin == this.weeklySetsMin &&
           other.weeklySetsMax == this.weeklySetsMax &&
           other.poolUnit == this.poolUnit &&
-          other.poolLength == this.poolLength);
+          other.poolLength == this.poolLength &&
+          other.welcomeDone == this.welcomeDone);
 }
 
 class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
@@ -645,6 +690,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
   final Value<int> weeklySetsMax;
   final Value<PoolUnit> poolUnit;
   final Value<int> poolLength;
+  final Value<bool> welcomeDone;
   const AppSettingsCompanion({
     this.id = const Value.absent(),
     this.language = const Value.absent(),
@@ -659,6 +705,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.weeklySetsMax = const Value.absent(),
     this.poolUnit = const Value.absent(),
     this.poolLength = const Value.absent(),
+    this.welcomeDone = const Value.absent(),
   });
   AppSettingsCompanion.insert({
     this.id = const Value.absent(),
@@ -674,6 +721,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.weeklySetsMax = const Value.absent(),
     this.poolUnit = const Value.absent(),
     this.poolLength = const Value.absent(),
+    this.welcomeDone = const Value.absent(),
   });
   static Insertable<AppSetting> custom({
     Expression<int>? id,
@@ -689,6 +737,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Expression<int>? weeklySetsMax,
     Expression<String>? poolUnit,
     Expression<int>? poolLength,
+    Expression<bool>? welcomeDone,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -704,6 +753,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
       if (weeklySetsMax != null) 'weekly_sets_max': weeklySetsMax,
       if (poolUnit != null) 'pool_unit': poolUnit,
       if (poolLength != null) 'pool_length': poolLength,
+      if (welcomeDone != null) 'welcome_done': welcomeDone,
     });
   }
 
@@ -721,6 +771,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Value<int>? weeklySetsMax,
     Value<PoolUnit>? poolUnit,
     Value<int>? poolLength,
+    Value<bool>? welcomeDone,
   }) {
     return AppSettingsCompanion(
       id: id ?? this.id,
@@ -736,6 +787,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
       weeklySetsMax: weeklySetsMax ?? this.weeklySetsMax,
       poolUnit: poolUnit ?? this.poolUnit,
       poolLength: poolLength ?? this.poolLength,
+      welcomeDone: welcomeDone ?? this.welcomeDone,
     );
   }
 
@@ -789,6 +841,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     if (poolLength.present) {
       map['pool_length'] = Variable<int>(poolLength.value);
     }
+    if (welcomeDone.present) {
+      map['welcome_done'] = Variable<bool>(welcomeDone.value);
+    }
     return map;
   }
 
@@ -807,7 +862,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
           ..write('weeklySetsMin: $weeklySetsMin, ')
           ..write('weeklySetsMax: $weeklySetsMax, ')
           ..write('poolUnit: $poolUnit, ')
-          ..write('poolLength: $poolLength')
+          ..write('poolLength: $poolLength, ')
+          ..write('welcomeDone: $welcomeDone')
           ..write(')'))
         .toString();
   }
@@ -11275,6 +11331,7 @@ typedef $$AppSettingsTableCreateCompanionBuilder =
       Value<int> weeklySetsMax,
       Value<PoolUnit> poolUnit,
       Value<int> poolLength,
+      Value<bool> welcomeDone,
     });
 typedef $$AppSettingsTableUpdateCompanionBuilder =
     AppSettingsCompanion Function({
@@ -11291,6 +11348,7 @@ typedef $$AppSettingsTableUpdateCompanionBuilder =
       Value<int> weeklySetsMax,
       Value<PoolUnit> poolUnit,
       Value<int> poolLength,
+      Value<bool> welcomeDone,
     });
 
 class $$AppSettingsTableFilterComposer
@@ -11370,6 +11428,11 @@ class $$AppSettingsTableFilterComposer
     column: $table.poolLength,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<bool> get welcomeDone => $composableBuilder(
+    column: $table.welcomeDone,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$AppSettingsTableOrderingComposer
@@ -11445,6 +11508,11 @@ class $$AppSettingsTableOrderingComposer
     column: $table.poolLength,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get welcomeDone => $composableBuilder(
+    column: $table.welcomeDone,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AppSettingsTableAnnotationComposer
@@ -11514,6 +11582,11 @@ class $$AppSettingsTableAnnotationComposer
     column: $table.poolLength,
     builder: (column) => column,
   );
+
+  GeneratedColumn<bool> get welcomeDone => $composableBuilder(
+    column: $table.welcomeDone,
+    builder: (column) => column,
+  );
 }
 
 class $$AppSettingsTableTableManager
@@ -11560,6 +11633,7 @@ class $$AppSettingsTableTableManager
                 Value<int> weeklySetsMax = const Value.absent(),
                 Value<PoolUnit> poolUnit = const Value.absent(),
                 Value<int> poolLength = const Value.absent(),
+                Value<bool> welcomeDone = const Value.absent(),
               }) => AppSettingsCompanion(
                 id: id,
                 language: language,
@@ -11574,6 +11648,7 @@ class $$AppSettingsTableTableManager
                 weeklySetsMax: weeklySetsMax,
                 poolUnit: poolUnit,
                 poolLength: poolLength,
+                welcomeDone: welcomeDone,
               ),
           createCompanionCallback:
               ({
@@ -11590,6 +11665,7 @@ class $$AppSettingsTableTableManager
                 Value<int> weeklySetsMax = const Value.absent(),
                 Value<PoolUnit> poolUnit = const Value.absent(),
                 Value<int> poolLength = const Value.absent(),
+                Value<bool> welcomeDone = const Value.absent(),
               }) => AppSettingsCompanion.insert(
                 id: id,
                 language: language,
@@ -11604,6 +11680,7 @@ class $$AppSettingsTableTableManager
                 weeklySetsMax: weeklySetsMax,
                 poolUnit: poolUnit,
                 poolLength: poolLength,
+                welcomeDone: welcomeDone,
               ),
           withReferenceMapper: (p0) => p0
               .map(

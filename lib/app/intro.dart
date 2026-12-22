@@ -8,6 +8,13 @@ import '../l10n/app_localizations.dart';
 /// Si se muestra el intro al abrir la app. Las pruebas lo apagan.
 final introEnabledProvider = Provider<bool>((ref) => true);
 
+/// Si el logo de arranque sigue a la vista (la guía espera para animarse).
+final introVisibleProvider = Provider<ValueNotifier<bool>>((ref) {
+  final visible = ValueNotifier(ref.read(introEnabledProvider));
+  ref.onDispose(visible.dispose);
+  return visible;
+});
+
 /// Azul del ícono: fondo del intro y de la pantalla de inicio de Android.
 const introBackground = Color(0xFF1C2939);
 const _introGreen = Color(0xFF7BD88F);
@@ -47,6 +54,7 @@ class _IntroGateState extends ConsumerState<IntroGate> {
     if (_closing || !mounted) return;
     _timer?.cancel();
     setState(() => _closing = true);
+    ref.read(introVisibleProvider).value = false;
   }
 
   @override

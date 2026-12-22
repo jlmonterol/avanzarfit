@@ -64,6 +64,9 @@ class AppSettings extends Table {
   TextColumn get poolUnit => textEnum<PoolUnit>().withDefault(Constant(PoolUnit.m.name))();
   IntColumn get poolLength => integer().withDefault(const Constant(25))();
 
+  /// Ya se vio la guía de la primera vez (v15).
+  BoolColumn get welcomeDone => boolean().withDefault(const Constant(false))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }

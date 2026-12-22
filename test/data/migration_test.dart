@@ -126,6 +126,8 @@ void main() {
     expect(st2.map((c) => c.data['name']), contains('report_options_json'));
     final sp = await db.customSelect('PRAGMA table_info(saved_plates)').get();
     expect(sp.map((c) => c.data['name']), containsAll(['name', 'meal', 'items_json']));
-    expect(version.data.values.single, 14);
+    // v15: quien ya usaba la app no ve la guía de la primera vez.
+    expect(settings.welcomeDone, isTrue);
+    expect(version.data.values.single, 15);
   });
 }
