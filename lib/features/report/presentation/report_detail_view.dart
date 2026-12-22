@@ -388,10 +388,15 @@ class ReportDetail extends StatelessWidget {
                     MuscleFigure(
                       key: Key('report.detail.figure.${e.entry.id}'),
                       groupKey: group == null ? null : labels.muscleKey?.call(group),
-                      height: 52,
+                      also: [
+                        for (final g in labels.exerciseOtherMuscles?.call(e.exercise.id) ?? const <String>[])
+                          ?labels.muscleKey?.call(g),
+                      ],
+                      height: 64,
                       body: ReportColors.tile,
-                      outline: const Color(0xFFB0BAC4),
-                      active: ReportColors.greenBar,
+                      outline: const Color(0xFF7C8894),
+                      active: muscleColors(Brightness.light).main,
+                      activeAlso: muscleColors(Brightness.light).also,
                     ),
                   if (caption != null)
                     Text(

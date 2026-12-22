@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/widgets/discipline_icon.dart';
-import '../../../data/db/database.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/catalog_repository.dart';
 import '../data/technique_repository.dart';
@@ -28,8 +27,6 @@ class TechniqueScreen extends ConsumerWidget {
     if (technique == null || exercise == null) {
       return Scaffold(appBar: AppBar(), body: const Center(child: CircularProgressIndicator()));
     }
-    final muscles = [for (final g in exercise.groups) (names.lookup(g, lang) ?? g).toLowerCase()];
-    final swim = exercise.discipline == Discipline.swimming;
 
     Widget card(IconData icon, String title, List<Widget> children, {Color? color}) => Card(
           color: color,
@@ -75,30 +72,14 @@ class TechniqueScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      if (swim)
-                        DisciplineIcon(exercise.discipline, size: 56, color: theme.colorScheme.primary)
-                      else
-                        MuscleFigure(groupKey: exercise.groups.firstOrNull, height: 120),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(names.lookup(builtinKey, lang) ?? '', style: theme.textTheme.headlineSmall),
-                            if (muscles.isNotEmpty) ...[
-                              const SizedBox(height: 4),
-                              Text(l.techniqueMain(muscles.first), key: const Key('technique.main')),
-                            ],
-                            if (muscles.length > 1)
-                              Text(l.techniqueAlso(muscles.skip(1).join(', ')),
-                                  key: const Key('technique.also'), style: theme.textTheme.bodySmall),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                  Text(names.lookup(builtinKey, lang) ?? '',
+                      textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
+                  const SizedBox(height: 12),
+                  if (exercise.groups.isEmpty)
+                    Center(
+                        child: DisciplineIcon(exercise.discipline, size: 56, color: theme.colorScheme.primary))
+                  else
+                    MuscleSummary(groups: exercise.groups, nameOf: (g) => names.lookup(g, lang) ?? g),
                   const SizedBox(height: 12),
                   card(Icons.format_list_numbered, l.techniqueSteps, [
                     for (final (i, s) in technique.steps.indexed)

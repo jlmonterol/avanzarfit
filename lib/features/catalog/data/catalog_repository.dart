@@ -7,11 +7,12 @@ import '../../../data/db/database_provider.dart';
 import '../../../data/db/tables.dart' show nowUtc;
 import '../../../data/seed/catalog_seed.dart';
 
-/// Ejercicio con su grupo muscular principal (si tiene).
+/// Ejercicio con sus grupos musculares: el principal (si tiene) y los demás.
 class CatalogExercise {
-  const CatalogExercise(this.exercise, this.primaryGroupId);
+  const CatalogExercise(this.exercise, this.primaryGroupId, [this.otherGroupIds = const []]);
   final Exercise exercise;
   final String? primaryGroupId;
+  final List<String> otherGroupIds;
 
   String get id => exercise.id;
   bool get isBuiltin => exercise.builtinKey != null;
@@ -27,21 +28,29 @@ class CatalogRepository {
   Stream<List<CatalogExercise>> watchExercises({bool includeArchived = false}) {
     final link = _db.exerciseMuscleGroups;
     final query = _db.select(_db.exercises).join([
-      leftOuterJoin(
-        link,
-        link.exerciseId.equalsExp(_db.exercises.id) & link.isPrimary.equals(true),
-      ),
+      leftOuterJoin(link, link.exerciseId.equalsExp(_db.exercises.id)),
     ]);
     if (!includeArchived) {
       query.where(_db.exercises.archived.equals(false));
     }
-    return query.watch().map((rows) => [
-          for (final r in rows)
-            CatalogExercise(
-              r.readTable(_db.exercises),
-              r.readTableOrNull(link)?.muscleGroupId,
-            ),
-        ]);
+    // Una fila por grupo: se juntan las de un mismo ejercicio.
+    return query.watch().map((rows) {
+      final byId = <String, (Exercise, List<ExerciseMuscleGroup>)>{};
+      for (final r in rows) {
+        final e = r.readTable(_db.exercises);
+        final g = r.readTableOrNull(link);
+        final (_, links) = byId.putIfAbsent(e.id, () => (e, []));
+        if (g != null) links.add(g);
+      }
+      return [
+        for (final (e, links) in byId.values)
+          CatalogExercise(
+            e,
+            links.where((g) => g.isPrimary).firstOrNull?.muscleGroupId,
+            [for (final g in links) if (!g.isPrimary) g.muscleGroupId],
+          ),
+      ];
+    });
   }
 
   Future<CatalogExercise?> getExercise(String id) async {

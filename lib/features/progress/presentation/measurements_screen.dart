@@ -12,7 +12,6 @@ import '../../../core/widgets/number_field.dart';
 import '../../../data/db/database.dart';
 import '../../../data/db/database_provider.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../catalog/presentation/muscle_figure.dart' show bodySilhouette;
 import '../../goals/presentation/goal_widgets.dart';
 import '../../profile/data/profile_repository.dart';
 import '../domain/progress_math.dart';
@@ -437,7 +436,7 @@ class _BodyMapPainter extends CustomPainter {
   final Set<BodySite> measured;
   final ColorScheme scheme;
 
-  static final _body = bodySilhouette();
+  static final _body = _bodySilhouette();
 
   /// Dónde va la cinta en la silueta (100×220).
   static Rect _tape(BodySite s) => switch (s) {
@@ -608,4 +607,34 @@ class _MeasurementsDialogState extends State<_MeasurementsDialog> {
       ],
     );
   }
+}
+
+/// Silueta de una vista (100×220).
+Path _bodySilhouette() {
+  final p = Path()
+    ..addOval(Rect.fromCircle(center: const Offset(50, 16), radius: 11))
+    ..addRect(const Rect.fromLTRB(45, 25, 55, 36))
+    // Torso.
+    ..moveTo(26, 40)
+    ..quadraticBezierTo(50, 32, 74, 40)
+    ..lineTo(67, 112)
+    ..lineTo(33, 112)
+    ..close()
+    // Cadera.
+    ..addRRect(RRect.fromLTRBR(33, 106, 67, 130, const Radius.circular(8)));
+  for (final m in [false, true]) {
+    double x(double v) => m ? 100 - v : v;
+    void box(double l, double t, double r, double b, double rad) {
+      final a = x(l), c = x(r);
+      p.addRRect(RRect.fromLTRBR(a < c ? a : c, t, a < c ? c : a, b, Radius.circular(rad)));
+    }
+
+    box(16, 40, 27.5, 88, 6); // brazo
+    box(12.5, 86, 24, 128, 5); // antebrazo
+    p.addOval(Rect.fromCircle(center: Offset(x(18), 134), radius: 5)); // mano
+    box(33.5, 120, 49.6, 176, 7); // muslo
+    box(35.5, 172, 48, 212, 5); // pierna
+    box(35, 210, 48, 217, 3); // pie
+  }
+  return p;
 }

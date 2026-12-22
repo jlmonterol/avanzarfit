@@ -56,7 +56,8 @@ class _ExerciseListState extends ConsumerState<ExerciseList> {
           (e, searchScore(tokens, nameOf(e), names.searchNames(e.exercise))),
     ].where((x) => x.$2 > 0).toList();
 
-    Widget figureOf(CatalogExercise e, double height) => isCardio(e)
+    // En un ejercicio, también los otros músculos; en una sección, solo el suyo.
+    Widget figureOf(CatalogExercise e, double height, {bool all = true}) => isCardio(e)
         ? SizedBox(
             width: height,
             height: height,
@@ -64,7 +65,11 @@ class _ExerciseListState extends ConsumerState<ExerciseList> {
               child: DisciplineIcon(e.exercise.discipline, color: theme.colorScheme.primary, size: height * 0.6),
             ),
           )
-        : MuscleFigure(groupKey: groupRows[e.primaryGroupId]?.builtinKey, height: height);
+        : MuscleFigure(
+            groupKey: groupRows[e.primaryGroupId]?.builtinKey,
+            also: all ? [for (final g in e.otherGroupIds) ?groupRows[g]?.builtinKey] : const [],
+            height: height,
+          );
 
     Widget tile(CatalogExercise e, {bool withFigure = false}) => ListTile(
           key: Key('exercise.${e.exercise.builtinKey ?? e.id}'),
@@ -109,7 +114,7 @@ class _ExerciseListState extends ConsumerState<ExerciseList> {
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
             child: Row(
               children: [
-                figureOf(e, 56),
+                figureOf(e, 56, all: false),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(section,

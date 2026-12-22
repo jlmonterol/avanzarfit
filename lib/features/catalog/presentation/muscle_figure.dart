@@ -1,27 +1,44 @@
-import 'dart:typed_data';
-
 import 'package:material_ui/material_ui.dart';
 
-/// Silueta del cuerpo de frente y de espalda con un grupo muscular del
-/// catálogo base resaltado. Dibujo propio y vectorial: se ve igual en todas
-/// las plataformas. Para grupos propios (sin clave) muestra un ícono.
+import '../../../l10n/app_localizations.dart';
+import 'muscle_figure_data.dart';
+
+/// Verde y azul del logo: músculo principal y músculos que también trabajan.
+({Color main, Color also}) muscleColors(Brightness b) => b == Brightness.dark
+    ? (main: const Color(0xFF22D884), also: const Color(0xFF2AA5DE))
+    : (main: const Color(0xFF1FAE6B), also: const Color(0xFF35B6EA));
+
+/// Figura del cuerpo de frente y de espalda (y de lado, si se pide) con los
+/// músculos que se trabajan resaltados. Para grupos propios (sin clave)
+/// muestra un ícono.
 class MuscleFigure extends StatelessWidget {
   const MuscleFigure({
     super.key,
     required this.groupKey,
+    this.also = const [],
     this.height = 56,
+    this.side = false,
     this.body,
     this.outline,
     this.active,
+    this.activeAlso,
   });
 
-  /// `builtinKey` del grupo muscular (chest, lats…), o null.
+  /// `builtinKey` del grupo muscular principal (chest, lats…), o null.
   final String? groupKey;
+
+  /// Claves de los otros grupos que trabaja.
+  final Iterable<String> also;
   final double height;
+
+  /// Agrega la vista de lado.
+  final bool side;
 
   /// Colores fijos (p. ej. en el informe, que no sigue el tema); si faltan,
   /// los del tema.
-  final Color? body, outline, active;
+  final Color? body, outline, active, activeAlso;
+
+  static const _gap = 0.02;
 
   @override
   Widget build(BuildContext context) {
@@ -34,21 +51,71 @@ class MuscleFigure extends StatelessWidget {
         child: Icon(Icons.fitness_center, size: height * 0.5, color: outline ?? scheme.onSurfaceVariant),
       );
     }
+    final views = [_front, _back, if (side) _side];
+    final colors = muscleColors(scheme.brightness);
     return ExcludeSemantics(
-      child: SizedBox(
-        // Dos vistas de proporción 100×220 una al lado de la otra.
-        width: height * 200 / 220,
-        height: height,
-        child: CustomPaint(
-          painter: _FigurePainter(
-            highlight: key,
-            body: body ?? scheme.surfaceContainerHighest,
-            outline: outline ?? scheme.outlineVariant,
-            muscle: (outline ?? scheme.outlineVariant).withValues(alpha: 0.6),
-            active: active ?? scheme.primary,
-          ),
+      child: CustomPaint(
+        size: Size(
+          height * (views.fold(0.0, (w, v) => w + v.data.w / v.data.h) + _gap * (views.length - 1)),
+          height,
+        ),
+        painter: _FigurePainter(
+          views: views,
+          main: key,
+          also: {...also},
+          body: body ?? scheme.surfaceContainerHighest,
+          // En pequeño las líneas ocupan mucho: más suaves, para que resalte
+          // el músculo.
+          outline: outline ?? (height < 80 ? scheme.outlineVariant : scheme.outline),
+          active: active ?? colors.main,
+          activeAlso: activeAlso ?? colors.also,
         ),
       ),
+    );
+  }
+}
+
+/// Figura grande con las tres vistas y, debajo, qué trabaja un ejercicio.
+class MuscleSummary extends StatelessWidget {
+  const MuscleSummary({super.key, required this.groups, required this.nameOf, this.height = 210});
+
+  /// Claves de los grupos; el primero es el principal.
+  final List<String> groups;
+  final String Function(String key) nameOf;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    final colors = muscleColors(Theme.of(context).brightness);
+    final names = [for (final g in groups) nameOf(g).toLowerCase()];
+    Widget line(Key key, Color color, String s, TextStyle? style) => Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 12,
+                height: 12,
+                decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
+              ),
+              const SizedBox(width: 8),
+              Flexible(child: Text(s, key: key, style: style)),
+            ],
+          ),
+        );
+    return Column(
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: MuscleFigure(groupKey: groups.first, also: groups.skip(1), height: height, side: true),
+        ),
+        const SizedBox(height: 6),
+        line(const Key('muscles.main'), colors.main, l.techniqueMain(names.first), text.bodyLarge),
+        if (names.length > 1)
+          line(const Key('muscles.also'), colors.also, l.techniqueAlso(names.skip(1).join(', ')), text.bodyMedium),
+      ],
     );
   }
 }
@@ -58,124 +125,105 @@ const _known = {
   'abs', 'obliques', 'quads', 'hamstrings', 'glutes', 'adductors', 'abductors', 'calves', 'full_body',
 };
 
-/// Región de un músculo: forma en coordenadas de una vista (100×220) que se
-/// dibuja también en espejo.
-class _Region {
-  const _Region(this.group, this.shape, {this.mirror = true});
-  final String group;
-  final Path Function() shape;
-  final bool mirror;
+final _front = _View(figureFront), _back = _View(figureBack), _side = _View(figureSide);
+
+/// Una vista con sus trazos ya convertidos; se hace una sola vez.
+class _View {
+  _View(this.data);
+  final FigureData data;
+  late final Path body = parseFigurePath(data.body);
+  late final Path lines = parseFigurePath(data.lines);
+  late final Path joints = parseFigurePath(data.joints);
+  late final Map<String, Path> muscles = data.muscles.map((k, d) => MapEntry(k, parseFigurePath(d)));
 }
 
-Path _oval(double cx, double cy, double rx, double ry) =>
-    Path()..addOval(Rect.fromCenter(center: Offset(cx, cy), width: rx * 2, height: ry * 2));
+final _token = RegExp(r'[MLCZ]|-?\d*\.?\d+');
 
-Path _box(double l, double t, double r, double b, double radius) =>
-    Path()..addRRect(RRect.fromLTRBR(l, t, r, b, Radius.circular(radius)));
-
-final _front = <_Region>[
-  _Region('shoulders', () => _oval(27, 45, 8, 7)),
-  _Region('chest', () => _box(33, 44, 49.2, 63, 7)),
-  _Region('biceps', () => _oval(21.5, 64, 4.8, 13)),
-  _Region('forearms', () => _oval(18, 105, 4.6, 15)),
-  _Region('abs', () => _box(42.5, 67, 57.5, 106, 5), mirror: false),
-  _Region('obliques', () => _box(34.5, 69, 41.2, 104, 4)),
-  _Region('abductors', () => _oval(35, 128, 3.2, 8)),
-  _Region('quads', () => _oval(42.3, 150, 6.6, 21)),
-  _Region('adductors', () => _oval(48, 140, 2.4, 11)),
-  _Region('calves', () => _oval(41.5, 192, 4, 13)),
-];
-
-final _back = <_Region>[
-  _Region('upper_back', () => _box(38, 36, 62, 58, 9), mirror: false),
-  _Region('shoulders', () => _oval(27, 45, 8, 7)),
-  _Region('lats', () => _oval(39, 74, 7, 17)),
-  _Region('lower_back', () => _box(42.5, 91, 57.5, 108, 5), mirror: false),
-  _Region('triceps', () => _oval(21.5, 64, 4.8, 13)),
-  _Region('forearms', () => _oval(18, 105, 4.6, 15)),
-  _Region('abductors', () => _oval(35, 116, 3.4, 7)),
-  _Region('glutes', () => _oval(42.5, 123, 8, 9)),
-  _Region('hamstrings', () => _oval(42.3, 154, 6.2, 18)),
-  _Region('calves', () => _oval(42, 190, 5, 13)),
-];
-
-/// Silueta de una vista (100×220).
-Path bodySilhouette() {
-  final p = Path()
-    ..addOval(Rect.fromCircle(center: const Offset(50, 16), radius: 11))
-    ..addRect(const Rect.fromLTRB(45, 25, 55, 36))
-    // Torso.
-    ..moveTo(26, 40)
-    ..quadraticBezierTo(50, 32, 74, 40)
-    ..lineTo(67, 112)
-    ..lineTo(33, 112)
-    ..close()
-    // Cadera.
-    ..addRRect(RRect.fromLTRBR(33, 106, 67, 130, const Radius.circular(8)));
-  for (final m in [false, true]) {
-    double x(double v) => m ? 100 - v : v;
-    void box(double l, double t, double r, double b, double rad) {
-      final a = x(l), c = x(r);
-      p.addRRect(RRect.fromLTRBR(a < c ? a : c, t, a < c ? c : a, b, Radius.circular(rad)));
+/// Convierte los trazos de las figuras, que solo usan M, L, C y Z absolutos.
+Path parseFigurePath(String d) {
+  final path = Path();
+  var command = '';
+  final n = <double>[];
+  for (final m in _token.allMatches(d)) {
+    final t = m[0]!;
+    switch (t) {
+      case 'Z':
+        path.close();
+      case 'M' || 'L' || 'C':
+        command = t;
+      default:
+        n.add(double.parse(t));
+        if (n.length < (command == 'C' ? 6 : 2)) continue;
+        switch (command) {
+          case 'M':
+            path.moveTo(n[0], n[1]);
+            // Más puntos después de un M son líneas.
+            command = 'L';
+          case 'L':
+            path.lineTo(n[0], n[1]);
+          case 'C':
+            path.cubicTo(n[0], n[1], n[2], n[3], n[4], n[5]);
+        }
+        n.clear();
     }
-
-    box(16, 40, 27.5, 88, 6); // brazo
-    box(12.5, 86, 24, 128, 5); // antebrazo
-    p.addOval(Rect.fromCircle(center: Offset(x(18), 134), radius: 5)); // mano
-    box(33.5, 120, 49.6, 176, 7); // muslo
-    box(35.5, 172, 48, 212, 5); // pierna
-    box(35, 210, 48, 217, 3); // pie
   }
-  return p;
+  return path;
 }
 
 class _FigurePainter extends CustomPainter {
   _FigurePainter({
-    required this.highlight,
+    required this.views,
+    required this.main,
+    required this.also,
     required this.body,
     required this.outline,
-    required this.muscle,
     required this.active,
+    required this.activeAlso,
   });
 
-  final String highlight;
-  final Color body;
-  final Color outline;
-  final Color muscle;
-  final Color active;
-
-  static final _bodyPath = bodySilhouette();
-
-  /// Reflejo horizontal sobre el eje central de la vista (x → 100 − x).
-  static final _mirror = Float64List.fromList([-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 100, 0, 0, 1]);
+  final List<_View> views;
+  final String main;
+  final Set<String> also;
+  final Color body, outline, active, activeAlso;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = size.height / 220;
-    for (final (index, regions) in [_front, _back].indexed) {
+    var x = 0.0;
+    for (final v in views) {
+      final scale = size.height / v.data.h;
       canvas.save();
-      canvas.translate(index * 100 * scale, 0);
+      canvas.translate(x, 0);
       canvas.scale(scale);
-      canvas.drawPath(_bodyPath, Paint()..color = body);
+      canvas.drawPath(v.body, Paint()..color = body);
+      for (final MapEntry(:key, value: path) in v.muscles.entries) {
+        if (key == main || main == 'full_body') {
+          canvas.drawPath(path, Paint()..color = active);
+        } else if (also.contains(key) || also.contains('full_body')) {
+          canvas.drawPath(path, Paint()..color = activeAlso);
+        }
+      }
+      canvas.drawPath(v.joints, Paint()..color = outline);
       canvas.drawPath(
-        _bodyPath,
+        v.lines,
         Paint()
           ..color = outline
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.2,
+          ..strokeWidth = 26.4
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
       );
-      for (final r in regions) {
-        final on = highlight == 'full_body' || r.group == highlight;
-        final paint = Paint()..color = on ? active : muscle;
-        final shape = r.shape();
-        canvas.drawPath(shape, paint);
-        if (r.mirror) canvas.drawPath(shape.transform(_mirror), paint);
-      }
       canvas.restore();
+      x += v.data.w * scale + MuscleFigure._gap * size.height;
     }
   }
 
   @override
   bool shouldRepaint(_FigurePainter old) =>
-      old.highlight != highlight || old.body != body || old.active != active || old.muscle != muscle;
+      old.main != main ||
+      !(old.also.length == also.length && old.also.containsAll(also)) ||
+      old.views.length != views.length ||
+      old.body != body ||
+      old.outline != outline ||
+      old.active != active ||
+      old.activeAlso != activeAlso;
 }

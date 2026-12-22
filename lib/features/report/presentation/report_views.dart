@@ -20,6 +20,7 @@ class ReportLabels {
     required this.exerciseMuscle,
     required this.periodName,
     this.muscleKey,
+    this.exerciseOtherMuscles,
     this.disciplineName,
   });
 
@@ -35,6 +36,9 @@ class ReportLabels {
   /// Clave del catálogo base de un grupo muscular (chest, quads…), para su
   /// figura.
   final String? Function(String muscleGroupId)? muscleKey;
+
+  /// Los otros grupos que trabaja un ejercicio (ids).
+  final List<String> Function(String exerciseId)? exerciseOtherMuscles;
 
   /// Nombre de una disciplina (Running, Natación…).
   final String Function(Discipline discipline)? disciplineName;

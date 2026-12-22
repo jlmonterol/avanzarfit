@@ -9,6 +9,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../../data/seed/catalog_seed.dart';
 import '../data/catalog_repository.dart';
 import '../data/technique_repository.dart';
+import 'muscle_figure.dart';
 
 /// Crear o editar un ejercicio propio. Los del catálogo base solo se pueden
 /// ver y archivar.
@@ -138,6 +139,14 @@ class _ExerciseEditorScreenState extends ConsumerState<ExerciseEditorScreen> {
     final names = ref.watch(catalogNamesProvider);
     final groups = [...?ref.watch(muscleGroupsProvider).value]
       ..sort((a, b) => names.muscleGroup(a, lang).compareTo(names.muscleGroup(b, lang)));
+    final seedGroups = ref
+            .watch(seedCatalogProvider)
+            .value
+            ?.exercises
+            .where((e) => e.key == _loaded?.exercise.builtinKey)
+            .firstOrNull
+            ?.groups ??
+        const <String>[];
     final cardio = _measure == MeasureType.distanceTime;
 
     return Scaffold(
@@ -163,6 +172,14 @@ class _ExerciseEditorScreenState extends ConsumerState<ExerciseEditorScreen> {
                     padding: const EdgeInsets.all(16),
                     children: [
                       if (_readOnly) ...[
+                        if (!cardio && seedGroups.isNotEmpty) ...[
+                          MuscleSummary(
+                            key: const Key('exercise.muscles'),
+                            groups: seedGroups,
+                            nameOf: (g) => names.lookup(g, lang) ?? g,
+                          ),
+                          const SizedBox(height: 16),
+                        ],
                         if (ref.watch(techniqueProvider).has(_loaded?.exercise.builtinKey)) ...[
                           FilledButton.tonalIcon(
                             key: const Key('exercise.technique'),

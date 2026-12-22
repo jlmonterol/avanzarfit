@@ -95,6 +95,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
       },
       exerciseMuscle: (id) => byId[id]?.primaryGroupId,
       muscleKey: (id) => groups[id]?.builtinKey,
+      exerciseOtherMuscles: (id) => byId[id]?.otherGroupIds ?? const [],
       disciplineName: l.discipline,
       periodName: _periodName ?? rangeLabel(l, _period.range),
     );
