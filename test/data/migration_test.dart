@@ -128,6 +128,10 @@ void main() {
     expect(sp.map((c) => c.data['name']), containsAll(['name', 'meal', 'items_json']));
     // v15: quien ya usaba la app no ve la guía de la primera vez.
     expect(settings.welcomeDone, isTrue);
-    expect(version.data.values.single, 15);
+    // v16: esfuerzo por serie y sugerencia de progresión.
+    expect((settings.rirEnabled, settings.progressionHints), (false, true));
+    expect(ws.map((c) => c.data['name']), contains('rir'));
+    expect((await db.select(db.exercises).getSingle()).progressionStepKg, isNull);
+    expect(version.data.values.single, 16);
   });
 }

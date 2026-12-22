@@ -3496,4 +3496,156 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get welcomeProfileSave => 'Empezar';
+
+  @override
+  String get settingsTraining => 'Entrenamiento';
+
+  @override
+  String get settingsProgression => 'Sugerir progresión';
+
+  @override
+  String get settingsProgressionHint =>
+      'En cada ejercicio, qué intentar hoy según tus últimas veces. Tú decides si lo aplicas.';
+
+  @override
+  String get settingsRir => 'Anotar el esfuerzo (RIR)';
+
+  @override
+  String get settingsRirHint =>
+      'Al marcar una serie, te pregunta cuántas repeticiones más habrías podido hacer.';
+
+  @override
+  String get rirQuestion => '¿Cuántas más podías hacer?';
+
+  @override
+  String rirValue(String n) {
+    return 'RIR $n';
+  }
+
+  @override
+  String get rirMenu => 'Esfuerzo (RIR)';
+
+  @override
+  String get hintApply => 'Aplicar';
+
+  @override
+  String get hintApplied => 'Sugerencia aplicada a las series sin marcar.';
+
+  @override
+  String hintGoal(String goal) {
+    return 'Hoy: $goal';
+  }
+
+  @override
+  String hintUp(String goal) {
+    return 'Hoy: sube a $goal';
+  }
+
+  @override
+  String hintUpEach(String weight) {
+    return 'Hoy: sube $weight en cada serie';
+  }
+
+  @override
+  String hintDown(String goal) {
+    return 'Hoy: baja a $goal';
+  }
+
+  @override
+  String get hintDownEach => 'Hoy: baja un 10 % en cada serie';
+
+  @override
+  String get hintRepEach => 'Hoy: busca 1 repetición más por serie';
+
+  @override
+  String get hintHoldEach => 'Hoy: busca 5 s más por serie';
+
+  @override
+  String hintCompleteSets(int n) {
+    return 'Hoy: completa las $n series';
+  }
+
+  @override
+  String get hintRepeat => 'Hoy: repite lo de la última vez';
+
+  @override
+  String hintTime(String distance, String time) {
+    return '$distance en $time o menos';
+  }
+
+  @override
+  String hintWhyTop(int n) {
+    return 'Llegaste a $n repeticiones en todas las series.';
+  }
+
+  @override
+  String hintWhyTopBody(int n) {
+    return 'Ya dominas $n repeticiones: agrega lastre o pasa a una variante más difícil.';
+  }
+
+  @override
+  String get hintWhyReserve =>
+      'Te sobraron 3 o más repeticiones en cada serie.';
+
+  @override
+  String hintWhyBelow(int n) {
+    return 'Cuando llegues a $n en todas, subes de peso.';
+  }
+
+  @override
+  String hintWhyBelowBody(int n) {
+    return 'Tu próxima meta es $n en todas las series.';
+  }
+
+  @override
+  String get hintWhyStalled =>
+      'Llevas 3 sesiones sin mejorar: baja un poco y vuelve a subir.';
+
+  @override
+  String get hintWhyFailure =>
+      'La última vez llegaste al fallo: afianza este peso antes de subir.';
+
+  @override
+  String hintWhyLayoff(int n) {
+    return 'Llevas $n días sin hacerlo: retoma con calma.';
+  }
+
+  @override
+  String get hintWhyMissing => 'La última vez te faltaron series.';
+
+  @override
+  String get hintWhyHold => 'Un poco más que la última vez.';
+
+  @override
+  String get hintWhyDistance => 'Un poco más lejos que la última vez.';
+
+  @override
+  String get hintWhyPace =>
+      'Ya cubres la distancia de tu rutina: ahora mejora el tiempo.';
+
+  @override
+  String get hintWhyWeekly =>
+      'Ya subiste esta semana: deja que el cuerpo se adapte.';
+
+  @override
+  String get hintWhySwimPace => 'Un poco más rápido en cada repetición.';
+
+  @override
+  String get hintWhySwimReps => 'Una repetición más que la última vez.';
+
+  @override
+  String get stepMenu => 'Sugerencia de progresión…';
+
+  @override
+  String get stepEnabled => 'Sugerir en este ejercicio';
+
+  @override
+  String stepField(String unit) {
+    return 'Subir de a ($unit)';
+  }
+
+  @override
+  String stepHint(String step) {
+    return 'Vacío: $step, el paso normal.';
+  }
 }

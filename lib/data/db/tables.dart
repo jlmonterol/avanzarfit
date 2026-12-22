@@ -64,6 +64,12 @@ class AppSettings extends Table {
   TextColumn get poolUnit => textEnum<PoolUnit>().withDefault(Constant(PoolUnit.m.name))();
   IntColumn get poolLength => integer().withDefault(const Constant(25))();
 
+  /// Preguntar el esfuerzo (RIR) al marcar cada serie (v16).
+  BoolColumn get rirEnabled => boolean().withDefault(const Constant(false))();
+
+  /// Mostrar la sugerencia de progresión al entrenar (v16).
+  BoolColumn get progressionHints => boolean().withDefault(const Constant(true))();
+
   /// Ya se vio la guía de la primera vez (v15).
   BoolColumn get welcomeDone => boolean().withDefault(const Constant(false))();
 
@@ -147,6 +153,10 @@ class Exercises extends Table with UuidPrimaryKey, Timestamps {
   /// con discos en libras). Null = la de Ajustes. Solo cambia cómo se
   /// escribe y se ve: la base guarda siempre kg. Agregado en el esquema v11.
   TextColumn get weightUnit => textEnum<WeightUnit>().nullable()();
+
+  /// Cuánto sube el peso en la sugerencia de progresión, en kg (v16). Null =
+  /// el paso por defecto; 0 = no sugerir en este ejercicio.
+  RealColumn get progressionStepKg => real().nullable()();
 }
 
 class ExerciseMuscleGroups extends Table {
@@ -283,6 +293,10 @@ class WorkoutSets extends Table with UuidPrimaryKey, Timestamps {
 
   /// Serie llevada al fallo (esquema v8).
   BoolColumn get isFailure => boolean().withDefault(const Constant(false))();
+
+  /// Repeticiones en reserva (v16): cuántas más se habrían podido hacer.
+  /// 0 = al fallo (igual que [isFailure]); 4 = 4 o más; null = sin anotar.
+  IntColumn get rir => integer().nullable()();
 
   /// Cuándo se marcó como hecha (v14), para medir el descanso real.
   DateTimeColumn get completedAt => dateTime().nullable()();

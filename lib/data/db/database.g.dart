@@ -152,6 +152,36 @@ class $AppSettingsTable extends AppSettings
     requiredDuringInsert: false,
     defaultValue: const Constant(25),
   );
+  static const VerificationMeta _rirEnabledMeta = const VerificationMeta(
+    'rirEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> rirEnabled = GeneratedColumn<bool>(
+    'rir_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("rir_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _progressionHintsMeta = const VerificationMeta(
+    'progressionHints',
+  );
+  @override
+  late final GeneratedColumn<bool> progressionHints = GeneratedColumn<bool>(
+    'progression_hints',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("progression_hints" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
   static const VerificationMeta _welcomeDoneMeta = const VerificationMeta(
     'welcomeDone',
   );
@@ -182,6 +212,8 @@ class $AppSettingsTable extends AppSettings
     weeklySetsMax,
     poolUnit,
     poolLength,
+    rirEnabled,
+    progressionHints,
     welcomeDone,
   ];
   @override
@@ -262,6 +294,21 @@ class $AppSettingsTable extends AppSettings
         poolLength.isAcceptableOrUnknown(data['pool_length']!, _poolLengthMeta),
       );
     }
+    if (data.containsKey('rir_enabled')) {
+      context.handle(
+        _rirEnabledMeta,
+        rirEnabled.isAcceptableOrUnknown(data['rir_enabled']!, _rirEnabledMeta),
+      );
+    }
+    if (data.containsKey('progression_hints')) {
+      context.handle(
+        _progressionHintsMeta,
+        progressionHints.isAcceptableOrUnknown(
+          data['progression_hints']!,
+          _progressionHintsMeta,
+        ),
+      );
+    }
     if (data.containsKey('welcome_done')) {
       context.handle(
         _welcomeDoneMeta,
@@ -340,6 +387,14 @@ class $AppSettingsTable extends AppSettings
         DriftSqlType.int,
         data['${effectivePrefix}pool_length'],
       )!,
+      rirEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}rir_enabled'],
+      )!,
+      progressionHints: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}progression_hints'],
+      )!,
       welcomeDone: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}welcome_done'],
@@ -394,6 +449,12 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
   final PoolUnit poolUnit;
   final int poolLength;
 
+  /// Preguntar el esfuerzo (RIR) al marcar cada serie (v16).
+  final bool rirEnabled;
+
+  /// Mostrar la sugerencia de progresión al entrenar (v16).
+  final bool progressionHints;
+
   /// Ya se vio la guía de la primera vez (v15).
   final bool welcomeDone;
   const AppSetting({
@@ -410,6 +471,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     required this.weeklySetsMax,
     required this.poolUnit,
     required this.poolLength,
+    required this.rirEnabled,
+    required this.progressionHints,
     required this.welcomeDone,
   });
   @override
@@ -452,6 +515,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       );
     }
     map['pool_length'] = Variable<int>(poolLength);
+    map['rir_enabled'] = Variable<bool>(rirEnabled);
+    map['progression_hints'] = Variable<bool>(progressionHints);
     map['welcome_done'] = Variable<bool>(welcomeDone);
     return map;
   }
@@ -479,6 +544,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       weeklySetsMax: Value(weeklySetsMax),
       poolUnit: Value(poolUnit),
       poolLength: Value(poolLength),
+      rirEnabled: Value(rirEnabled),
+      progressionHints: Value(progressionHints),
       welcomeDone: Value(welcomeDone),
     );
   }
@@ -512,6 +579,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
         serializer.fromJson<String>(json['poolUnit']),
       ),
       poolLength: serializer.fromJson<int>(json['poolLength']),
+      rirEnabled: serializer.fromJson<bool>(json['rirEnabled']),
+      progressionHints: serializer.fromJson<bool>(json['progressionHints']),
       welcomeDone: serializer.fromJson<bool>(json['welcomeDone']),
     );
   }
@@ -540,6 +609,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
         $AppSettingsTable.$converterpoolUnit.toJson(poolUnit),
       ),
       'poolLength': serializer.toJson<int>(poolLength),
+      'rirEnabled': serializer.toJson<bool>(rirEnabled),
+      'progressionHints': serializer.toJson<bool>(progressionHints),
       'welcomeDone': serializer.toJson<bool>(welcomeDone),
     };
   }
@@ -558,6 +629,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     int? weeklySetsMax,
     PoolUnit? poolUnit,
     int? poolLength,
+    bool? rirEnabled,
+    bool? progressionHints,
     bool? welcomeDone,
   }) => AppSetting(
     id: id ?? this.id,
@@ -577,6 +650,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     weeklySetsMax: weeklySetsMax ?? this.weeklySetsMax,
     poolUnit: poolUnit ?? this.poolUnit,
     poolLength: poolLength ?? this.poolLength,
+    rirEnabled: rirEnabled ?? this.rirEnabled,
+    progressionHints: progressionHints ?? this.progressionHints,
     welcomeDone: welcomeDone ?? this.welcomeDone,
   );
   AppSetting copyWithCompanion(AppSettingsCompanion data) {
@@ -612,6 +687,12 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       poolLength: data.poolLength.present
           ? data.poolLength.value
           : this.poolLength,
+      rirEnabled: data.rirEnabled.present
+          ? data.rirEnabled.value
+          : this.rirEnabled,
+      progressionHints: data.progressionHints.present
+          ? data.progressionHints.value
+          : this.progressionHints,
       welcomeDone: data.welcomeDone.present
           ? data.welcomeDone.value
           : this.welcomeDone,
@@ -634,6 +715,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           ..write('weeklySetsMax: $weeklySetsMax, ')
           ..write('poolUnit: $poolUnit, ')
           ..write('poolLength: $poolLength, ')
+          ..write('rirEnabled: $rirEnabled, ')
+          ..write('progressionHints: $progressionHints, ')
           ..write('welcomeDone: $welcomeDone')
           ..write(')'))
         .toString();
@@ -654,6 +737,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     weeklySetsMax,
     poolUnit,
     poolLength,
+    rirEnabled,
+    progressionHints,
     welcomeDone,
   );
   @override
@@ -673,6 +758,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           other.weeklySetsMax == this.weeklySetsMax &&
           other.poolUnit == this.poolUnit &&
           other.poolLength == this.poolLength &&
+          other.rirEnabled == this.rirEnabled &&
+          other.progressionHints == this.progressionHints &&
           other.welcomeDone == this.welcomeDone);
 }
 
@@ -690,6 +777,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
   final Value<int> weeklySetsMax;
   final Value<PoolUnit> poolUnit;
   final Value<int> poolLength;
+  final Value<bool> rirEnabled;
+  final Value<bool> progressionHints;
   final Value<bool> welcomeDone;
   const AppSettingsCompanion({
     this.id = const Value.absent(),
@@ -705,6 +794,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.weeklySetsMax = const Value.absent(),
     this.poolUnit = const Value.absent(),
     this.poolLength = const Value.absent(),
+    this.rirEnabled = const Value.absent(),
+    this.progressionHints = const Value.absent(),
     this.welcomeDone = const Value.absent(),
   });
   AppSettingsCompanion.insert({
@@ -721,6 +812,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.weeklySetsMax = const Value.absent(),
     this.poolUnit = const Value.absent(),
     this.poolLength = const Value.absent(),
+    this.rirEnabled = const Value.absent(),
+    this.progressionHints = const Value.absent(),
     this.welcomeDone = const Value.absent(),
   });
   static Insertable<AppSetting> custom({
@@ -737,6 +830,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Expression<int>? weeklySetsMax,
     Expression<String>? poolUnit,
     Expression<int>? poolLength,
+    Expression<bool>? rirEnabled,
+    Expression<bool>? progressionHints,
     Expression<bool>? welcomeDone,
   }) {
     return RawValuesInsertable({
@@ -753,6 +848,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
       if (weeklySetsMax != null) 'weekly_sets_max': weeklySetsMax,
       if (poolUnit != null) 'pool_unit': poolUnit,
       if (poolLength != null) 'pool_length': poolLength,
+      if (rirEnabled != null) 'rir_enabled': rirEnabled,
+      if (progressionHints != null) 'progression_hints': progressionHints,
       if (welcomeDone != null) 'welcome_done': welcomeDone,
     });
   }
@@ -771,6 +868,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Value<int>? weeklySetsMax,
     Value<PoolUnit>? poolUnit,
     Value<int>? poolLength,
+    Value<bool>? rirEnabled,
+    Value<bool>? progressionHints,
     Value<bool>? welcomeDone,
   }) {
     return AppSettingsCompanion(
@@ -787,6 +886,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
       weeklySetsMax: weeklySetsMax ?? this.weeklySetsMax,
       poolUnit: poolUnit ?? this.poolUnit,
       poolLength: poolLength ?? this.poolLength,
+      rirEnabled: rirEnabled ?? this.rirEnabled,
+      progressionHints: progressionHints ?? this.progressionHints,
       welcomeDone: welcomeDone ?? this.welcomeDone,
     );
   }
@@ -841,6 +942,12 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     if (poolLength.present) {
       map['pool_length'] = Variable<int>(poolLength.value);
     }
+    if (rirEnabled.present) {
+      map['rir_enabled'] = Variable<bool>(rirEnabled.value);
+    }
+    if (progressionHints.present) {
+      map['progression_hints'] = Variable<bool>(progressionHints.value);
+    }
     if (welcomeDone.present) {
       map['welcome_done'] = Variable<bool>(welcomeDone.value);
     }
@@ -863,6 +970,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
           ..write('weeklySetsMax: $weeklySetsMax, ')
           ..write('poolUnit: $poolUnit, ')
           ..write('poolLength: $poolLength, ')
+          ..write('rirEnabled: $rirEnabled, ')
+          ..write('progressionHints: $progressionHints, ')
           ..write('welcomeDone: $welcomeDone')
           ..write(')'))
         .toString();
@@ -2555,6 +2664,18 @@ class $ExercisesTable extends Exercises
         type: DriftSqlType.string,
         requiredDuringInsert: false,
       ).withConverter<WeightUnit?>($ExercisesTable.$converterweightUnitn);
+  static const VerificationMeta _progressionStepKgMeta = const VerificationMeta(
+    'progressionStepKg',
+  );
+  @override
+  late final GeneratedColumn<double> progressionStepKg =
+      GeneratedColumn<double>(
+        'progression_step_kg',
+        aliasedName,
+        true,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+      );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2569,6 +2690,7 @@ class $ExercisesTable extends Exercises
     archived,
     aliases,
     weightUnit,
+    progressionStepKg,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2638,6 +2760,15 @@ class $ExercisesTable extends Exercises
         aliases.isAcceptableOrUnknown(data['aliases']!, _aliasesMeta),
       );
     }
+    if (data.containsKey('progression_step_kg')) {
+      context.handle(
+        _progressionStepKgMeta,
+        progressionStepKg.isAcceptableOrUnknown(
+          data['progression_step_kg']!,
+          _progressionStepKgMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -2701,6 +2832,10 @@ class $ExercisesTable extends Exercises
           data['${effectivePrefix}weight_unit'],
         ),
       ),
+      progressionStepKg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}progression_step_kg'],
+      ),
     );
   }
 
@@ -2745,6 +2880,10 @@ class Exercise extends DataClass implements Insertable<Exercise> {
   /// con discos en libras). Null = la de Ajustes. Solo cambia cómo se
   /// escribe y se ve: la base guarda siempre kg. Agregado en el esquema v11.
   final WeightUnit? weightUnit;
+
+  /// Cuánto sube el peso en la sugerencia de progresión, en kg (v16). Null =
+  /// el paso por defecto; 0 = no sugerir en este ejercicio.
+  final double? progressionStepKg;
   const Exercise({
     required this.id,
     required this.createdAt,
@@ -2758,6 +2897,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
     required this.archived,
     required this.aliases,
     this.weightUnit,
+    this.progressionStepKg,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2790,6 +2930,9 @@ class Exercise extends DataClass implements Insertable<Exercise> {
         $ExercisesTable.$converterweightUnitn.toSql(weightUnit),
       );
     }
+    if (!nullToAbsent || progressionStepKg != null) {
+      map['progression_step_kg'] = Variable<double>(progressionStepKg);
+    }
     return map;
   }
 
@@ -2813,6 +2956,9 @@ class Exercise extends DataClass implements Insertable<Exercise> {
       weightUnit: weightUnit == null && nullToAbsent
           ? const Value.absent()
           : Value(weightUnit),
+      progressionStepKg: progressionStepKg == null && nullToAbsent
+          ? const Value.absent()
+          : Value(progressionStepKg),
     );
   }
 
@@ -2840,6 +2986,9 @@ class Exercise extends DataClass implements Insertable<Exercise> {
       weightUnit: $ExercisesTable.$converterweightUnitn.fromJson(
         serializer.fromJson<String?>(json['weightUnit']),
       ),
+      progressionStepKg: serializer.fromJson<double?>(
+        json['progressionStepKg'],
+      ),
     );
   }
   @override
@@ -2864,6 +3013,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
       'weightUnit': serializer.toJson<String?>(
         $ExercisesTable.$converterweightUnitn.toJson(weightUnit),
       ),
+      'progressionStepKg': serializer.toJson<double?>(progressionStepKg),
     };
   }
 
@@ -2880,6 +3030,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
     bool? archived,
     String? aliases,
     Value<WeightUnit?> weightUnit = const Value.absent(),
+    Value<double?> progressionStepKg = const Value.absent(),
   }) => Exercise(
     id: id ?? this.id,
     createdAt: createdAt ?? this.createdAt,
@@ -2893,6 +3044,9 @@ class Exercise extends DataClass implements Insertable<Exercise> {
     archived: archived ?? this.archived,
     aliases: aliases ?? this.aliases,
     weightUnit: weightUnit.present ? weightUnit.value : this.weightUnit,
+    progressionStepKg: progressionStepKg.present
+        ? progressionStepKg.value
+        : this.progressionStepKg,
   );
   Exercise copyWithCompanion(ExercisesCompanion data) {
     return Exercise(
@@ -2918,6 +3072,9 @@ class Exercise extends DataClass implements Insertable<Exercise> {
       weightUnit: data.weightUnit.present
           ? data.weightUnit.value
           : this.weightUnit,
+      progressionStepKg: data.progressionStepKg.present
+          ? data.progressionStepKg.value
+          : this.progressionStepKg,
     );
   }
 
@@ -2935,7 +3092,8 @@ class Exercise extends DataClass implements Insertable<Exercise> {
           ..write('notes: $notes, ')
           ..write('archived: $archived, ')
           ..write('aliases: $aliases, ')
-          ..write('weightUnit: $weightUnit')
+          ..write('weightUnit: $weightUnit, ')
+          ..write('progressionStepKg: $progressionStepKg')
           ..write(')'))
         .toString();
   }
@@ -2954,6 +3112,7 @@ class Exercise extends DataClass implements Insertable<Exercise> {
     archived,
     aliases,
     weightUnit,
+    progressionStepKg,
   );
   @override
   bool operator ==(Object other) =>
@@ -2970,7 +3129,8 @@ class Exercise extends DataClass implements Insertable<Exercise> {
           other.notes == this.notes &&
           other.archived == this.archived &&
           other.aliases == this.aliases &&
-          other.weightUnit == this.weightUnit);
+          other.weightUnit == this.weightUnit &&
+          other.progressionStepKg == this.progressionStepKg);
 }
 
 class ExercisesCompanion extends UpdateCompanion<Exercise> {
@@ -2986,6 +3146,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
   final Value<bool> archived;
   final Value<String> aliases;
   final Value<WeightUnit?> weightUnit;
+  final Value<double?> progressionStepKg;
   final Value<int> rowid;
   const ExercisesCompanion({
     this.id = const Value.absent(),
@@ -3000,6 +3161,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     this.archived = const Value.absent(),
     this.aliases = const Value.absent(),
     this.weightUnit = const Value.absent(),
+    this.progressionStepKg = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ExercisesCompanion.insert({
@@ -3015,6 +3177,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     this.archived = const Value.absent(),
     this.aliases = const Value.absent(),
     this.weightUnit = const Value.absent(),
+    this.progressionStepKg = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : name = Value(name),
        discipline = Value(discipline),
@@ -3032,6 +3195,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     Expression<bool>? archived,
     Expression<String>? aliases,
     Expression<String>? weightUnit,
+    Expression<double>? progressionStepKg,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3047,6 +3211,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
       if (archived != null) 'archived': archived,
       if (aliases != null) 'aliases': aliases,
       if (weightUnit != null) 'weight_unit': weightUnit,
+      if (progressionStepKg != null) 'progression_step_kg': progressionStepKg,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3064,6 +3229,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
     Value<bool>? archived,
     Value<String>? aliases,
     Value<WeightUnit?>? weightUnit,
+    Value<double?>? progressionStepKg,
     Value<int>? rowid,
   }) {
     return ExercisesCompanion(
@@ -3079,6 +3245,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
       archived: archived ?? this.archived,
       aliases: aliases ?? this.aliases,
       weightUnit: weightUnit ?? this.weightUnit,
+      progressionStepKg: progressionStepKg ?? this.progressionStepKg,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3128,6 +3295,9 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
         $ExercisesTable.$converterweightUnitn.toSql(weightUnit.value),
       );
     }
+    if (progressionStepKg.present) {
+      map['progression_step_kg'] = Variable<double>(progressionStepKg.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3149,6 +3319,7 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
           ..write('archived: $archived, ')
           ..write('aliases: $aliases, ')
           ..write('weightUnit: $weightUnit, ')
+          ..write('progressionStepKg: $progressionStepKg, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -7036,6 +7207,15 @@ class $WorkoutSetsTable extends WorkoutSets
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _rirMeta = const VerificationMeta('rir');
+  @override
+  late final GeneratedColumn<int> rir = GeneratedColumn<int>(
+    'rir',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _completedAtMeta = const VerificationMeta(
     'completedAt',
   );
@@ -7060,6 +7240,7 @@ class $WorkoutSetsTable extends WorkoutSets
     isWarmup,
     completed,
     isFailure,
+    rir,
     completedAt,
   ];
   @override
@@ -7144,6 +7325,12 @@ class $WorkoutSetsTable extends WorkoutSets
         isFailure.isAcceptableOrUnknown(data['is_failure']!, _isFailureMeta),
       );
     }
+    if (data.containsKey('rir')) {
+      context.handle(
+        _rirMeta,
+        rir.isAcceptableOrUnknown(data['rir']!, _rirMeta),
+      );
+    }
     if (data.containsKey('completed_at')) {
       context.handle(
         _completedAtMeta,
@@ -7206,6 +7393,10 @@ class $WorkoutSetsTable extends WorkoutSets
         DriftSqlType.bool,
         data['${effectivePrefix}is_failure'],
       )!,
+      rir: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rir'],
+      ),
       completedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}completed_at'],
@@ -7238,6 +7429,10 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
   /// Serie llevada al fallo (esquema v8).
   final bool isFailure;
 
+  /// Repeticiones en reserva (v16): cuántas más se habrían podido hacer.
+  /// 0 = al fallo (igual que [isFailure]); 4 = 4 o más; null = sin anotar.
+  final int? rir;
+
   /// Cuándo se marcó como hecha (v14), para medir el descanso real.
   final DateTime? completedAt;
   const WorkoutSet({
@@ -7252,6 +7447,7 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
     required this.isWarmup,
     required this.completed,
     required this.isFailure,
+    this.rir,
     this.completedAt,
   });
   @override
@@ -7274,6 +7470,9 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
     map['is_warmup'] = Variable<bool>(isWarmup);
     map['completed'] = Variable<bool>(completed);
     map['is_failure'] = Variable<bool>(isFailure);
+    if (!nullToAbsent || rir != null) {
+      map['rir'] = Variable<int>(rir);
+    }
     if (!nullToAbsent || completedAt != null) {
       map['completed_at'] = Variable<DateTime>(completedAt);
     }
@@ -7297,6 +7496,7 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
       isWarmup: Value(isWarmup),
       completed: Value(completed),
       isFailure: Value(isFailure),
+      rir: rir == null && nullToAbsent ? const Value.absent() : Value(rir),
       completedAt: completedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(completedAt),
@@ -7320,6 +7520,7 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
       isWarmup: serializer.fromJson<bool>(json['isWarmup']),
       completed: serializer.fromJson<bool>(json['completed']),
       isFailure: serializer.fromJson<bool>(json['isFailure']),
+      rir: serializer.fromJson<int?>(json['rir']),
       completedAt: serializer.fromJson<DateTime?>(json['completedAt']),
     );
   }
@@ -7338,6 +7539,7 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
       'isWarmup': serializer.toJson<bool>(isWarmup),
       'completed': serializer.toJson<bool>(completed),
       'isFailure': serializer.toJson<bool>(isFailure),
+      'rir': serializer.toJson<int?>(rir),
       'completedAt': serializer.toJson<DateTime?>(completedAt),
     };
   }
@@ -7354,6 +7556,7 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
     bool? isWarmup,
     bool? completed,
     bool? isFailure,
+    Value<int?> rir = const Value.absent(),
     Value<DateTime?> completedAt = const Value.absent(),
   }) => WorkoutSet(
     id: id ?? this.id,
@@ -7367,6 +7570,7 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
     isWarmup: isWarmup ?? this.isWarmup,
     completed: completed ?? this.completed,
     isFailure: isFailure ?? this.isFailure,
+    rir: rir.present ? rir.value : this.rir,
     completedAt: completedAt.present ? completedAt.value : this.completedAt,
   );
   WorkoutSet copyWithCompanion(WorkoutSetsCompanion data) {
@@ -7384,6 +7588,7 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
       isWarmup: data.isWarmup.present ? data.isWarmup.value : this.isWarmup,
       completed: data.completed.present ? data.completed.value : this.completed,
       isFailure: data.isFailure.present ? data.isFailure.value : this.isFailure,
+      rir: data.rir.present ? data.rir.value : this.rir,
       completedAt: data.completedAt.present
           ? data.completedAt.value
           : this.completedAt,
@@ -7404,6 +7609,7 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
           ..write('isWarmup: $isWarmup, ')
           ..write('completed: $completed, ')
           ..write('isFailure: $isFailure, ')
+          ..write('rir: $rir, ')
           ..write('completedAt: $completedAt')
           ..write(')'))
         .toString();
@@ -7422,6 +7628,7 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
     isWarmup,
     completed,
     isFailure,
+    rir,
     completedAt,
   );
   @override
@@ -7439,6 +7646,7 @@ class WorkoutSet extends DataClass implements Insertable<WorkoutSet> {
           other.isWarmup == this.isWarmup &&
           other.completed == this.completed &&
           other.isFailure == this.isFailure &&
+          other.rir == this.rir &&
           other.completedAt == this.completedAt);
 }
 
@@ -7454,6 +7662,7 @@ class WorkoutSetsCompanion extends UpdateCompanion<WorkoutSet> {
   final Value<bool> isWarmup;
   final Value<bool> completed;
   final Value<bool> isFailure;
+  final Value<int?> rir;
   final Value<DateTime?> completedAt;
   final Value<int> rowid;
   const WorkoutSetsCompanion({
@@ -7468,6 +7677,7 @@ class WorkoutSetsCompanion extends UpdateCompanion<WorkoutSet> {
     this.isWarmup = const Value.absent(),
     this.completed = const Value.absent(),
     this.isFailure = const Value.absent(),
+    this.rir = const Value.absent(),
     this.completedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -7483,6 +7693,7 @@ class WorkoutSetsCompanion extends UpdateCompanion<WorkoutSet> {
     this.isWarmup = const Value.absent(),
     this.completed = const Value.absent(),
     this.isFailure = const Value.absent(),
+    this.rir = const Value.absent(),
     this.completedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : sessionExerciseId = Value(sessionExerciseId),
@@ -7499,6 +7710,7 @@ class WorkoutSetsCompanion extends UpdateCompanion<WorkoutSet> {
     Expression<bool>? isWarmup,
     Expression<bool>? completed,
     Expression<bool>? isFailure,
+    Expression<int>? rir,
     Expression<DateTime>? completedAt,
     Expression<int>? rowid,
   }) {
@@ -7514,6 +7726,7 @@ class WorkoutSetsCompanion extends UpdateCompanion<WorkoutSet> {
       if (isWarmup != null) 'is_warmup': isWarmup,
       if (completed != null) 'completed': completed,
       if (isFailure != null) 'is_failure': isFailure,
+      if (rir != null) 'rir': rir,
       if (completedAt != null) 'completed_at': completedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -7531,6 +7744,7 @@ class WorkoutSetsCompanion extends UpdateCompanion<WorkoutSet> {
     Value<bool>? isWarmup,
     Value<bool>? completed,
     Value<bool>? isFailure,
+    Value<int?>? rir,
     Value<DateTime?>? completedAt,
     Value<int>? rowid,
   }) {
@@ -7546,6 +7760,7 @@ class WorkoutSetsCompanion extends UpdateCompanion<WorkoutSet> {
       isWarmup: isWarmup ?? this.isWarmup,
       completed: completed ?? this.completed,
       isFailure: isFailure ?? this.isFailure,
+      rir: rir ?? this.rir,
       completedAt: completedAt ?? this.completedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -7587,6 +7802,9 @@ class WorkoutSetsCompanion extends UpdateCompanion<WorkoutSet> {
     if (isFailure.present) {
       map['is_failure'] = Variable<bool>(isFailure.value);
     }
+    if (rir.present) {
+      map['rir'] = Variable<int>(rir.value);
+    }
     if (completedAt.present) {
       map['completed_at'] = Variable<DateTime>(completedAt.value);
     }
@@ -7610,6 +7828,7 @@ class WorkoutSetsCompanion extends UpdateCompanion<WorkoutSet> {
           ..write('isWarmup: $isWarmup, ')
           ..write('completed: $completed, ')
           ..write('isFailure: $isFailure, ')
+          ..write('rir: $rir, ')
           ..write('completedAt: $completedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -11331,6 +11550,8 @@ typedef $$AppSettingsTableCreateCompanionBuilder =
       Value<int> weeklySetsMax,
       Value<PoolUnit> poolUnit,
       Value<int> poolLength,
+      Value<bool> rirEnabled,
+      Value<bool> progressionHints,
       Value<bool> welcomeDone,
     });
 typedef $$AppSettingsTableUpdateCompanionBuilder =
@@ -11348,6 +11569,8 @@ typedef $$AppSettingsTableUpdateCompanionBuilder =
       Value<int> weeklySetsMax,
       Value<PoolUnit> poolUnit,
       Value<int> poolLength,
+      Value<bool> rirEnabled,
+      Value<bool> progressionHints,
       Value<bool> welcomeDone,
     });
 
@@ -11426,6 +11649,16 @@ class $$AppSettingsTableFilterComposer
 
   ColumnFilters<int> get poolLength => $composableBuilder(
     column: $table.poolLength,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get rirEnabled => $composableBuilder(
+    column: $table.rirEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get progressionHints => $composableBuilder(
+    column: $table.progressionHints,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11509,6 +11742,16 @@ class $$AppSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get rirEnabled => $composableBuilder(
+    column: $table.rirEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get progressionHints => $composableBuilder(
+    column: $table.progressionHints,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get welcomeDone => $composableBuilder(
     column: $table.welcomeDone,
     builder: (column) => ColumnOrderings(column),
@@ -11583,6 +11826,16 @@ class $$AppSettingsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<bool> get rirEnabled => $composableBuilder(
+    column: $table.rirEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get progressionHints => $composableBuilder(
+    column: $table.progressionHints,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<bool> get welcomeDone => $composableBuilder(
     column: $table.welcomeDone,
     builder: (column) => column,
@@ -11633,6 +11886,8 @@ class $$AppSettingsTableTableManager
                 Value<int> weeklySetsMax = const Value.absent(),
                 Value<PoolUnit> poolUnit = const Value.absent(),
                 Value<int> poolLength = const Value.absent(),
+                Value<bool> rirEnabled = const Value.absent(),
+                Value<bool> progressionHints = const Value.absent(),
                 Value<bool> welcomeDone = const Value.absent(),
               }) => AppSettingsCompanion(
                 id: id,
@@ -11648,6 +11903,8 @@ class $$AppSettingsTableTableManager
                 weeklySetsMax: weeklySetsMax,
                 poolUnit: poolUnit,
                 poolLength: poolLength,
+                rirEnabled: rirEnabled,
+                progressionHints: progressionHints,
                 welcomeDone: welcomeDone,
               ),
           createCompanionCallback:
@@ -11665,6 +11922,8 @@ class $$AppSettingsTableTableManager
                 Value<int> weeklySetsMax = const Value.absent(),
                 Value<PoolUnit> poolUnit = const Value.absent(),
                 Value<int> poolLength = const Value.absent(),
+                Value<bool> rirEnabled = const Value.absent(),
+                Value<bool> progressionHints = const Value.absent(),
                 Value<bool> welcomeDone = const Value.absent(),
               }) => AppSettingsCompanion.insert(
                 id: id,
@@ -11680,6 +11939,8 @@ class $$AppSettingsTableTableManager
                 weeklySetsMax: weeklySetsMax,
                 poolUnit: poolUnit,
                 poolLength: poolLength,
+                rirEnabled: rirEnabled,
+                progressionHints: progressionHints,
                 welcomeDone: welcomeDone,
               ),
           withReferenceMapper: (p0) => p0
@@ -12645,6 +12906,7 @@ typedef $$ExercisesTableCreateCompanionBuilder = ExercisesCompanion Function({
   Value<bool> archived,
   Value<String> aliases,
   Value<WeightUnit?> weightUnit,
+  Value<double?> progressionStepKg,
   Value<int> rowid,
 });
 typedef $$ExercisesTableUpdateCompanionBuilder = ExercisesCompanion Function({
@@ -12660,6 +12922,7 @@ typedef $$ExercisesTableUpdateCompanionBuilder = ExercisesCompanion Function({
   Value<bool> archived,
   Value<String> aliases,
   Value<WeightUnit?> weightUnit,
+  Value<double?> progressionStepKg,
   Value<int> rowid,
 });
 
@@ -12819,6 +13082,11 @@ class $$ExercisesTableFilterComposer
   get weightUnit => $composableBuilder(
     column: $table.weightUnit,
     builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<double> get progressionStepKg => $composableBuilder(
+    column: $table.progressionStepKg,
+    builder: (column) => ColumnFilters(column),
   );
 
   Expression<bool> exerciseMuscleGroupsRefs(
@@ -12990,6 +13258,11 @@ class $$ExercisesTableOrderingComposer
     column: $table.weightUnit,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<double> get progressionStepKg => $composableBuilder(
+    column: $table.progressionStepKg,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ExercisesTableAnnotationComposer
@@ -13049,6 +13322,11 @@ class $$ExercisesTableAnnotationComposer
         column: $table.weightUnit,
         builder: (column) => column,
       );
+
+  GeneratedColumn<double> get progressionStepKg => $composableBuilder(
+    column: $table.progressionStepKg,
+    builder: (column) => column,
+  );
 
   Expression<T> exerciseMuscleGroupsRefs<T extends Object>(
     Expression<T> Function($$ExerciseMuscleGroupsTableAnnotationComposer a) f,
@@ -13197,6 +13475,7 @@ class $$ExercisesTableTableManager
                 Value<bool> archived = const Value.absent(),
                 Value<String> aliases = const Value.absent(),
                 Value<WeightUnit?> weightUnit = const Value.absent(),
+                Value<double?> progressionStepKg = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExercisesCompanion(
                 id: id,
@@ -13211,6 +13490,7 @@ class $$ExercisesTableTableManager
                 archived: archived,
                 aliases: aliases,
                 weightUnit: weightUnit,
+                progressionStepKg: progressionStepKg,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -13227,6 +13507,7 @@ class $$ExercisesTableTableManager
                 Value<bool> archived = const Value.absent(),
                 Value<String> aliases = const Value.absent(),
                 Value<WeightUnit?> weightUnit = const Value.absent(),
+                Value<double?> progressionStepKg = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExercisesCompanion.insert(
                 id: id,
@@ -13241,6 +13522,7 @@ class $$ExercisesTableTableManager
                 archived: archived,
                 aliases: aliases,
                 weightUnit: weightUnit,
+                progressionStepKg: progressionStepKg,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -16972,6 +17254,7 @@ typedef $$WorkoutSetsTableCreateCompanionBuilder =
       Value<bool> isWarmup,
       Value<bool> completed,
       Value<bool> isFailure,
+      Value<int?> rir,
       Value<DateTime?> completedAt,
       Value<int> rowid,
     });
@@ -16988,6 +17271,7 @@ typedef $$WorkoutSetsTableUpdateCompanionBuilder =
       Value<bool> isWarmup,
       Value<bool> completed,
       Value<bool> isFailure,
+      Value<int?> rir,
       Value<DateTime?> completedAt,
       Value<int> rowid,
     });
@@ -17071,6 +17355,11 @@ class $$WorkoutSetsTableFilterComposer
 
   ColumnFilters<bool> get isFailure => $composableBuilder(
     column: $table.isFailure,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rir => $composableBuilder(
+    column: $table.rir,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -17162,6 +17451,11 @@ class $$WorkoutSetsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get rir => $composableBuilder(
+    column: $table.rir,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get completedAt => $composableBuilder(
     column: $table.completedAt,
     builder: (column) => ColumnOrderings(column),
@@ -17229,6 +17523,9 @@ class $$WorkoutSetsTableAnnotationComposer
 
   GeneratedColumn<bool> get isFailure =>
       $composableBuilder(column: $table.isFailure, builder: (column) => column);
+
+  GeneratedColumn<int> get rir =>
+      $composableBuilder(column: $table.rir, builder: (column) => column);
 
   GeneratedColumn<DateTime> get completedAt => $composableBuilder(
     column: $table.completedAt,
@@ -17298,6 +17595,7 @@ class $$WorkoutSetsTableTableManager
                 Value<bool> isWarmup = const Value.absent(),
                 Value<bool> completed = const Value.absent(),
                 Value<bool> isFailure = const Value.absent(),
+                Value<int?> rir = const Value.absent(),
                 Value<DateTime?> completedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => WorkoutSetsCompanion(
@@ -17312,6 +17610,7 @@ class $$WorkoutSetsTableTableManager
                 isWarmup: isWarmup,
                 completed: completed,
                 isFailure: isFailure,
+                rir: rir,
                 completedAt: completedAt,
                 rowid: rowid,
               ),
@@ -17328,6 +17627,7 @@ class $$WorkoutSetsTableTableManager
                 Value<bool> isWarmup = const Value.absent(),
                 Value<bool> completed = const Value.absent(),
                 Value<bool> isFailure = const Value.absent(),
+                Value<int?> rir = const Value.absent(),
                 Value<DateTime?> completedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => WorkoutSetsCompanion.insert(
@@ -17342,6 +17642,7 @@ class $$WorkoutSetsTableTableManager
                 isWarmup: isWarmup,
                 completed: completed,
                 isFailure: isFailure,
+                rir: rir,
                 completedAt: completedAt,
                 rowid: rowid,
               ),

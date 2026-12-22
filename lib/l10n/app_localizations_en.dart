@@ -3489,4 +3489,155 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeProfileSave => 'Start';
+
+  @override
+  String get settingsTraining => 'Training';
+
+  @override
+  String get settingsProgression => 'Suggest progression';
+
+  @override
+  String get settingsProgressionHint =>
+      'For each exercise, what to try today based on your last times. You decide whether to apply it.';
+
+  @override
+  String get settingsRir => 'Record effort (RIR)';
+
+  @override
+  String get settingsRirHint =>
+      'After checking a set, asks how many more reps you could have done.';
+
+  @override
+  String get rirQuestion => 'How many more could you do?';
+
+  @override
+  String rirValue(String n) {
+    return 'RIR $n';
+  }
+
+  @override
+  String get rirMenu => 'Effort (RIR)';
+
+  @override
+  String get hintApply => 'Apply';
+
+  @override
+  String get hintApplied => 'Suggestion applied to the unchecked sets.';
+
+  @override
+  String hintGoal(String goal) {
+    return 'Today: $goal';
+  }
+
+  @override
+  String hintUp(String goal) {
+    return 'Today: go up to $goal';
+  }
+
+  @override
+  String hintUpEach(String weight) {
+    return 'Today: add $weight to each set';
+  }
+
+  @override
+  String hintDown(String goal) {
+    return 'Today: go down to $goal';
+  }
+
+  @override
+  String get hintDownEach => 'Today: go down 10% on each set';
+
+  @override
+  String get hintRepEach => 'Today: aim for 1 more rep per set';
+
+  @override
+  String get hintHoldEach => 'Today: aim for 5 s more per set';
+
+  @override
+  String hintCompleteSets(int n) {
+    return 'Today: complete all $n sets';
+  }
+
+  @override
+  String get hintRepeat => 'Today: repeat last time';
+
+  @override
+  String hintTime(String distance, String time) {
+    return '$distance in $time or less';
+  }
+
+  @override
+  String hintWhyTop(int n) {
+    return 'You reached $n reps on every set.';
+  }
+
+  @override
+  String hintWhyTopBody(int n) {
+    return 'You own $n reps: add weight or move to a harder variation.';
+  }
+
+  @override
+  String get hintWhyReserve => 'You had 3 or more reps left on each set.';
+
+  @override
+  String hintWhyBelow(int n) {
+    return 'Once you reach $n on every set, add weight.';
+  }
+
+  @override
+  String hintWhyBelowBody(int n) {
+    return 'Your next goal is $n on every set.';
+  }
+
+  @override
+  String get hintWhyStalled =>
+      '3 sessions without improvement: go down a little and build back up.';
+
+  @override
+  String get hintWhyFailure =>
+      'Last time you reached failure: settle this weight before going up.';
+
+  @override
+  String hintWhyLayoff(int n) {
+    return 'It has been $n days: ease back in.';
+  }
+
+  @override
+  String get hintWhyMissing => 'You were short on sets last time.';
+
+  @override
+  String get hintWhyHold => 'A little more than last time.';
+
+  @override
+  String get hintWhyDistance => 'A little farther than last time.';
+
+  @override
+  String get hintWhyPace =>
+      'You already cover your routine distance: now improve the time.';
+
+  @override
+  String get hintWhyWeekly =>
+      'You already increased this week: let your body adapt.';
+
+  @override
+  String get hintWhySwimPace => 'A little faster on each rep.';
+
+  @override
+  String get hintWhySwimReps => 'One more rep than last time.';
+
+  @override
+  String get stepMenu => 'Progression suggestion…';
+
+  @override
+  String get stepEnabled => 'Suggest for this exercise';
+
+  @override
+  String stepField(String unit) {
+    return 'Increase by ($unit)';
+  }
+
+  @override
+  String stepHint(String step) {
+    return 'Empty: $step, the usual step.';
+  }
 }

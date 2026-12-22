@@ -5,6 +5,7 @@ import '../../../data/db/database.dart';
 import '../../../data/db/database_provider.dart';
 import '../../../data/db/tables.dart' show nowUtc;
 import '../../profile/data/profile_repository.dart';
+import '../domain/progression.dart';
 
 /// Un ejercicio dentro de una sesión, con sus series o tramos.
 class SessionExerciseDetail {
@@ -17,6 +18,9 @@ class SessionExerciseDetail {
     this.swims = const [],
     this.previousDate,
     this.target,
+    this.history = const [],
+    this.startedAt,
+    this.inBilbo = false,
   });
 
   final SessionExercise entry;
@@ -35,6 +39,16 @@ class SessionExerciseDetail {
 
   /// Objetivo de la rutina para este ejercicio, si vino de una.
   final RoutineItem? target;
+
+  /// Últimas veces, de la más reciente a la más antigua (solo si la sesión
+  /// está en curso): para la sugerencia de progresión.
+  final List<PastEntry> history;
+
+  /// Inicio de esta sesión.
+  final DateTime? startedAt;
+
+  /// Tiene un plan Bilbo activo, que ya dice qué peso toca.
+  final bool inBilbo;
 
   String get id => entry.id;
 
@@ -417,8 +431,31 @@ class SessionRepository {
   Future<void> setWarmup(String setId, bool warmup) =>
       _writeSet(setId, WorkoutSetsCompanion(isWarmup: Value(warmup)));
 
-  Future<void> setFailure(String setId, bool failure) =>
-      _writeSet(setId, WorkoutSetsCompanion(isFailure: Value(failure)));
+  /// Al fallo es lo mismo que 0 repeticiones en reserva.
+  Future<void> setFailure(String setId, bool failure) => setRir(setId, failure ? 0 : null);
+
+  /// Repeticiones en reserva (0 a 4; 4 = 4 o más; null = sin anotar).
+  Future<void> setRir(String setId, int? rir) =>
+      _writeSet(setId, WorkoutSetsCompanion(rir: Value(rir), isFailure: Value(rir == 0)));
+
+  /// Pone las metas de una sugerencia en las series sin marcar. Devuelve cómo
+  /// estaban, para deshacer con [restoreSets].
+  Future<List<WorkoutSet>> applyGoals(Map<String, SetGoal> goals) => _db.transaction(() async {
+        final before = await (_db.select(_db.workoutSets)
+              ..where((t) => t.id.isIn(goals.keys) & t.completed.equals(false)))
+            .get();
+        for (final s in before) {
+          final g = goals[s.id]!;
+          await _writeSet(
+              s.id,
+              WorkoutSetsCompanion(
+                weightKg: g.weightKg == null ? const Value.absent() : Value(g.weightKg),
+                reps: g.reps == null ? const Value.absent() : Value(g.reps),
+                holdS: g.holdS == null ? const Value.absent() : Value(g.holdS),
+              ));
+        }
+        return before;
+      });
 
   Future<void> deleteSet(String setId) =>
       (_db.delete(_db.workoutSets)..where((t) => t.id.equals(setId))).go();
@@ -436,6 +473,7 @@ class SessionRepository {
                 holdS: const Value(null),
                 completed: const Value(false),
                 isFailure: const Value(false),
+                rir: const Value(null),
                 updatedAt: Value(nowUtc())));
         return before;
       });
@@ -478,7 +516,8 @@ class SessionRepository {
                   holdS: Value(s.holdS),
                   weightKg: Value(s.weightKg),
                   completed: Value(s.completed),
-                  isFailure: Value(s.isFailure)));
+                  isFailure: Value(s.isFailure),
+                  rir: Value(s.rir)));
         }
       });
 
@@ -546,6 +585,38 @@ class SessionRepository {
     return (date: last.readTable(s).startedAt, sets: await _setsOf(last.readTable(se).id));
   }
 
+  /// Las últimas [limit] veces que se hizo el ejercicio en otra sesión, de la
+  /// más reciente a la más antigua.
+  Future<List<PastEntry>> pastEntries(String exerciseId, {String? excludeSessionId, required int limit}) async {
+    final se = _db.sessionExercises;
+    final s = _db.sessions;
+    final rows = await (_db.select(se).join([innerJoin(s, s.id.equalsExp(se.sessionId))])
+          ..where(se.exerciseId.equals(exerciseId) &
+              s.endedAt.isNotNull() &
+              (excludeSessionId == null ? const Constant(true) : s.id.equals(excludeSessionId).not()))
+          ..orderBy([OrderingTerm.desc(s.startedAt)])
+          ..limit(limit))
+        .get();
+    final ids = [for (final r in rows) r.readTable(se).id];
+    if (ids.isEmpty) return const [];
+    final sets = await (_db.select(_db.workoutSets)
+          ..where((t) => t.sessionExerciseId.isIn(ids))
+          ..orderBy([(t) => OrderingTerm.asc(t.position)]))
+        .get();
+    final segments =
+        await (_db.select(_db.cardioSegments)..where((t) => t.sessionExerciseId.isIn(ids))).get();
+    final swims = await (_db.select(_db.swimSets)..where((t) => t.sessionExerciseId.isIn(ids))).get();
+    return [
+      for (final r in rows)
+        PastEntry(
+          date: r.readTable(s).startedAt,
+          sets: [for (final x in sets) if (x.sessionExerciseId == r.readTable(se).id) x],
+          segments: [for (final x in segments) if (x.sessionExerciseId == r.readTable(se).id) x],
+          swims: [for (final x in swims) if (x.sessionExerciseId == r.readTable(se).id) x],
+        ),
+    ];
+  }
+
   Stream<void> _changes() => _db
       .tableUpdates(TableUpdateQuery.onAllTables([
         _db.sessions,
@@ -599,15 +670,23 @@ class SessionRepository {
           ..orderBy([(t) => OrderingTerm.asc(t.position)]))
         .get();
 
+    final active = session.endedAt == null;
+    final bilbo = {
+      if (active)
+        for (final p in await (_db.select(_db.bilboPlans)..where((t) => t.archived.equals(false))).get())
+          p.exerciseId,
+    };
     final exercises = <SessionExerciseDetail>[];
     for (final r in rows) {
       final entry = r.readTable(se);
       final exercise = r.readTable(ex);
       final target = items.where((i) => i.exerciseId == exercise.id);
-      final previous = exercise.measureType == MeasureType.distanceTime ||
-              exercise.measureType == MeasureType.swim
-          ? null
-          : await previousTime(exercise.id, excludeSessionId: id);
+      final cardio = exercise.measureType == MeasureType.distanceTime ||
+          exercise.measureType == MeasureType.swim;
+      // En cardio hacen falta más para comparar con las semanas pasadas.
+      final history = await pastEntries(exercise.id,
+          excludeSessionId: id, limit: !active ? 1 : (cardio ? 12 : stallSessions + 1));
+      final previous = cardio || history.isEmpty ? null : history.first;
       exercises.add(SessionExerciseDetail(
         entry: entry,
         exercise: exercise,
@@ -617,6 +696,9 @@ class SessionRepository {
         previousSets: previous?.sets ?? const [],
         previousDate: previous?.date,
         target: target.isEmpty ? null : target.first,
+        history: active ? history : const [],
+        startedAt: session.startedAt,
+        inBilbo: bilbo.contains(exercise.id),
       ));
     }
     return SessionDetail(session, routine?.name, exercises);

@@ -107,6 +107,12 @@ class CatalogRepository {
         ExercisesCompanion(weightUnit: Value(unit), updatedAt: Value(nowUtc())),
       );
 
+  /// Paso de la sugerencia de progresión (null = por defecto, 0 = apagada).
+  Future<void> setProgressionStep(String id, double? kg) =>
+      (_db.update(_db.exercises)..where((t) => t.id.equals(id))).write(
+        ExercisesCompanion(progressionStepKg: Value(kg), updatedAt: Value(nowUtc())),
+      );
+
   /// Los ejercicios no se borran (pueden estar en el historial): se archivan.
   Future<void> setArchived(String id, bool archived) =>
       (_db.update(_db.exercises)..where((t) => t.id.equals(id))).write(

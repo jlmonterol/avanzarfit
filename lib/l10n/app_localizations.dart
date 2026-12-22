@@ -6076,6 +6076,240 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Empezar'**
   String get welcomeProfileSave;
+
+  /// No description provided for @settingsTraining.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenamiento'**
+  String get settingsTraining;
+
+  /// No description provided for @settingsProgression.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerir progresión'**
+  String get settingsProgression;
+
+  /// No description provided for @settingsProgressionHint.
+  ///
+  /// In es, this message translates to:
+  /// **'En cada ejercicio, qué intentar hoy según tus últimas veces. Tú decides si lo aplicas.'**
+  String get settingsProgressionHint;
+
+  /// No description provided for @settingsRir.
+  ///
+  /// In es, this message translates to:
+  /// **'Anotar el esfuerzo (RIR)'**
+  String get settingsRir;
+
+  /// No description provided for @settingsRirHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Al marcar una serie, te pregunta cuántas repeticiones más habrías podido hacer.'**
+  String get settingsRirHint;
+
+  /// No description provided for @rirQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuántas más podías hacer?'**
+  String get rirQuestion;
+
+  /// No description provided for @rirValue.
+  ///
+  /// In es, this message translates to:
+  /// **'RIR {n}'**
+  String rirValue(String n);
+
+  /// No description provided for @rirMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Esfuerzo (RIR)'**
+  String get rirMenu;
+
+  /// No description provided for @hintApply.
+  ///
+  /// In es, this message translates to:
+  /// **'Aplicar'**
+  String get hintApply;
+
+  /// No description provided for @hintApplied.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerencia aplicada a las series sin marcar.'**
+  String get hintApplied;
+
+  /// No description provided for @hintGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy: {goal}'**
+  String hintGoal(String goal);
+
+  /// No description provided for @hintUp.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy: sube a {goal}'**
+  String hintUp(String goal);
+
+  /// No description provided for @hintUpEach.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy: sube {weight} en cada serie'**
+  String hintUpEach(String weight);
+
+  /// No description provided for @hintDown.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy: baja a {goal}'**
+  String hintDown(String goal);
+
+  /// No description provided for @hintDownEach.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy: baja un 10 % en cada serie'**
+  String get hintDownEach;
+
+  /// No description provided for @hintRepEach.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy: busca 1 repetición más por serie'**
+  String get hintRepEach;
+
+  /// No description provided for @hintHoldEach.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy: busca 5 s más por serie'**
+  String get hintHoldEach;
+
+  /// No description provided for @hintCompleteSets.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy: completa las {n} series'**
+  String hintCompleteSets(int n);
+
+  /// No description provided for @hintRepeat.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy: repite lo de la última vez'**
+  String get hintRepeat;
+
+  /// No description provided for @hintTime.
+  ///
+  /// In es, this message translates to:
+  /// **'{distance} en {time} o menos'**
+  String hintTime(String distance, String time);
+
+  /// No description provided for @hintWhyTop.
+  ///
+  /// In es, this message translates to:
+  /// **'Llegaste a {n} repeticiones en todas las series.'**
+  String hintWhyTop(int n);
+
+  /// No description provided for @hintWhyTopBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya dominas {n} repeticiones: agrega lastre o pasa a una variante más difícil.'**
+  String hintWhyTopBody(int n);
+
+  /// No description provided for @hintWhyReserve.
+  ///
+  /// In es, this message translates to:
+  /// **'Te sobraron 3 o más repeticiones en cada serie.'**
+  String get hintWhyReserve;
+
+  /// No description provided for @hintWhyBelow.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuando llegues a {n} en todas, subes de peso.'**
+  String hintWhyBelow(int n);
+
+  /// No description provided for @hintWhyBelowBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu próxima meta es {n} en todas las series.'**
+  String hintWhyBelowBody(int n);
+
+  /// No description provided for @hintWhyStalled.
+  ///
+  /// In es, this message translates to:
+  /// **'Llevas 3 sesiones sin mejorar: baja un poco y vuelve a subir.'**
+  String get hintWhyStalled;
+
+  /// No description provided for @hintWhyFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'La última vez llegaste al fallo: afianza este peso antes de subir.'**
+  String get hintWhyFailure;
+
+  /// No description provided for @hintWhyLayoff.
+  ///
+  /// In es, this message translates to:
+  /// **'Llevas {n} días sin hacerlo: retoma con calma.'**
+  String hintWhyLayoff(int n);
+
+  /// No description provided for @hintWhyMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'La última vez te faltaron series.'**
+  String get hintWhyMissing;
+
+  /// No description provided for @hintWhyHold.
+  ///
+  /// In es, this message translates to:
+  /// **'Un poco más que la última vez.'**
+  String get hintWhyHold;
+
+  /// No description provided for @hintWhyDistance.
+  ///
+  /// In es, this message translates to:
+  /// **'Un poco más lejos que la última vez.'**
+  String get hintWhyDistance;
+
+  /// No description provided for @hintWhyPace.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya cubres la distancia de tu rutina: ahora mejora el tiempo.'**
+  String get hintWhyPace;
+
+  /// No description provided for @hintWhyWeekly.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya subiste esta semana: deja que el cuerpo se adapte.'**
+  String get hintWhyWeekly;
+
+  /// No description provided for @hintWhySwimPace.
+  ///
+  /// In es, this message translates to:
+  /// **'Un poco más rápido en cada repetición.'**
+  String get hintWhySwimPace;
+
+  /// No description provided for @hintWhySwimReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Una repetición más que la última vez.'**
+  String get hintWhySwimReps;
+
+  /// No description provided for @stepMenu.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerencia de progresión…'**
+  String get stepMenu;
+
+  /// No description provided for @stepEnabled.
+  ///
+  /// In es, this message translates to:
+  /// **'Sugerir en este ejercicio'**
+  String get stepEnabled;
+
+  /// No description provided for @stepField.
+  ///
+  /// In es, this message translates to:
+  /// **'Subir de a ({unit})'**
+  String stepField(String unit);
+
+  /// No description provided for @stepHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Vacío: {step}, el paso normal.'**
+  String stepHint(String step);
 }
 
 class _AppLocalizationsDelegate

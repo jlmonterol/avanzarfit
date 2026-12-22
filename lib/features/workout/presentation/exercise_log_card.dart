@@ -14,6 +14,8 @@ import '../../routines/data/routine_repository.dart';
 import '../../routines/presentation/routine_item_sheet.dart';
 import '../../catalog/data/catalog_repository.dart';
 import '../data/session_repository.dart';
+import '../domain/progression.dart';
+import 'progression_hint.dart';
 import 'rest_timer.dart';
 import 'swim_sets.dart';
 import 'workout_format.dart';
@@ -110,6 +112,9 @@ class ExerciseLogCard extends ConsumerWidget {
                         await repo.moveExercise(detail.entry.sessionId, detail.id, -1);
                       case 'down':
                         await repo.moveExercise(detail.entry.sessionId, detail.id, 1);
+                      case 'step':
+                        await showProgressionStepDialog(context, ref, detail.exercise, settings,
+                            referenceKg: detail.sets.fold(0.0, (a, s) => (s.weightKg ?? 0) > a ? s.weightKg! : a));
                       case 'remove':
                         await repo.removeExercise(detail.id);
                     }
@@ -117,11 +122,17 @@ class ExerciseLogCard extends ConsumerWidget {
                   itemBuilder: (_) => [
                     if (!isFirst) PopupMenuItem(value: 'up', child: Text(l.workoutMoveUp)),
                     if (!isLast) PopupMenuItem(value: 'down', child: Text(l.workoutMoveDown)),
+                    if (active && settings.progressionHints)
+                      PopupMenuItem(
+                          key: Key('log.step.${detail.exercise.builtinKey ?? detail.exercise.id}'),
+                          value: 'step',
+                          child: Text(l.stepMenu)),
                     PopupMenuItem(value: 'remove', child: Text(l.workoutRemoveExercise)),
                   ],
                 ),
               ],
             ),
+            if (active && settings.progressionHints) ProgressionHintLine(detail: detail, settings: settings),
             const SizedBox(height: 4),
             if (cardio)
               ..._segments(context, l, repo)
@@ -176,6 +187,12 @@ class ExerciseLogCard extends ConsumerWidget {
     final header = theme.textTheme.labelMedium;
 
     var workingNumber = 0;
+    // El esfuerzo se pregunta solo en la última serie marcada.
+    WorkoutSet? lastDone;
+    for (final s in detail.sets) {
+      final at = s.completedAt;
+      if (at != null && (lastDone == null || !at.isBefore(lastDone.completedAt!))) lastDone = s;
+    }
     return [
       Padding(
         padding: const EdgeInsets.only(right: 8),
@@ -211,6 +228,7 @@ class ExerciseLogCard extends ConsumerWidget {
           settings: settings,
           active: active,
           restS: detail.restS,
+          lastDone: lastDone?.id == detail.sets[i].id,
         ),
       Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -428,6 +446,7 @@ class _SetRow extends ConsumerStatefulWidget {
     required this.settings,
     required this.active,
     required this.restS,
+    this.lastDone = false,
   });
 
   final WorkoutSet set;
@@ -438,6 +457,9 @@ class _SetRow extends ConsumerStatefulWidget {
   final bool active;
   final int? restS;
 
+  /// Es la última serie marcada como hecha del ejercicio.
+  final bool lastDone;
+
   @override
   ConsumerState<_SetRow> createState() => _SetRowState();
 }
@@ -447,6 +469,13 @@ class _SetRowState extends ConsumerState<_SetRow> {
   final _count = TextEditingController();
   final _weightFocus = FocusNode();
   final _countFocus = FocusNode();
+
+  /// Pregunta de esfuerzo: al marcar la serie, o abierta desde el menú.
+  bool _justDone = false;
+  bool _rirOpen = false;
+
+  /// En series de repeticiones, si se activó en Ajustes.
+  bool get _usesRir => widget.settings.rirEnabled && !_hold;
 
   bool get _hold => widget.measure == MeasureType.holdTime;
   int? get _countValue => _hold ? widget.set.holdS : widget.set.reps;
@@ -517,6 +546,10 @@ class _SetRowState extends ConsumerState<_SetRow> {
       final rest = widget.restS;
       if (rest != null && rest > 0) ref.read(restTimerProvider.notifier).start(rest);
     }
+    setState(() {
+      _justDone = done && _usesRir && !widget.set.isWarmup && effectiveRir(widget.set) == null;
+      _rirOpen = false;
+    });
     await repo.setCompleted(widget.set.id, done);
   }
 
@@ -555,7 +588,8 @@ class _SetRowState extends ConsumerState<_SetRow> {
     final failureColor = theme.colorScheme.brightness == Brightness.dark
         ? const Color(0xFF7F1D1D)
         : const Color(0xFFFFCDD2);
-    return Container(
+    final rir = _usesRir ? effectiveRir(widget.set) : null;
+    final row = Container(
       key: failure ? Key('set.row.failure.$id') : null,
       color: failure
           ? failureColor
@@ -572,6 +606,7 @@ class _SetRowState extends ConsumerState<_SetRow> {
               onSelected: (a) {
                 if (a == 'warmup') repo.setWarmup(id, !widget.set.isWarmup);
                 if (a == 'failure') repo.setFailure(id, !widget.set.isFailure);
+                if (a == 'rir') setState(() => _rirOpen = true);
                 if (a == 'delete') repo.deleteSet(id);
               },
               itemBuilder: (_) => [
@@ -588,6 +623,12 @@ class _SetRowState extends ConsumerState<_SetRow> {
                   child: _menuRow(Icons.local_fire_department, l.workoutFailure,
                       checked: widget.set.isFailure, color: const Color(0xFFD32F2F)),
                 ),
+                if (_usesRir)
+                  PopupMenuItem(
+                    key: Key('set.rir.$id'),
+                    value: 'rir',
+                    child: _menuRow(Icons.speed, l.rirMenu),
+                  ),
                 PopupMenuItem(
                   key: Key('set.delete.$id'),
                   value: 'delete',
@@ -596,16 +637,26 @@ class _SetRowState extends ConsumerState<_SetRow> {
               ],
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(
-                  widget.label,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: failure
-                        ? const Color(0xFFD32F2F)
-                        : widget.set.isWarmup
-                            ? theme.colorScheme.tertiary
-                            : null,
-                  ),
+                child: Column(
+                  children: [
+                    Text(
+                      widget.label,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: failure
+                            ? const Color(0xFFD32F2F)
+                            : widget.set.isWarmup
+                                ? theme.colorScheme.tertiary
+                                : null,
+                      ),
+                    ),
+                    if (rir != null)
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(l.rirValue(rirLabel(rir)),
+                            key: Key('set.rirValue.$id'), style: theme.textTheme.labelSmall),
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -640,6 +691,38 @@ class _SetRowState extends ConsumerState<_SetRow> {
             ),
         ],
       ),
+    );
+    final ask = _usesRir && (_rirOpen || (_justDone && widget.lastDone && rir == null));
+    if (!ask) return row;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        row,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(44, 4, 8, 6),
+          child: Wrap(
+            spacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              // En su propia línea: los cinco botones quedan juntos debajo.
+              SizedBox(width: double.infinity, child: Text(l.rirQuestion, style: theme.textTheme.bodySmall)),
+              for (var n = 0; n <= 4; n++)
+                ChoiceChip(
+                  key: Key('set.rir.$n.$id'),
+                  label: Text(rirLabel(n)),
+                  showCheckmark: false,
+                  visualDensity: VisualDensity.compact,
+                  selected: rir == n,
+                  onSelected: (_) {
+                    setState(() => _justDone = _rirOpen = false);
+                    // Tocar el que ya estaba lo quita.
+                    repo.setRir(id, rir == n ? null : n);
+                  },
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

@@ -17,6 +17,9 @@ String formatClock(int totalSeconds) {
   return h > 0 ? '$h:${m.toString().padLeft(2, '0')}:$ss' : '$m:$ss';
 }
 
+/// Repeticiones en reserva: "2", "4+".
+String rirLabel(int rir) => rir >= 4 ? '4+' : '$rir';
+
 /// Lee "5:30", "1:02:05" o "45" (minutos) y devuelve segundos.
 int? parseClock(String text) {
   final parts = text.trim().split(':');

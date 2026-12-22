@@ -92,6 +92,8 @@ void main() {
     await pumpApp(tester, phone);
     await tester.tap(find.text('Ajustes').last);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byKey(const Key('settings.profile')), 200,
+        scrollable: find.byType(Scrollable).last);
     await tapKey(tester, 'settings.profile');
     final save = find.byKey(const Key('profile.save'));
     final photos = find.text('Fotos de progreso');

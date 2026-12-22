@@ -110,6 +110,21 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
           ),
+          _SectionHeader(l.settingsTraining),
+          SwitchListTile(
+            key: const Key('settings.progression'),
+            title: Text(l.settingsProgression),
+            subtitle: Text(l.settingsProgressionHint),
+            value: settings.progressionHints,
+            onChanged: (v) => db.updateSettings(AppSettingsCompanion(progressionHints: Value(v))),
+          ),
+          SwitchListTile(
+            key: const Key('settings.rir'),
+            title: Text(l.settingsRir),
+            subtitle: Text(l.settingsRirHint),
+            value: settings.rirEnabled,
+            onChanged: (v) => db.updateSettings(AppSettingsCompanion(rirEnabled: Value(v))),
+          ),
           _SectionHeader(l.settingsData),
           ListTile(
             key: const Key('settings.profile'),

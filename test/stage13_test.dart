@@ -33,6 +33,8 @@ void main() {
     final db = await pumpApp(tester, phone);
     await tester.tap(find.text('Ajustes').last);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byKey(const Key('settings.profile')), 200,
+        scrollable: find.byType(Scrollable).last);
     await tapKey(tester, 'settings.profile');
     await tester.enterText(find.byKey(const Key('profile.firstName')), 'Ana');
     await tapKey(tester, 'profile.sex.female');

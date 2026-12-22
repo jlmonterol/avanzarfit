@@ -318,7 +318,7 @@ class ReportDetail extends StatelessWidget {
         [
           for (final (i, s) in sets.indexed)
             [
-              '${i + 1}${s.isWarmup ? ' (${l.reportWarmup})' : ''}${s.isFailure ? ' · ${l.reportFailure}' : ''}',
+              '${i + 1}${s.isWarmup ? ' (${l.reportWarmup})' : ''}${s.isFailure ? ' · ${l.reportFailure}' : s.rir == null ? '' : ' · ${l.rirValue(rirLabel(s.rir!))}'}',
               if (anyWeight) (s.weightKg ?? 0) > 0 ? formatWeight(s.weightKg!, settings) : '–',
               hold ? (s.holdS == null ? '–' : formatClock(s.holdS!)) : (s.reps == null ? '–' : '${s.reps}'),
               if (showRest) gaps[i] == null ? '–' : formatClock(gaps[i]!),
