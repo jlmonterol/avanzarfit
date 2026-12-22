@@ -198,7 +198,7 @@ void main() {
     await tapKey(tester, 'swim.done.${main.id}');
     expect(tester.widget<Text>(find.byKey(const Key('swim.totals.swim_freestyle'))).data,
         'Total 800 m · 32 largos · Ritmo medio 1:40 /100 m');
-    expect(tester.widget<Text>(find.byKey(const Key('workout.totals'))).data, ' · 1 series · 800 m');
+    expect(tester.widget<Text>(find.byKey(const Key('workout.totals'))).data, ' · 1 serie · 800 m');
 
     // Terminar guardando solo lo marcado: la patada sin marcar se borra.
     await tapKey(tester, 'workout.finish');

@@ -163,7 +163,7 @@
   "workoutFree": "Free workout",
   "workoutFinish": "Finish",
   "workoutFinishTitle": "Finish workout",
-  "workoutUnmarked": "There are {count} unmarked sets.",
+  "workoutUnmarked": "{count, plural, =1{There is 1 unmarked set} other{There are {count} unmarked sets}}.",
   "workoutUnmarkedKeep": "Mark them as done",
   "workoutUnmarkedDrop": "Discard them",
   "workoutSaved": "Workout saved",
@@ -335,7 +335,7 @@
   "backupImportTitle": "Import backup",
   "backupContents": "Backup from {date}",
   "backupContentsUnknownDate": "Backup",
-  "backupCounts": "{sessions} sessions · {routines} routines · {exercises} custom exercises · {weights} weight entries",
+  "backupCounts": "{sessions, plural, =1{1 session} other{{sessions} sessions}} · {routines, plural, =1{1 routine} other{{routines} routines}} · {exercises, plural, =1{1 custom exercise} other{{exercises} custom exercises}} · {weights, plural, =1{1 weight entry} other{{weights} weight entries}}",
   "backupHowTitle": "How do you want to import it?",
   "backupMerge": "Merge",
   "backupMergeHint": "Adds what you don't have. If something exists on both sides, the most recently modified version is kept.",
@@ -859,7 +859,7 @@
       }
     }
   },
-  "bilboEndedBody": "You did {reps} reps, below the minimum of {min}. This cycle had {sessions} sessions and you reached {best} with the minimum.",
+  "bilboEndedBody": "You did {reps, plural, =1{1 rep} other{{reps} reps}}, below the minimum of {min}. This cycle had {sessions, plural, =1{1 session} other{{sessions} sessions}} and you reached {best} with the minimum.",
   "@bilboEndedBody": {
     "placeholders": {
       "reps": {
@@ -876,7 +876,7 @@
       }
     }
   },
-  "bilboEndedNoBest": "You did {reps} reps, below the minimum of {min}.",
+  "bilboEndedNoBest": "You did {reps, plural, =1{1 rep} other{{reps} reps}}, below the minimum of {min}.",
   "@bilboEndedNoBest": {
     "placeholders": {
       "reps": {
@@ -899,7 +899,7 @@
   "bilboChart": "Weight of each set",
   "bilboChartHint": "Each cycle has its own color.",
   "bilboCycles": "Cycles",
-  "bilboCycleSummary": "{sessions} sessions · from {start} to {last} · started with {reps} reps",
+  "bilboCycleSummary": "{sessions, plural, =1{1 session} other{{sessions} sessions}} · from {start} to {last} · started with {reps} reps",
   "@bilboCycleSummary": {
     "placeholders": {
       "sessions": {
@@ -1142,7 +1142,7 @@
   },
   "workoutFailure": "Set to failure",
   "workoutFailureShort": "F",
-  "workoutTotals": "{sets} sets · {volume}",
+  "workoutTotals": "{sets, plural, =1{1 set} other{{sets} sets}} · {volume}",
   "@workoutTotals": {
     "placeholders": {
       "sets": {

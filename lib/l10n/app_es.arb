@@ -254,7 +254,7 @@
   "workoutFree": "Entrenamiento libre",
   "workoutFinish": "Terminar",
   "workoutFinishTitle": "Terminar entrenamiento",
-  "workoutUnmarked": "Hay {count} series sin marcar.",
+  "workoutUnmarked": "Hay {count, plural, =1{1 serie} other{{count} series}} sin marcar.",
   "@workoutUnmarked": {
     "placeholders": {
       "count": {
@@ -599,7 +599,7 @@
     }
   },
   "backupContentsUnknownDate": "Copia de seguridad",
-  "backupCounts": "{sessions} sesiones · {routines} rutinas · {exercises} ejercicios propios · {weights} registros de peso",
+  "backupCounts": "{sessions, plural, =1{1 sesión} other{{sessions} sesiones}} · {routines, plural, =1{1 rutina} other{{routines} rutinas}} · {exercises, plural, =1{1 ejercicio propio} other{{exercises} ejercicios propios}} · {weights, plural, =1{1 registro} other{{weights} registros}} de peso",
   "@backupCounts": {
     "placeholders": {
       "sessions": {
@@ -1191,7 +1191,7 @@
       }
     }
   },
-  "bilboEndedBody": "Lograste {reps} repeticiones, menos del mínimo de {min}. En este ciclo hiciste {sessions} sesiones y llegaste a {best} con el mínimo.",
+  "bilboEndedBody": "Lograste {reps, plural, =1{1 repetición} other{{reps} repeticiones}}, menos del mínimo de {min}. En este ciclo hiciste {sessions, plural, =1{1 sesión} other{{sessions} sesiones}} y llegaste a {best} con el mínimo.",
   "@bilboEndedBody": {
     "placeholders": {
       "reps": {
@@ -1208,7 +1208,7 @@
       }
     }
   },
-  "bilboEndedNoBest": "Lograste {reps} repeticiones, menos del mínimo de {min}.",
+  "bilboEndedNoBest": "Lograste {reps, plural, =1{1 repetición} other{{reps} repeticiones}}, menos del mínimo de {min}.",
   "@bilboEndedNoBest": {
     "placeholders": {
       "reps": {
@@ -1231,7 +1231,7 @@
   "bilboChart": "Peso de cada serie",
   "bilboChartHint": "Cada ciclo va en un color.",
   "bilboCycles": "Ciclos",
-  "bilboCycleSummary": "{sessions} sesiones · de {start} a {last} · empezó con {reps} reps",
+  "bilboCycleSummary": "{sessions, plural, =1{1 sesión} other{{sessions} sesiones}} · de {start} a {last} · empezó con {reps} reps",
   "@bilboCycleSummary": {
     "placeholders": {
       "sessions": {
@@ -1474,7 +1474,7 @@
   },
   "workoutFailure": "Serie al fallo",
   "workoutFailureShort": "F",
-  "workoutTotals": "{sets} series · {volume}",
+  "workoutTotals": "{sets, plural, =1{1 serie} other{{sets} series}} · {volume}",
   "@workoutTotals": {
     "placeholders": {
       "sets": {

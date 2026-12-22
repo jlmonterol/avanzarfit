@@ -57,7 +57,7 @@ void main() {
     expect(await count(tester, db, 'sessions'), 2);
     files.toOpen = files.saved[name];
     await tapSetting(tester, 'settings.backup.import');
-    expect(find.textContaining('1 sesiones'), findsOneWidget);
+    expect(find.textContaining('1 sesión'), findsOneWidget);
     await tester.tap(find.byKey(const Key('backup.mode.replace')));
     await tester.pumpAndSettle();
     expect(find.textContaining('No se puede deshacer'), findsOneWidget);

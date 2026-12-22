@@ -45,7 +45,7 @@ void main() {
     final sets = await inApp(tester, () => db.select(db.workoutSets).get());
     await tester.tap(find.byKey(Key('set.done.${sets.first.id}')));
     await tester.pump();
-    expect(text('workout.totals'), ' · 1 series · 800 kg');
+    expect(text('workout.totals'), ' · 1 serie · 800 kg');
     if (find.text('Saltar').evaluate().isNotEmpty) {
       await tester.tap(find.text('Saltar'));
       await tester.pump();
@@ -66,7 +66,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('activeWorkout.bar')), findsOneWidget);
     expect(find.textContaining('Entrenamiento en curso · Torso A'), findsOneWidget);
-    expect(text('activeWorkout.subtitle'), contains('1 series · 800 kg'));
+    expect(text('activeWorkout.subtitle'), contains('1 serie · 800 kg'));
     await tester.tap(find.text('Progreso').last);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('activeWorkout.bar')), findsOneWidget);

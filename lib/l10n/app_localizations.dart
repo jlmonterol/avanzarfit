@@ -1076,7 +1076,7 @@ abstract class AppLocalizations {
   /// No description provided for @workoutUnmarked.
   ///
   /// In es, this message translates to:
-  /// **'Hay {count} series sin marcar.'**
+  /// **'Hay {count, plural, =1{1 serie} other{{count} series}} sin marcar.'**
   String workoutUnmarked(int count);
 
   /// No description provided for @workoutUnmarkedKeep.
@@ -2108,7 +2108,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupCounts.
   ///
   /// In es, this message translates to:
-  /// **'{sessions} sesiones · {routines} rutinas · {exercises} ejercicios propios · {weights} registros de peso'**
+  /// **'{sessions, plural, =1{1 sesión} other{{sessions} sesiones}} · {routines, plural, =1{1 rutina} other{{routines} rutinas}} · {exercises, plural, =1{1 ejercicio propio} other{{exercises} ejercicios propios}} · {weights, plural, =1{1 registro} other{{weights} registros}} de peso'**
   String backupCounts(int sessions, int routines, int exercises, int weights);
 
   /// No description provided for @backupHowTitle.
@@ -3705,13 +3705,13 @@ abstract class AppLocalizations {
   /// No description provided for @bilboEndedBody.
   ///
   /// In es, this message translates to:
-  /// **'Lograste {reps} repeticiones, menos del mínimo de {min}. En este ciclo hiciste {sessions} sesiones y llegaste a {best} con el mínimo.'**
+  /// **'Lograste {reps, plural, =1{1 repetición} other{{reps} repeticiones}}, menos del mínimo de {min}. En este ciclo hiciste {sessions, plural, =1{1 sesión} other{{sessions} sesiones}} y llegaste a {best} con el mínimo.'**
   String bilboEndedBody(int reps, int min, int sessions, String best);
 
   /// No description provided for @bilboEndedNoBest.
   ///
   /// In es, this message translates to:
-  /// **'Lograste {reps} repeticiones, menos del mínimo de {min}.'**
+  /// **'Lograste {reps, plural, =1{1 repetición} other{{reps} repeticiones}}, menos del mínimo de {min}.'**
   String bilboEndedNoBest(int reps, int min);
 
   /// No description provided for @bilboStartNext.
@@ -3747,7 +3747,7 @@ abstract class AppLocalizations {
   /// No description provided for @bilboCycleSummary.
   ///
   /// In es, this message translates to:
-  /// **'{sessions} sesiones · de {start} a {last} · empezó con {reps} reps'**
+  /// **'{sessions, plural, =1{1 sesión} other{{sessions} sesiones}} · de {start} a {last} · empezó con {reps} reps'**
   String bilboCycleSummary(int sessions, String start, String last, int reps);
 
   /// No description provided for @bilboCycleBest.
@@ -4365,7 +4365,7 @@ abstract class AppLocalizations {
   /// No description provided for @workoutTotals.
   ///
   /// In es, this message translates to:
-  /// **'{sets} series · {volume}'**
+  /// **'{sets, plural, =1{1 serie} other{{sets} series}} · {volume}'**
   String workoutTotals(int sets, String volume);
 
   /// No description provided for @presetsTitle.

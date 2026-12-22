@@ -541,7 +541,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String workoutUnmarked(int count) {
-    return 'Hay $count series sin marcar.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count series',
+      one: '1 serie',
+    );
+    return 'Hay $_temp0 sin marcar.';
   }
 
   @override
@@ -1146,7 +1152,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String backupCounts(int sessions, int routines, int exercises, int weights) {
-    return '$sessions sesiones · $routines rutinas · $exercises ejercicios propios · $weights registros de peso';
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sesiones',
+      one: '1 sesión',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      routines,
+      locale: localeName,
+      other: '$routines rutinas',
+      one: '1 rutina',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      exercises,
+      locale: localeName,
+      other: '$exercises ejercicios propios',
+      one: '1 ejercicio propio',
+    );
+    String _temp3 = intl.Intl.pluralLogic(
+      weights,
+      locale: localeName,
+      other: '$weights registros',
+      one: '1 registro',
+    );
+    return '$_temp0 · $_temp1 · $_temp2 · $_temp3 de peso';
   }
 
   @override
@@ -2086,12 +2116,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String bilboEndedBody(int reps, int min, int sessions, String best) {
-    return 'Lograste $reps repeticiones, menos del mínimo de $min. En este ciclo hiciste $sessions sesiones y llegaste a $best con el mínimo.';
+    String _temp0 = intl.Intl.pluralLogic(
+      reps,
+      locale: localeName,
+      other: '$reps repeticiones',
+      one: '1 repetición',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sesiones',
+      one: '1 sesión',
+    );
+    return 'Lograste $_temp0, menos del mínimo de $min. En este ciclo hiciste $_temp1 y llegaste a $best con el mínimo.';
   }
 
   @override
   String bilboEndedNoBest(int reps, int min) {
-    return 'Lograste $reps repeticiones, menos del mínimo de $min.';
+    String _temp0 = intl.Intl.pluralLogic(
+      reps,
+      locale: localeName,
+      other: '$reps repeticiones',
+      one: '1 repetición',
+    );
+    return 'Lograste $_temp0, menos del mínimo de $min.';
   }
 
   @override
@@ -2114,7 +2162,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String bilboCycleSummary(int sessions, String start, String last, int reps) {
-    return '$sessions sesiones · de $start a $last · empezó con $reps reps';
+    String _temp0 = intl.Intl.pluralLogic(
+      sessions,
+      locale: localeName,
+      other: '$sessions sesiones',
+      one: '1 sesión',
+    );
+    return '$_temp0 · de $start a $last · empezó con $reps reps';
   }
 
   @override
@@ -2473,7 +2527,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String workoutTotals(int sets, String volume) {
-    return '$sets series · $volume';
+    String _temp0 = intl.Intl.pluralLogic(
+      sets,
+      locale: localeName,
+      other: '$sets series',
+      one: '1 serie',
+    );
+    return '$_temp0 · $volume';
   }
 
   @override
