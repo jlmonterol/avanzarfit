@@ -116,6 +116,17 @@ class SplitRepository {
         await (_db.update(_db.routines)..where((t) => t.splitId.equals(id))).write(
             const RoutinesCompanion(splitId: Value(null), splitPosition: Value(null)));
       });
+
+  Stream<List<Split>> watchArchived() => (_db.select(_db.splits)
+        ..where((t) => t.archived.equals(true))
+        ..orderBy([(t) => OrderingTerm.desc(t.updatedAt)]))
+      .watch();
+
+  /// Devuelve la división a la lista, vacía: al archivarla sus rutinas
+  /// quedaron sueltas.
+  Future<void> restoreSplit(String id) =>
+      (_db.update(_db.splits)..where((t) => t.id.equals(id)))
+          .write(SplitsCompanion(archived: const Value(false), updatedAt: Value(nowUtc())));
 }
 
 /// Una forma de organizar un tipo de división: las rutinas que la componen,
@@ -278,6 +289,9 @@ TodaySuggestion? suggestFor({
 
 final splitRepositoryProvider =
     Provider((ref) => SplitRepository(ref.watch(databaseProvider)));
+
+final archivedSplitsProvider =
+    StreamProvider<List<Split>>((ref) => ref.watch(splitRepositoryProvider).watchArchived());
 
 final splitRowsProvider =
     StreamProvider<List<Split>>((ref) => ref.watch(splitRepositoryProvider).watchSplits());

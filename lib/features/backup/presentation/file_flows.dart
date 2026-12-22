@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/dates.dart';
 import '../../../core/file_io.dart';
 import '../../../core/labels.dart';
 import '../../../data/backup/backup_service.dart';
@@ -131,7 +132,6 @@ class _ImportModeDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final ml = MaterialLocalizations.of(context);
     Widget option(ImportMode mode, IconData icon, String title, String hint) => Card(
           margin: const EdgeInsets.only(top: 8),
           child: ListTile(
@@ -154,7 +154,7 @@ class _ImportModeDialog extends StatelessWidget {
               Text(
                 summary.exportedAt == null
                     ? l.backupContentsUnknownDate
-                    : l.backupContents(ml.formatMediumDate(summary.exportedAt!.toLocal())),
+                    : l.backupContents(formatDay(context, summary.exportedAt!.toLocal())),
                 style: theme.textTheme.titleSmall,
               ),
               Text(l.backupCounts(summary.sessions, summary.routines, summary.customExercises,

@@ -69,19 +69,19 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Press declinado con barra').last);
     await tester.pumpAndSettle();
-    expect(tester.widget<TextField>(find.byKey(const Key('bilbo.start'))).controller!.text, '57.5');
-    expect(text(tester, 'bilbo.suggestion'), startsWith('Sugerido: 57.5 kg'));
+    expect(tester.widget<TextField>(find.byKey(const Key('bilbo.start'))).controller!.text, '57,5');
+    expect(text(tester, 'bilbo.suggestion'), startsWith('Sugerido: 57,5 kg'));
     await tapKey(tester, 'bilbo.create');
 
     // Seguimiento: empieza con el peso inicial y sube 2,5 kg.
-    expect(text(tester, 'bilbo.nextWeight'), '57.5 kg');
+    expect(text(tester, 'bilbo.nextWeight'), '57,5 kg');
     await logSet(tester, 30);
     expect(text(tester, 'bilbo.nextWeight'), '60 kg');
     // Recién entrenado: avisa del descanso de 48 h.
     expect(find.byKey(const Key('bilbo.tooSoon')), findsOneWidget);
     clock.advance(const Duration(days: 3));
     await logSet(tester, 22);
-    expect(text(tester, 'bilbo.nextWeight'), '62.5 kg');
+    expect(text(tester, 'bilbo.nextWeight'), '62,5 kg');
     clock.advance(const Duration(days: 3));
     await logSet(tester, 13);
 
@@ -91,9 +91,9 @@ void main() {
     expect(find.textContaining('llegaste a 60 kg'), findsOneWidget);
     expect(find.byKey(const Key('bilbo.chart')), findsOneWidget);
     await tapKey(tester, 'bilbo.startNext');
-    expect(tester.widget<TextField>(find.byKey(const Key('bilbo.next.weight'))).controller!.text, '57.5');
+    expect(tester.widget<TextField>(find.byKey(const Key('bilbo.next.weight'))).controller!.text, '57,5');
     await tapKey(tester, 'bilbo.next.save');
-    expect(text(tester, 'bilbo.nextWeight'), '57.5 kg');
+    expect(text(tester, 'bilbo.nextWeight'), '57,5 kg');
     expect(find.byKey(const Key('bilbo.cycle.1')), findsOneWidget);
 
     final plan = await inApp(tester, () => db.select(db.bilboPlans).getSingle());
@@ -111,6 +111,6 @@ void main() {
     // La lista de planes muestra el ciclo y la próxima serie.
     await tester.tap(find.byTooltip('Atrás'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Ciclo 2 · Próxima serie: 57.5 kg'), findsOneWidget);
+    expect(find.textContaining('Ciclo 2 · Próxima serie: 57,5 kg'), findsOneWidget);
   });
 }

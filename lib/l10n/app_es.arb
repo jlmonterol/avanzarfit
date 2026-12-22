@@ -110,7 +110,7 @@
   "exerciseNewGroup": "Nuevo grupo muscular",
   "exerciseGroupName": "Nombre del grupo",
   "exerciseUsesBodyweight": "Sumar peso corporal al volumen",
-  "exerciseArchived": "Ejercicio archivado",
+  "exerciseArchived": "Ejercicio archivado. Puedes recuperarlo en Ajustes → Archivados.",
   "routineNew": "Nueva rutina",
   "routineEdit": "Editar rutina",
   "routineName": "Nombre de la rutina",
@@ -131,7 +131,7 @@
       }
     }
   },
-  "routineArchiveConfirm": "¿Archivar «{name}»? Sale de la lista y del plan semanal; el historial se conserva.",
+  "routineArchiveConfirm": "¿Archivar «{name}»? Sale de la lista y del plan semanal; el historial se conserva. Puedes recuperarla en Ajustes → Archivados.",
   "@routineArchiveConfirm": {
     "placeholders": {
       "name": {
@@ -221,7 +221,7 @@
   "splitSuggestCreate": "Crear estas rutinas vacías",
   "splitAddRoutine": "Agregar rutina existente",
   "splitNewRoutine": "Crear rutina nueva",
-  "splitArchiveConfirm": "¿Archivar la división «{name}»? Sus rutinas se conservan y quedan sin división.",
+  "splitArchiveConfirm": "¿Archivar la división «{name}»? Sus rutinas se conservan y quedan sin división. Puedes recuperarla en Ajustes → Archivados.",
   "@splitArchiveConfirm": {
     "placeholders": {
       "name": {
@@ -1272,7 +1272,7 @@
   "bilboDeleteSetConfirm": "¿Borrar esta serie? El plan se recalcula sin ella.",
   "bilboSettings": "Ajustes del plan",
   "bilboArchive": "Archivar plan",
-  "bilboArchiveConfirm": "¿Archivar este plan? Ya no aparecerá en la lista.",
+  "bilboArchiveConfirm": "¿Archivar este plan? Ya no aparecerá en la lista. Puedes recuperarlo en Ajustes → Archivados.",
   "bilboSuggestedRoutine": "Crear rutina sugerida",
   "bilboRoutineName": "Bilbo · {exercise}",
   "@bilboRoutineName": {
@@ -2046,5 +2046,13 @@
   "reportOptGeneralSummary": "Resumen inicial general",
   "reportOptGeneralSummaryHint": "Sesiones, tiempo, volumen y series de todas las disciplinas",
   "reportOptDistanceSummary": "Resumen inicial de recorridos",
-  "reportOptDistanceSummaryHint": "Distancia, tiempo y velocidad promedio de running, ciclismo y natación"
+  "reportOptDistanceSummaryHint": "Distancia, tiempo y velocidad promedio de running, ciclismo y natación",
+  "archivedTitle": "Archivados",
+  "archivedHint": "Rutinas, divisiones, ejercicios y planes que archivaste.",
+  "archivedRestore": "Restaurar",
+  "archivedRestored": "«{name}» volvió a su lista.",
+  "@archivedRestored": {"placeholders": {"name": {"type": "String"}}},
+  "archivedEmpty": "No tienes nada archivado.",
+  "archivedSplits": "Divisiones",
+  "archivedSplitHint": "Vuelve sin rutinas: agrégalas al editarla."
 }

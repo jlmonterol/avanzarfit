@@ -119,6 +119,14 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push(Routes.profile),
           ),
           ListTile(
+            key: const Key('settings.archived'),
+            leading: const Icon(Icons.inventory_2_outlined),
+            title: Text(l.archivedTitle),
+            subtitle: Text(l.archivedHint),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.archived),
+          ),
+          ListTile(
             key: const Key('settings.backup.export'),
             leading: const Icon(Icons.save_alt),
             title: Text(l.backupExport),

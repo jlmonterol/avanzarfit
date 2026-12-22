@@ -53,14 +53,21 @@ abstract final class Units {
       unit == WeightUnit.kg ? 'cm' : 'in';
   static String distanceLabel(DistanceUnit unit) => unit.name;
 
+  /// Separador decimal del idioma de la app; lo fija [AvanzarFitApp].
+  static String decimalSeparator = '.';
+
+  /// Número con exactamente [decimals] decimales: 25 → "25,0".
+  static String fixed(double value, int decimals) =>
+      value.toStringAsFixed(decimals).replaceFirst('.', decimalSeparator);
+
   /// Número con hasta [decimals] decimales, sin ceros sobrantes:
-  /// 60 → "60", 62.5 → "62.5", 62.25 → "62.25".
+  /// 60 → "60", 62.5 → "62,5" en español y "62.5" en inglés.
   static String format(double value, {int decimals = 2}) {
     var s = value.toStringAsFixed(decimals);
     if (s.contains('.')) {
       s = s.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
     }
-    return s;
+    return s.replaceFirst('.', decimalSeparator);
   }
 
   /// Lee un número escrito por la persona; acepta coma o punto decimal.

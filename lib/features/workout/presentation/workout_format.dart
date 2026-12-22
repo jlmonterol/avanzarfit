@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/dates.dart';
 import '../../../core/labels.dart';
 import '../../../core/units.dart';
 import '../../../data/db/database.dart';
@@ -75,7 +76,7 @@ String formatDistance(double m, AppSetting settings) =>
 String formatSessionDate(BuildContext context, DateTime utc) {
   final local = utc.toLocal();
   final ml = MaterialLocalizations.of(context);
-  return '${ml.formatMediumDate(local)} · '
+  return '${formatDay(context, local)} · '
       '${ml.formatTimeOfDay(TimeOfDay.fromDateTime(local), alwaysUse24HourFormat: true)}';
 }
 

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/units.dart';
 import '../data/db/database_provider.dart';
 import '../data/db/enums.dart';
 import '../features/catalog/data/catalog_repository.dart';
@@ -58,16 +59,20 @@ class _AvanzarFitAppState extends ConsumerState<AvanzarFitApp> {
       // botones del sistema (atrás, inicio, recientes) quedaban encima del
       // contenido. Se deja ese espacio libre abajo en todas las pantallas.
       // Al abrir, el intro cubre toda la pantalla unos segundos.
-      builder: (context, child) => ActiveWorkoutNotification(
-        // Tocar la notificación abre el entrenamiento en pantalla completa.
-        onOpen: (id) => _router.push(Routes.session(id)),
-        child: IntroGate(
-          child: ColoredBox(
-            color: Theme.of(context).colorScheme.surface,
-            child: SafeArea(top: false, child: child!),
+      builder: (context, child) {
+        // Coma decimal en español, punto en inglés.
+        Units.decimalSeparator = Localizations.localeOf(context).languageCode == 'es' ? ',' : '.';
+        return ActiveWorkoutNotification(
+          // Tocar la notificación abre el entrenamiento en pantalla completa.
+          onOpen: (id) => _router.push(Routes.session(id)),
+          child: IntroGate(
+            child: ColoredBox(
+              color: Theme.of(context).colorScheme.surface,
+              child: SafeArea(top: false, child: child!),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

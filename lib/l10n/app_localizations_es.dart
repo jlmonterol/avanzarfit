@@ -286,7 +286,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exerciseUsesBodyweight => 'Sumar peso corporal al volumen';
 
   @override
-  String get exerciseArchived => 'Ejercicio archivado';
+  String get exerciseArchived =>
+      'Ejercicio archivado. Puedes recuperarlo en Ajustes → Archivados.';
 
   @override
   String get routineNew => 'Nueva rutina';
@@ -320,7 +321,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String routineArchiveConfirm(String name) {
-    return '¿Archivar «$name»? Sale de la lista y del plan semanal; el historial se conserva.';
+    return '¿Archivar «$name»? Sale de la lista y del plan semanal; el historial se conserva. Puedes recuperarla en Ajustes → Archivados.';
   }
 
   @override
@@ -476,7 +477,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String splitArchiveConfirm(String name) {
-    return '¿Archivar la división «$name»? Sus rutinas se conservan y quedan sin división.';
+    return '¿Archivar la división «$name»? Sus rutinas se conservan y quedan sin división. Puedes recuperarla en Ajustes → Archivados.';
   }
 
   @override
@@ -2144,7 +2145,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bilboArchiveConfirm =>
-      '¿Archivar este plan? Ya no aparecerá en la lista.';
+      '¿Archivar este plan? Ya no aparecerá en la lista. Puedes recuperarlo en Ajustes → Archivados.';
 
   @override
   String get bilboSuggestedRoutine => 'Crear rutina sugerida';
@@ -3359,4 +3360,28 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportOptDistanceSummaryHint =>
       'Distancia, tiempo y velocidad promedio de running, ciclismo y natación';
+
+  @override
+  String get archivedTitle => 'Archivados';
+
+  @override
+  String get archivedHint =>
+      'Rutinas, divisiones, ejercicios y planes que archivaste.';
+
+  @override
+  String get archivedRestore => 'Restaurar';
+
+  @override
+  String archivedRestored(String name) {
+    return '«$name» volvió a su lista.';
+  }
+
+  @override
+  String get archivedEmpty => 'No tienes nada archivado.';
+
+  @override
+  String get archivedSplits => 'Divisiones';
+
+  @override
+  String get archivedSplitHint => 'Vuelve sin rutinas: agrégalas al editarla.';
 }

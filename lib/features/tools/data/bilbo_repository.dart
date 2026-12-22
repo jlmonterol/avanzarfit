@@ -99,6 +99,15 @@ class BilboRepository {
       (_db.update(_db.bilboPlans)..where((t) => t.id.equals(id))).write(
           BilboPlansCompanion(archived: const Value(true), updatedAt: Value(nowUtc())));
 
+  Stream<List<BilboPlan>> watchArchivedPlans() => (_db.select(_db.bilboPlans)
+        ..where((t) => t.archived.equals(true))
+        ..orderBy([(t) => OrderingTerm.desc(t.updatedAt)]))
+      .watch();
+
+  Future<void> restorePlan(String id) =>
+      (_db.update(_db.bilboPlans)..where((t) => t.id.equals(id))).write(
+          BilboPlansCompanion(archived: const Value(false), updatedAt: Value(nowUtc())));
+
   /// Última vez que se entrenó el ejercicio: en una serie Bilbo o en un
   /// entrenamiento.
   Future<DateTime?> lastTrained(String exerciseId) async {
@@ -124,6 +133,9 @@ class BilboRepository {
 }
 
 final bilboRepositoryProvider = Provider((ref) => BilboRepository(ref.watch(databaseProvider)));
+
+final archivedBilboPlansProvider =
+    StreamProvider<List<BilboPlan>>((ref) => ref.watch(bilboRepositoryProvider).watchArchivedPlans());
 
 final bilboPlansProvider =
     StreamProvider<List<BilboPlanWithSets>>((ref) => ref.watch(bilboRepositoryProvider).watchPlans());

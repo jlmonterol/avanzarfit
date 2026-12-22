@@ -52,7 +52,7 @@ void main() {
     await pick(tester, 'arroz blanco cocido', 25);
     expect(text(tester, 'nutri.grams'), '= 158 g');
     expect(text(tester, 'nutri.portionLine'),
-        '205 kcal · Proteína 4.3 g · Grasa 0.4 g · Carbohidratos 44.5 g · Fibra 0.6 g');
+        '205 kcal · Proteína 4,3 g · Grasa 0,4 g · Carbohidratos 44,5 g · Fibra 0,6 g');
     await tester.enterText(find.byKey(const Key('nutri.qty')), 'abc');
     await tester.pumpAndSettle();
     expect(find.text('Escribe un número.'), findsOneWidget);
@@ -91,7 +91,7 @@ void main() {
     expect(find.byKey(const Key('nutri.item.2')), findsOneWidget);
     final total = tester.widget<Text>(find.byKey(const Key('nutri.total'))).data!;
     // Arroz 205.4 + pollo 141.9 + brócoli 30.9 kcal.
-    expect(total, 'Total: 378 kcal · Proteína 33.5 g · Grasa 3.8 g · Carbohidratos 50.6 g · Fibra 3.0 g');
+    expect(total, 'Total: 378 kcal · Proteína 33,5 g · Grasa 3,8 g · Carbohidratos 50,6 g · Fibra 3,0 g');
 
     // Quitar y vaciar.
     await tapKey(tester, 'nutri.remove.2');

@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../../../core/units.dart';
+
 // Calculadora nutricional: porción, plato, vitaminas y minerales, y método
 // del plato. Lógica tomada de AmazingCalc 1.3 (docs/LOGICA_CALCNUTRI.md,
 // licencia MIT); datos de USDA FoodData Central (dominio público).
@@ -332,7 +334,7 @@ String microAmount(String key, double? v, {bool partial = false}) {
       : v >= 1
       ? 2
       : 3;
-  return '${partial ? '≥ ' : ''}${v.toStringAsFixed(d)} ${microUnit[key]}';
+  return '${partial ? '≥ ' : ''}${Units.fixed(v, d)} ${microUnit[key]}';
 }
 
 /// "118 %", "< 1 %", "≥ 53 %" o "—" (% del valor diario).

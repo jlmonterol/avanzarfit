@@ -632,7 +632,7 @@ abstract class AppLocalizations {
   /// No description provided for @exerciseArchived.
   ///
   /// In es, this message translates to:
-  /// **'Ejercicio archivado'**
+  /// **'Ejercicio archivado. Puedes recuperarlo en Ajustes → Archivados.'**
   String get exerciseArchived;
 
   /// No description provided for @routineNew.
@@ -674,7 +674,7 @@ abstract class AppLocalizations {
   /// No description provided for @routineArchiveConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Archivar «{name}»? Sale de la lista y del plan semanal; el historial se conserva.'**
+  /// **'¿Archivar «{name}»? Sale de la lista y del plan semanal; el historial se conserva. Puedes recuperarla en Ajustes → Archivados.'**
   String routineArchiveConfirm(String name);
 
   /// No description provided for @routineItemsEmpty.
@@ -962,7 +962,7 @@ abstract class AppLocalizations {
   /// No description provided for @splitArchiveConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Archivar la división «{name}»? Sus rutinas se conservan y quedan sin división.'**
+  /// **'¿Archivar la división «{name}»? Sus rutinas se conservan y quedan sin división. Puedes recuperarla en Ajustes → Archivados.'**
   String splitArchiveConfirm(String name);
 
   /// No description provided for @splitNone.
@@ -3795,7 +3795,7 @@ abstract class AppLocalizations {
   /// No description provided for @bilboArchiveConfirm.
   ///
   /// In es, this message translates to:
-  /// **'¿Archivar este plan? Ya no aparecerá en la lista.'**
+  /// **'¿Archivar este plan? Ya no aparecerá en la lista. Puedes recuperarlo en Ajustes → Archivados.'**
   String get bilboArchiveConfirm;
 
   /// No description provided for @bilboSuggestedRoutine.
@@ -5830,6 +5830,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Distancia, tiempo y velocidad promedio de running, ciclismo y natación'**
   String get reportOptDistanceSummaryHint;
+
+  /// No description provided for @archivedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Archivados'**
+  String get archivedTitle;
+
+  /// No description provided for @archivedHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Rutinas, divisiones, ejercicios y planes que archivaste.'**
+  String get archivedHint;
+
+  /// No description provided for @archivedRestore.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurar'**
+  String get archivedRestore;
+
+  /// No description provided for @archivedRestored.
+  ///
+  /// In es, this message translates to:
+  /// **'«{name}» volvió a su lista.'**
+  String archivedRestored(String name);
+
+  /// No description provided for @archivedEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes nada archivado.'**
+  String get archivedEmpty;
+
+  /// No description provided for @archivedSplits.
+  ///
+  /// In es, this message translates to:
+  /// **'Divisiones'**
+  String get archivedSplits;
+
+  /// No description provided for @archivedSplitHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Vuelve sin rutinas: agrégalas al editarla.'**
+  String get archivedSplitHint;
 }
 
 class _AppLocalizationsDelegate

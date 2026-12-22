@@ -61,7 +61,7 @@ const reportSheetWidth = 540.0;
 const reportCardWidth = 360.0;
 const reportCardHeight = 640.0;
 
-String formatPct(double v) => '${v >= 0 ? '+' : '−'}${v.abs().toStringAsFixed(1)} %';
+String formatPct(double v) => '${v >= 0 ? '+' : '−'}${Units.fixed(v.abs(), 1)} %';
 
 /// "14 h 05 min" o "45 min".
 String formatHours(Duration d) {
@@ -602,7 +602,10 @@ class ReportCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Expanded(child: Text(labels.exerciseName(c.exerciseId), overflow: TextOverflow.ellipsis)),
+          Expanded(
+            child: Text(labels.exerciseName(c.exerciseId), maxLines: 2, overflow: TextOverflow.ellipsis),
+          ),
+          const SizedBox(width: 10),
           Text(
             '${formatMetric(c.metric, c.before, settings)} → ${formatMetric(c.metric, c.after, settings)}  ',
             style: const TextStyle(fontSize: 10.5, color: ReportColors.cardMuted),

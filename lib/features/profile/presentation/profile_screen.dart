@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/dates.dart';
 import '../../../app/router.dart';
 
 import '../../../core/labels.dart';
@@ -177,7 +179,6 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final ml = MaterialLocalizations.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -210,7 +211,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                   child: Text(
                     _birth == null
                         ? ''
-                        : '${ml.formatMediumDate(_birth!)} · ${l.profileAge(ageAt(_birth!, DateTime.now()))}',
+                        : '${DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()).format(_birth!)} · ${l.profileAge(ageAt(_birth!, DateTime.now()))}',
                   ),
                 ),
               ),
@@ -293,7 +294,6 @@ class _BodyWeightSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final ml = MaterialLocalizations.of(context);
     final entries = ref.watch(bodyWeightsProvider).value ?? const [];
     final unit = Units.weightLabel(weightUnit);
 
@@ -317,7 +317,7 @@ class _BodyWeightSection extends ConsumerWidget {
                 dense: true,
                 title: Text('${Units.format(Units.kgToDisplay(e.weightKg, weightUnit), decimals: 1)} $unit'),
                 subtitle: Text([
-                  ml.formatMediumDate(e.date),
+                  formatDay(context, e.date),
                   if (e.muscleMassKg != null)
                     '${l.bodyMuscle} ${Units.format(Units.kgToDisplay(e.muscleMassKg!, weightUnit), decimals: 1)} $unit',
                   if (e.bodyFatPct != null) '${l.bodyFat} ${Units.format(e.bodyFatPct!, decimals: 1)} %',

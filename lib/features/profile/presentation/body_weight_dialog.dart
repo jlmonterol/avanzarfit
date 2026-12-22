@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/dates.dart';
 import '../../../core/units.dart';
 import '../../../core/widgets/number_field.dart';
 import '../../../data/db/enums.dart';
@@ -64,7 +65,6 @@ class _BodyWeightDialogState extends State<BodyWeightDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final ml = MaterialLocalizations.of(context);
     final theme = Theme.of(context);
     final unit = Units.weightLabel(widget.weightUnit);
     return AlertDialog(
@@ -97,7 +97,7 @@ class _BodyWeightDialogState extends State<BodyWeightDialog> {
               },
               child: InputDecorator(
                 decoration: InputDecoration(labelText: l.date),
-                child: Text(ml.formatMediumDate(_date)),
+                child: Text(formatDay(context, _date)),
               ),
             ),
             const SizedBox(height: 16),

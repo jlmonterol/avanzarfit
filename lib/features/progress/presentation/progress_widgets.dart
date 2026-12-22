@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/dates.dart';
 import '../../../core/units.dart';
 import '../../../data/db/database.dart';
 import '../../../l10n/app_localizations.dart';
@@ -162,7 +163,7 @@ class ComparisonTable<T extends Object> extends StatelessWidget {
         tilePadding: const EdgeInsets.fromLTRB(16, 4, 12, 4),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         title: Text(title, style: theme.textTheme.titleMedium),
-        subtitle: Text(l.compareLatest(ml.formatMediumDate(dateOf(latest).toLocal())),
+        subtitle: Text(l.compareLatest(formatDay(context, dateOf(latest).toLocal())),
             style: theme.textTheme.bodySmall),
         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
         children: [Column(
@@ -250,7 +251,7 @@ class _DeltaCell extends StatelessWidget {
         Text(format(reference), textAlign: TextAlign.end),
         if (pct != null)
           Text(
-            '${pct >= 0 ? '+' : ''}${pct.toStringAsFixed(pct.abs() < 10 ? 1 : 0)} %',
+            '${pct >= 0 ? '+' : ''}${Units.fixed(pct, pct.abs() < 10 ? 1 : 0)} %',
             style: theme.textTheme.bodySmall?.copyWith(color: color, fontWeight: FontWeight.bold),
           ),
       ],

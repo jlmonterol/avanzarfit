@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/units.dart';
 import '../../../app/router.dart';
 import '../../../data/db/database.dart';
 import '../../../data/db/database_provider.dart';
@@ -237,7 +238,7 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
                           title: Text(p.name),
                           subtitle: Text('${items.map((i) => i.food.name(english)).join(', ')}\n'
                               '${t['kcal']!.toStringAsFixed(0)} kcal · '
-                              '${t['protein_g']!.toStringAsFixed(1)} g ${l.nutriProteinShort}'),
+                              '${Units.fixed(t['protein_g']!, 1)} g ${l.nutriProteinShort}'),
                           isThreeLine: true,
                           onTap: () => Navigator.pop(context, p.itemsJson),
                           trailing: IconButton(
@@ -758,24 +759,21 @@ class _NutritionScreenState extends ConsumerState<NutritionScreen> {
 
   String _macroLine(AppLocalizations l, Map<String, double?> v) => l.nutriMacros(
         v['kcal']!.toStringAsFixed(0),
-        v['protein_g']!.toStringAsFixed(1),
-        v['fat_g']!.toStringAsFixed(1),
-        v['carbs_g']!.toStringAsFixed(1),
-        (v['fiber_g'] ?? 0).toStringAsFixed(1),
+        Units.fixed(v['protein_g']!, 1),
+        Units.fixed(v['fat_g']!, 1),
+        Units.fixed(v['carbs_g']!, 1),
+        Units.fixed(v['fiber_g'] ?? 0, 1),
       );
 
   String _splitLine(AppLocalizations l, List<double> s) =>
       l.nutriSplit(s[0].toStringAsFixed(0), s[1].toStringAsFixed(0), s[2].toStringAsFixed(0));
 }
 
-/// Gramos: sin decimales si son enteros ("158"), si no con uno ("13.5").
-String gramsText(double g) => g == g.roundToDouble() ? g.toStringAsFixed(0) : g.toStringAsFixed(1);
+/// Gramos: sin decimales si son enteros ("158"), si no con uno ("13,5").
+String gramsText(double g) => g == g.roundToDouble() ? g.toStringAsFixed(0) : Units.fixed(g, 1);
 
-/// Cantidad: "1", "1.5", "0.25".
-String qtyText(double q) {
-  if (q == q.roundToDouble()) return q.toStringAsFixed(0);
-  return q.toStringAsFixed(2).replaceFirst(RegExp(r'0+$'), '');
-}
+/// Cantidad: "1", "1,5", "0,25".
+String qtyText(double q) => Units.format(q);
 
 /// Anillo exterior con la meta (50/25/25) y círculo interior con el plato.
 class _PlatePainter extends CustomPainter {

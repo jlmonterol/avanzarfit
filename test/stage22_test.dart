@@ -146,8 +146,8 @@ void main() {
     final e = await inApp(tester, () => db.select(db.bodyWeightEntries).getSingle());
     expect((e.weightKg, e.muscleMassKg, e.bodyFatPct, e.skeletalMassKg), (80.0, 35.5, 18.0, null));
     expect(find.text('Actual: 80 kg'), findsOneWidget);
-    expect(find.text('Masa muscular: 35.5 kg'), findsOneWidget);
-    expect(find.text('Grasa corporal: 18.0 %'), findsOneWidget);
+    expect(find.text('Masa muscular: 35,5 kg'), findsOneWidget);
+    expect(find.text('Grasa corporal: 18,0 %'), findsOneWidget);
     expect(find.byKey(const Key('body.metric')), findsOneWidget);
   });
 
@@ -270,7 +270,7 @@ void main() {
     expect(level('ffmi'), 'Alto');
     // 78 → 80 kg con 15 %: +1.7 kg sin grasa, +0.3 kg de grasa.
     expect(tester.widget<Text>(find.byKey(const Key('body.change'))).data,
-        'Desde el 1 nov: masa sin grasa +1.7 kg · grasa +0.3 kg');
+        'Desde el 1 nov: masa sin grasa +1,7 kg · grasa +0,3 kg');
   });
 
   testWidgets('sin datos del perfil, Cuerpo pide completarlos', (tester) async {

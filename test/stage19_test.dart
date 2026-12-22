@@ -62,14 +62,14 @@ void main() {
     // Informe completo (A).
     expect(find.text('Ana Ruiz'), findsOneWidget);
     expect(find.text('36 años'), findsOneWidget);
-    expect(find.text('1.68 m'), findsOneWidget);
+    expect(find.text('1,68 m'), findsOneWidget);
     expect(find.text('Objetivo: Ganancia de masa muscular'), findsOneWidget);
     expect(find.text('1 h 00 min'), findsOneWidget);
     expect(find.text('1195'), findsOneWidget);
-    expect(find.text('+4.8 % vs período anterior'), findsOneWidget);
+    expect(find.text('+4,8 % vs período anterior'), findsOneWidget);
     expect(find.text('Press de banca con barra'), findsWidgets);
-    expect(find.text('▲ 12.5 %'), findsOneWidget);
-    expect(find.text('▼ 5.0 %'), findsOneWidget);
+    expect(find.text('▲ 12,5 %'), findsOneWidget);
+    expect(find.text('▼ 5,0 %'), findsOneWidget);
 
     // Excel: cinco hojas con los datos.
     await tapKey(tester, 'report.xlsx');
@@ -93,7 +93,7 @@ void main() {
     // Tarjeta (B) y su imagen.
     await tapKey(tester, 'report.view.card');
     expect(find.text('MEJORASTE'), findsOneWidget);
-    expect(find.text('+12.5 %'), findsOneWidget);
+    expect(find.text('+12,5 %'), findsOneWidget);
     await tester.runAsync(() async {
       await tester.tap(find.byKey(const Key('report.png')));
       for (var i = 0; i < 50 && files.saved.length < 2; i++) {

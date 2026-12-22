@@ -320,10 +320,43 @@ class RoutineRepository {
               ..where((t) => t.routineId.equals(id)))
             .go();
       });
+
+  Stream<List<Routine>> watchArchived() => (_db.select(_db.routines)
+        ..where((t) => t.archived.equals(true))
+        ..orderBy([(t) => OrderingTerm.desc(t.updatedAt)]))
+      .watch();
+
+  /// Devuelve la rutina a la lista. Vuelve al final de su división si esta
+  /// sigue activa; si no, queda sin división. Los días no se recuperan.
+  Future<void> restoreRoutine(String id) => _db.transaction(() async {
+        final routine = await (_db.select(_db.routines)..where((t) => t.id.equals(id))).getSingle();
+        final splitId = routine.splitId;
+        final split = splitId == null
+            ? null
+            : await (_db.select(_db.splits)
+                  ..where((t) => t.id.equals(splitId) & t.archived.equals(false)))
+                .getSingleOrNull();
+        int? position;
+        if (split != null) {
+          final siblings = await (_db.select(_db.routines)
+                ..where((t) => t.splitId.equals(split.id) & t.archived.equals(false)))
+              .get();
+          position = siblings.fold<int>(-1, (m, r) => (r.splitPosition ?? -1) > m ? r.splitPosition! : m) + 1;
+        }
+        await (_db.update(_db.routines)..where((t) => t.id.equals(id))).write(RoutinesCompanion(
+          archived: const Value(false),
+          splitId: Value(split?.id),
+          splitPosition: Value(position),
+          updatedAt: Value(nowUtc()),
+        ));
+      });
 }
 
 final routineRepositoryProvider =
     Provider((ref) => RoutineRepository(ref.watch(databaseProvider)));
+
+final archivedRoutinesProvider = StreamProvider<List<Routine>>(
+    (ref) => ref.watch(routineRepositoryProvider).watchArchived());
 
 final routinesProvider = StreamProvider<List<RoutineSummary>>(
     (ref) => ref.watch(routineRepositoryProvider).watchRoutines());

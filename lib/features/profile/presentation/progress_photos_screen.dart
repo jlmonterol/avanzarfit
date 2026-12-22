@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/dates.dart';
 import '../../../app/router.dart';
 import '../../../core/units.dart';
 import '../../../data/db/database.dart';
@@ -162,7 +163,6 @@ class _ProgressPhotosScreenState extends ConsumerState<ProgressPhotosScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final ml = MaterialLocalizations.of(context);
     final entries = ref.watch(progressPhotosProvider).value ?? const <ProgressPhoto>[];
 
     return Scaffold(
@@ -252,7 +252,7 @@ class _ProgressPhotosScreenState extends ConsumerState<ProgressPhotosScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(ml.formatMediumDate(e.date),
+                                    Text(formatDay(context, e.date),
                                         style: Theme.of(context).textTheme.titleMedium),
                                     if (weight != null) Text(weight),
                                     if (e.notes.isNotEmpty) ...[
@@ -471,7 +471,6 @@ class _ProgressPhotoEditorScreenState extends ConsumerState<ProgressPhotoEditorS
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final ml = MaterialLocalizations.of(context);
     final isNew = widget.entryId == null;
 
     return PopScope(
@@ -507,7 +506,7 @@ class _ProgressPhotoEditorScreenState extends ConsumerState<ProgressPhotoEditorS
                             labelText: l.date,
                             suffixIcon: const Icon(Icons.event_outlined),
                           ),
-                          child: Text(ml.formatMediumDate(_date)),
+                          child: Text(formatDay(context, _date)),
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -559,7 +558,6 @@ class _ProgressPhotoCompareScreenState extends ConsumerState<ProgressPhotoCompar
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final ml = MaterialLocalizations.of(context);
     final entries = ref.watch(progressPhotosProvider).value ?? const <ProgressPhoto>[];
     final a = entries.where((e) => e.id == widget.firstId).firstOrNull;
     final b = entries.where((e) => e.id == widget.secondId).firstOrNull;
@@ -567,7 +565,7 @@ class _ProgressPhotoCompareScreenState extends ConsumerState<ProgressPhotoCompar
     Widget column(ProgressPhoto e) {
       final name = _front ? e.front : e.side;
       final weight = _weightText(ref, e.date);
-      final title = ml.formatMediumDate(e.date);
+      final title = formatDay(context, e.date);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

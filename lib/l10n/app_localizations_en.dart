@@ -287,7 +287,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exerciseUsesBodyweight => 'Add body weight to volume';
 
   @override
-  String get exerciseArchived => 'Exercise archived';
+  String get exerciseArchived =>
+      'Exercise archived. You can restore it in Settings → Archived.';
 
   @override
   String get routineNew => 'New routine';
@@ -321,7 +322,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String routineArchiveConfirm(String name) {
-    return 'Archive \"$name\"? It leaves the list and the weekly plan; history is kept.';
+    return 'Archive \"$name\"? It leaves the list and the weekly plan; history is kept. You can restore it in Settings → Archived.';
   }
 
   @override
@@ -477,7 +478,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String splitArchiveConfirm(String name) {
-    return 'Archive the split \"$name\"? Its routines are kept, without a split.';
+    return 'Archive the split \"$name\"? Its routines are kept, without a split. You can restore it in Settings → Archived.';
   }
 
   @override
@@ -2137,7 +2138,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bilboArchiveConfirm =>
-      'Archive this plan? It won\'t appear in the list anymore.';
+      'Archive this plan? It won\'t appear in the list anymore. You can restore it in Settings → Archived.';
 
   @override
   String get bilboSuggestedRoutine => 'Create suggested routine';
@@ -3351,4 +3352,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportOptDistanceSummaryHint =>
       'Distance, time and average speed for running, cycling and swimming';
+
+  @override
+  String get archivedTitle => 'Archived';
+
+  @override
+  String get archivedHint =>
+      'Routines, splits, exercises and plans you archived.';
+
+  @override
+  String get archivedRestore => 'Restore';
+
+  @override
+  String archivedRestored(String name) {
+    return '“$name” is back in its list.';
+  }
+
+  @override
+  String get archivedEmpty => 'You have nothing archived.';
+
+  @override
+  String get archivedSplits => 'Splits';
+
+  @override
+  String get archivedSplitHint =>
+      'It comes back without routines: add them when you edit it.';
 }

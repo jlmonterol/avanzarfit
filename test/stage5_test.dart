@@ -47,7 +47,7 @@ void main() {
 
     await tester.scrollUntilVisible(find.text('vs 1 semana'), 200);
     // Referencia de 1 semana: la sesión de hace 10 días. 80 → 85 = +6,3 %.
-    expect(find.text('+6.3 %'), findsOneWidget);
+    expect(find.text('+6,3 %'), findsOneWidget);
 
     await tester.scrollUntilVisible(find.byKey(const Key('metric.volume')), -200);
     await tester.ensureVisible(find.byKey(const Key('metric.volume')));
@@ -88,11 +88,11 @@ void main() {
 
     await tester.tap(find.byKey(const Key('progress.body')));
     await tester.pumpAndSettle();
-    expect(find.text('Actual: 72.5 kg'), findsOneWidget);
+    expect(find.text('Actual: 72,5 kg'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('vs 1 mes'), 200,
         scrollable: find.descendant(
             of: find.byKey(const Key('body.list')), matching: find.byType(Scrollable)).first);
     // 1 semana, 15 días y 1 mes usan el registro de hace 40 días: 74 → 72,5.
-    expect(find.text('-2.0 %'), findsNWidgets(3));
+    expect(find.text('-2,0 %'), findsNWidgets(3));
   });
 }

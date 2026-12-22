@@ -19,6 +19,7 @@ import '../features/timer/presentation/timer_setup_screen.dart';
 import '../features/workout/presentation/history_screen.dart';
 import '../features/workout/presentation/workout_screen.dart';
 import '../features/settings/presentation/about_screen.dart';
+import '../features/settings/presentation/archived_screen.dart';
 import '../features/timer/presentation/quick_timers.dart';
 import '../features/report/presentation/report_screen.dart';
 import '../features/progress/presentation/body_screen.dart';
@@ -51,6 +52,7 @@ abstract final class Routes {
   static const quickRest = '/temporizador/descanso';
   static String progressExercise(String id) => '/progreso/ejercicio/$id';
   static const profile = '/perfil';
+  static const archived = '/ajustes/archivados';
   static const about = '/ajustes/acerca';
   static const tools = '/herramientas';
   static const toolEnergy = '/herramientas/calorias';
@@ -125,6 +127,7 @@ GoRouter buildRouter() => GoRouter(
           builder: (_, state) => TimerRunScreen(config: state.extra! as TimerConfig),
         ),
         GoRoute(path: Routes.profile, builder: (_, _) => const ProfileScreen()),
+        GoRoute(path: Routes.archived, builder: (_, _) => const ArchivedScreen()),
         GoRoute(path: Routes.about, builder: (_, _) => const AboutScreen()),
         GoRoute(path: Routes.tools, builder: (_, _) => const ToolsScreen()),
         GoRoute(path: Routes.toolEnergy, builder: (_, _) => const EnergyScreen()),

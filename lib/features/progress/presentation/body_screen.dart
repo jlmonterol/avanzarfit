@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/units.dart';
 import '../../../app/router.dart';
 import '../../../core/widgets/line_chart.dart';
 import '../../../data/db/database.dart';
@@ -69,7 +70,7 @@ class _BodyScreenState extends ConsumerState<BodyScreen> {
     final now = DateTime.now();
     DateTime day(BodyWeightEntry e) => DateTime(e.date.year, e.date.month, e.date.day);
     String kg(double v) => formatWeight(v, settings, decimals: 1);
-    String pct(double v) => '${v.toStringAsFixed(1)} %';
+    String pct(double v) => '${Units.fixed(v, 1)} %';
     String fmt(BodyMetric m) => switch (m) {
           BodyMetric.weight => l.metricBodyWeight,
           BodyMetric.muscle => l.bodyMuscle,
@@ -230,15 +231,15 @@ class BodyAssessmentCard extends StatelessWidget {
 
     if (height != null && height > 0) {
       final r = BodyAssessment.rateBmi(last.weightKg, height);
-      rows.add(row('bmi', l.bodyBmi, r.value.toStringAsFixed(1), r.level, l.bodyBmiLevel(r.level.name)));
+      rows.add(row('bmi', l.bodyBmi, Units.fixed(r.value, 1), r.level, l.bodyBmiLevel(r.level.name)));
     }
     if (fat != null && sex != null && age != null) {
       final r = BodyAssessment.rateFat(fat, sex, age);
-      rows.add(row('fat', l.bodyFat, '${fat.toStringAsFixed(1)} %', r.level, l.bodyLevel(r.level.name)));
+      rows.add(row('fat', l.bodyFat, '${Units.fixed(fat, 1)} %', r.level, l.bodyLevel(r.level.name)));
     }
     if (fat != null && sex != null && height != null && height > 0) {
       final r = BodyAssessment.rateFfmi(last.weightKg, fat, height, sex);
-      rows.add(row('ffmi', l.bodyFfmi, r.value.toStringAsFixed(1), r.level, l.bodyLevel(r.level.name)));
+      rows.add(row('ffmi', l.bodyFfmi, Units.fixed(r.value, 1), r.level, l.bodyLevel(r.level.name)));
     }
 
     // Qué cambió desde el pesaje anterior con grasa: ¿músculo o grasa?
