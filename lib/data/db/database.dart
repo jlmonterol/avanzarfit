@@ -33,6 +33,7 @@ part 'database.g.dart';
     ProgressPhotos,
     BilboPlans,
     BilboEntries,
+    UserGoals,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -41,7 +42,7 @@ class AppDatabase extends _$AppDatabase {
   /// Subir este número cada vez que cambie el esquema y agregar el paso
   /// correspondiente en [migration].
   @override
-  int get schemaVersion => 18;
+  int get schemaVersion => 19;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -137,6 +138,10 @@ class AppDatabase extends _$AppDatabase {
             // Medidas corporales.
             await m.createTable(bodyMeasurements);
             await m.createIndex(idxBodyMeasurementsSiteDate);
+          }
+          if (from < 19) {
+            // Metas.
+            await m.createTable(userGoals);
           }
         },
         beforeOpen: (details) async {

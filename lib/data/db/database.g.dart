@@ -11811,6 +11811,831 @@ class BilboEntriesCompanion extends UpdateCompanion<BilboEntry> {
   }
 }
 
+class $UserGoalsTable extends UserGoals
+    with TableInfo<$UserGoalsTable, UserGoal> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $UserGoalsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    clientDefault: newId,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: nowUtc,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    clientDefault: nowUtc,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<GoalKind, String> kind =
+      GeneratedColumn<String>(
+        'kind',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<GoalKind>($UserGoalsTable.$converterkind);
+  static const VerificationMeta _exerciseIdMeta = const VerificationMeta(
+    'exerciseId',
+  );
+  @override
+  late final GeneratedColumn<String> exerciseId = GeneratedColumn<String>(
+    'exercise_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES exercises (id)',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<BodySite?, String> site =
+      GeneratedColumn<String>(
+        'site',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<BodySite?>($UserGoalsTable.$convertersiten);
+  static const VerificationMeta _targetMeta = const VerificationMeta('target');
+  @override
+  late final GeneratedColumn<double> target = GeneratedColumn<double>(
+    'target',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _minRepsMeta = const VerificationMeta(
+    'minReps',
+  );
+  @override
+  late final GeneratedColumn<int> minReps = GeneratedColumn<int>(
+    'min_reps',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _distanceMMeta = const VerificationMeta(
+    'distanceM',
+  );
+  @override
+  late final GeneratedColumn<double> distanceM = GeneratedColumn<double>(
+    'distance_m',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _weeksMeta = const VerificationMeta('weeks');
+  @override
+  late final GeneratedColumn<int> weeks = GeneratedColumn<int>(
+    'weeks',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startValueMeta = const VerificationMeta(
+    'startValue',
+  );
+  @override
+  late final GeneratedColumn<double> startValue = GeneratedColumn<double>(
+    'start_value',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startDate = GeneratedColumn<DateTime>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deadlineMeta = const VerificationMeta(
+    'deadline',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deadline = GeneratedColumn<DateTime>(
+    'deadline',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _onHomeMeta = const VerificationMeta('onHome');
+  @override
+  late final GeneratedColumn<bool> onHome = GeneratedColumn<bool>(
+    'on_home',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("on_home" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    kind,
+    exerciseId,
+    site,
+    target,
+    minReps,
+    distanceM,
+    weeks,
+    startValue,
+    startDate,
+    deadline,
+    onHome,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'user_goals';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<UserGoal> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('exercise_id')) {
+      context.handle(
+        _exerciseIdMeta,
+        exerciseId.isAcceptableOrUnknown(data['exercise_id']!, _exerciseIdMeta),
+      );
+    }
+    if (data.containsKey('target')) {
+      context.handle(
+        _targetMeta,
+        target.isAcceptableOrUnknown(data['target']!, _targetMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetMeta);
+    }
+    if (data.containsKey('min_reps')) {
+      context.handle(
+        _minRepsMeta,
+        minReps.isAcceptableOrUnknown(data['min_reps']!, _minRepsMeta),
+      );
+    }
+    if (data.containsKey('distance_m')) {
+      context.handle(
+        _distanceMMeta,
+        distanceM.isAcceptableOrUnknown(data['distance_m']!, _distanceMMeta),
+      );
+    }
+    if (data.containsKey('weeks')) {
+      context.handle(
+        _weeksMeta,
+        weeks.isAcceptableOrUnknown(data['weeks']!, _weeksMeta),
+      );
+    }
+    if (data.containsKey('start_value')) {
+      context.handle(
+        _startValueMeta,
+        startValue.isAcceptableOrUnknown(data['start_value']!, _startValueMeta),
+      );
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('deadline')) {
+      context.handle(
+        _deadlineMeta,
+        deadline.isAcceptableOrUnknown(data['deadline']!, _deadlineMeta),
+      );
+    }
+    if (data.containsKey('on_home')) {
+      context.handle(
+        _onHomeMeta,
+        onHome.isAcceptableOrUnknown(data['on_home']!, _onHomeMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  UserGoal map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return UserGoal(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      kind: $UserGoalsTable.$converterkind.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}kind'],
+        )!,
+      ),
+      exerciseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}exercise_id'],
+      ),
+      site: $UserGoalsTable.$convertersiten.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}site'],
+        ),
+      ),
+      target: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}target'],
+      )!,
+      minReps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}min_reps'],
+      ),
+      distanceM: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}distance_m'],
+      ),
+      weeks: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}weeks'],
+      ),
+      startValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}start_value'],
+      ),
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}start_date'],
+      )!,
+      deadline: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deadline'],
+      ),
+      onHome: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}on_home'],
+      )!,
+    );
+  }
+
+  @override
+  $UserGoalsTable createAlias(String alias) {
+    return $UserGoalsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<GoalKind, String, String> $converterkind =
+      const EnumNameConverter<GoalKind>(GoalKind.values);
+  static JsonTypeConverter2<BodySite, String, String> $convertersite =
+      const EnumNameConverter<BodySite>(BodySite.values);
+  static JsonTypeConverter2<BodySite?, String?, String?> $convertersiten =
+      JsonTypeConverter2.asNullable($convertersite);
+}
+
+class UserGoal extends DataClass implements Insertable<UserGoal> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final GoalKind kind;
+  final String? exerciseId;
+  final BodySite? site;
+
+  /// Lo que se quiere alcanzar; en constancia, los días por semana y en
+  /// distancia con tiempo, los segundos.
+  final double target;
+
+  /// Repeticiones mínimas con el peso (fuerza).
+  final int? minReps;
+
+  /// Distancia que se quiere hacer en el tiempo [target].
+  final double? distanceM;
+
+  /// Semanas seguidas (constancia).
+  final int? weeks;
+
+  /// Valor que se tenía al crearla; null si no había registros.
+  final double? startValue;
+  final DateTime startDate;
+  final DateTime? deadline;
+
+  /// Si se muestra en Inicio (hasta dos).
+  final bool onHome;
+  const UserGoal({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.kind,
+    this.exerciseId,
+    this.site,
+    required this.target,
+    this.minReps,
+    this.distanceM,
+    this.weeks,
+    this.startValue,
+    required this.startDate,
+    this.deadline,
+    required this.onHome,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    {
+      map['kind'] = Variable<String>(
+        $UserGoalsTable.$converterkind.toSql(kind),
+      );
+    }
+    if (!nullToAbsent || exerciseId != null) {
+      map['exercise_id'] = Variable<String>(exerciseId);
+    }
+    if (!nullToAbsent || site != null) {
+      map['site'] = Variable<String>(
+        $UserGoalsTable.$convertersiten.toSql(site),
+      );
+    }
+    map['target'] = Variable<double>(target);
+    if (!nullToAbsent || minReps != null) {
+      map['min_reps'] = Variable<int>(minReps);
+    }
+    if (!nullToAbsent || distanceM != null) {
+      map['distance_m'] = Variable<double>(distanceM);
+    }
+    if (!nullToAbsent || weeks != null) {
+      map['weeks'] = Variable<int>(weeks);
+    }
+    if (!nullToAbsent || startValue != null) {
+      map['start_value'] = Variable<double>(startValue);
+    }
+    map['start_date'] = Variable<DateTime>(startDate);
+    if (!nullToAbsent || deadline != null) {
+      map['deadline'] = Variable<DateTime>(deadline);
+    }
+    map['on_home'] = Variable<bool>(onHome);
+    return map;
+  }
+
+  UserGoalsCompanion toCompanion(bool nullToAbsent) {
+    return UserGoalsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      kind: Value(kind),
+      exerciseId: exerciseId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(exerciseId),
+      site: site == null && nullToAbsent ? const Value.absent() : Value(site),
+      target: Value(target),
+      minReps: minReps == null && nullToAbsent
+          ? const Value.absent()
+          : Value(minReps),
+      distanceM: distanceM == null && nullToAbsent
+          ? const Value.absent()
+          : Value(distanceM),
+      weeks: weeks == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weeks),
+      startValue: startValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startValue),
+      startDate: Value(startDate),
+      deadline: deadline == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deadline),
+      onHome: Value(onHome),
+    );
+  }
+
+  factory UserGoal.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return UserGoal(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      kind: $UserGoalsTable.$converterkind.fromJson(
+        serializer.fromJson<String>(json['kind']),
+      ),
+      exerciseId: serializer.fromJson<String?>(json['exerciseId']),
+      site: $UserGoalsTable.$convertersiten.fromJson(
+        serializer.fromJson<String?>(json['site']),
+      ),
+      target: serializer.fromJson<double>(json['target']),
+      minReps: serializer.fromJson<int?>(json['minReps']),
+      distanceM: serializer.fromJson<double?>(json['distanceM']),
+      weeks: serializer.fromJson<int?>(json['weeks']),
+      startValue: serializer.fromJson<double?>(json['startValue']),
+      startDate: serializer.fromJson<DateTime>(json['startDate']),
+      deadline: serializer.fromJson<DateTime?>(json['deadline']),
+      onHome: serializer.fromJson<bool>(json['onHome']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'kind': serializer.toJson<String>(
+        $UserGoalsTable.$converterkind.toJson(kind),
+      ),
+      'exerciseId': serializer.toJson<String?>(exerciseId),
+      'site': serializer.toJson<String?>(
+        $UserGoalsTable.$convertersiten.toJson(site),
+      ),
+      'target': serializer.toJson<double>(target),
+      'minReps': serializer.toJson<int?>(minReps),
+      'distanceM': serializer.toJson<double?>(distanceM),
+      'weeks': serializer.toJson<int?>(weeks),
+      'startValue': serializer.toJson<double?>(startValue),
+      'startDate': serializer.toJson<DateTime>(startDate),
+      'deadline': serializer.toJson<DateTime?>(deadline),
+      'onHome': serializer.toJson<bool>(onHome),
+    };
+  }
+
+  UserGoal copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    GoalKind? kind,
+    Value<String?> exerciseId = const Value.absent(),
+    Value<BodySite?> site = const Value.absent(),
+    double? target,
+    Value<int?> minReps = const Value.absent(),
+    Value<double?> distanceM = const Value.absent(),
+    Value<int?> weeks = const Value.absent(),
+    Value<double?> startValue = const Value.absent(),
+    DateTime? startDate,
+    Value<DateTime?> deadline = const Value.absent(),
+    bool? onHome,
+  }) => UserGoal(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    kind: kind ?? this.kind,
+    exerciseId: exerciseId.present ? exerciseId.value : this.exerciseId,
+    site: site.present ? site.value : this.site,
+    target: target ?? this.target,
+    minReps: minReps.present ? minReps.value : this.minReps,
+    distanceM: distanceM.present ? distanceM.value : this.distanceM,
+    weeks: weeks.present ? weeks.value : this.weeks,
+    startValue: startValue.present ? startValue.value : this.startValue,
+    startDate: startDate ?? this.startDate,
+    deadline: deadline.present ? deadline.value : this.deadline,
+    onHome: onHome ?? this.onHome,
+  );
+  UserGoal copyWithCompanion(UserGoalsCompanion data) {
+    return UserGoal(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      exerciseId: data.exerciseId.present
+          ? data.exerciseId.value
+          : this.exerciseId,
+      site: data.site.present ? data.site.value : this.site,
+      target: data.target.present ? data.target.value : this.target,
+      minReps: data.minReps.present ? data.minReps.value : this.minReps,
+      distanceM: data.distanceM.present ? data.distanceM.value : this.distanceM,
+      weeks: data.weeks.present ? data.weeks.value : this.weeks,
+      startValue: data.startValue.present
+          ? data.startValue.value
+          : this.startValue,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      deadline: data.deadline.present ? data.deadline.value : this.deadline,
+      onHome: data.onHome.present ? data.onHome.value : this.onHome,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserGoal(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('kind: $kind, ')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('site: $site, ')
+          ..write('target: $target, ')
+          ..write('minReps: $minReps, ')
+          ..write('distanceM: $distanceM, ')
+          ..write('weeks: $weeks, ')
+          ..write('startValue: $startValue, ')
+          ..write('startDate: $startDate, ')
+          ..write('deadline: $deadline, ')
+          ..write('onHome: $onHome')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    kind,
+    exerciseId,
+    site,
+    target,
+    minReps,
+    distanceM,
+    weeks,
+    startValue,
+    startDate,
+    deadline,
+    onHome,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is UserGoal &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.kind == this.kind &&
+          other.exerciseId == this.exerciseId &&
+          other.site == this.site &&
+          other.target == this.target &&
+          other.minReps == this.minReps &&
+          other.distanceM == this.distanceM &&
+          other.weeks == this.weeks &&
+          other.startValue == this.startValue &&
+          other.startDate == this.startDate &&
+          other.deadline == this.deadline &&
+          other.onHome == this.onHome);
+}
+
+class UserGoalsCompanion extends UpdateCompanion<UserGoal> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<GoalKind> kind;
+  final Value<String?> exerciseId;
+  final Value<BodySite?> site;
+  final Value<double> target;
+  final Value<int?> minReps;
+  final Value<double?> distanceM;
+  final Value<int?> weeks;
+  final Value<double?> startValue;
+  final Value<DateTime> startDate;
+  final Value<DateTime?> deadline;
+  final Value<bool> onHome;
+  final Value<int> rowid;
+  const UserGoalsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.exerciseId = const Value.absent(),
+    this.site = const Value.absent(),
+    this.target = const Value.absent(),
+    this.minReps = const Value.absent(),
+    this.distanceM = const Value.absent(),
+    this.weeks = const Value.absent(),
+    this.startValue = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.deadline = const Value.absent(),
+    this.onHome = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  UserGoalsCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    required GoalKind kind,
+    this.exerciseId = const Value.absent(),
+    this.site = const Value.absent(),
+    required double target,
+    this.minReps = const Value.absent(),
+    this.distanceM = const Value.absent(),
+    this.weeks = const Value.absent(),
+    this.startValue = const Value.absent(),
+    required DateTime startDate,
+    this.deadline = const Value.absent(),
+    this.onHome = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : kind = Value(kind),
+       target = Value(target),
+       startDate = Value(startDate);
+  static Insertable<UserGoal> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<String>? kind,
+    Expression<String>? exerciseId,
+    Expression<String>? site,
+    Expression<double>? target,
+    Expression<int>? minReps,
+    Expression<double>? distanceM,
+    Expression<int>? weeks,
+    Expression<double>? startValue,
+    Expression<DateTime>? startDate,
+    Expression<DateTime>? deadline,
+    Expression<bool>? onHome,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (kind != null) 'kind': kind,
+      if (exerciseId != null) 'exercise_id': exerciseId,
+      if (site != null) 'site': site,
+      if (target != null) 'target': target,
+      if (minReps != null) 'min_reps': minReps,
+      if (distanceM != null) 'distance_m': distanceM,
+      if (weeks != null) 'weeks': weeks,
+      if (startValue != null) 'start_value': startValue,
+      if (startDate != null) 'start_date': startDate,
+      if (deadline != null) 'deadline': deadline,
+      if (onHome != null) 'on_home': onHome,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  UserGoalsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<GoalKind>? kind,
+    Value<String?>? exerciseId,
+    Value<BodySite?>? site,
+    Value<double>? target,
+    Value<int?>? minReps,
+    Value<double?>? distanceM,
+    Value<int?>? weeks,
+    Value<double?>? startValue,
+    Value<DateTime>? startDate,
+    Value<DateTime?>? deadline,
+    Value<bool>? onHome,
+    Value<int>? rowid,
+  }) {
+    return UserGoalsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      kind: kind ?? this.kind,
+      exerciseId: exerciseId ?? this.exerciseId,
+      site: site ?? this.site,
+      target: target ?? this.target,
+      minReps: minReps ?? this.minReps,
+      distanceM: distanceM ?? this.distanceM,
+      weeks: weeks ?? this.weeks,
+      startValue: startValue ?? this.startValue,
+      startDate: startDate ?? this.startDate,
+      deadline: deadline ?? this.deadline,
+      onHome: onHome ?? this.onHome,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(
+        $UserGoalsTable.$converterkind.toSql(kind.value),
+      );
+    }
+    if (exerciseId.present) {
+      map['exercise_id'] = Variable<String>(exerciseId.value);
+    }
+    if (site.present) {
+      map['site'] = Variable<String>(
+        $UserGoalsTable.$convertersiten.toSql(site.value),
+      );
+    }
+    if (target.present) {
+      map['target'] = Variable<double>(target.value);
+    }
+    if (minReps.present) {
+      map['min_reps'] = Variable<int>(minReps.value);
+    }
+    if (distanceM.present) {
+      map['distance_m'] = Variable<double>(distanceM.value);
+    }
+    if (weeks.present) {
+      map['weeks'] = Variable<int>(weeks.value);
+    }
+    if (startValue.present) {
+      map['start_value'] = Variable<double>(startValue.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<DateTime>(startDate.value);
+    }
+    if (deadline.present) {
+      map['deadline'] = Variable<DateTime>(deadline.value);
+    }
+    if (onHome.present) {
+      map['on_home'] = Variable<bool>(onHome.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('UserGoalsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('kind: $kind, ')
+          ..write('exerciseId: $exerciseId, ')
+          ..write('site: $site, ')
+          ..write('target: $target, ')
+          ..write('minReps: $minReps, ')
+          ..write('distanceM: $distanceM, ')
+          ..write('weeks: $weeks, ')
+          ..write('startValue: $startValue, ')
+          ..write('startDate: $startDate, ')
+          ..write('deadline: $deadline, ')
+          ..write('onHome: $onHome, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -11843,6 +12668,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ProgressPhotosTable progressPhotos = $ProgressPhotosTable(this);
   late final $BilboPlansTable bilboPlans = $BilboPlansTable(this);
   late final $BilboEntriesTable bilboEntries = $BilboEntriesTable(this);
+  late final $UserGoalsTable userGoals = $UserGoalsTable(this);
   late final Index idxBodyWeightDate = Index(
     'idx_body_weight_date',
     'CREATE INDEX idx_body_weight_date ON body_weight_entries (date)',
@@ -11913,6 +12739,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     progressPhotos,
     bilboPlans,
     bilboEntries,
+    userGoals,
     idxBodyWeightDate,
     idxBodyMeasurementsSiteDate,
     idxRoutineItemsRoutine,
@@ -13720,6 +14547,24 @@ final class $$ExercisesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$UserGoalsTable, List<UserGoal>>
+  _userGoalsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.userGoals,
+    aliasName: 'exercises__id__user_goals__exercise_id',
+  );
+
+  $$UserGoalsTableProcessedTableManager get userGoalsRefs {
+    final manager = $$UserGoalsTableTableManager(
+      $_db,
+      $_db.userGoals,
+    ).filter((f) => f.exerciseId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_userGoalsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ExercisesTableFilterComposer
@@ -13890,6 +14735,31 @@ class $$ExercisesTableFilterComposer
           }) => $$BilboPlansTableFilterComposer(
             $db: $db,
             $table: $db.bilboPlans,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> userGoalsRefs(
+    Expression<bool> Function($$UserGoalsTableFilterComposer f) f,
+  ) {
+    final $$UserGoalsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.userGoals,
+      getReferencedColumn: (t) => t.exerciseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UserGoalsTableFilterComposer(
+            $db: $db,
+            $table: $db.userGoals,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -14138,6 +15008,31 @@ class $$ExercisesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> userGoalsRefs<T extends Object>(
+    Expression<T> Function($$UserGoalsTableAnnotationComposer a) f,
+  ) {
+    final $$UserGoalsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.userGoals,
+      getReferencedColumn: (t) => t.exerciseId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$UserGoalsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.userGoals,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ExercisesTableTableManager
@@ -14158,6 +15053,7 @@ class $$ExercisesTableTableManager
             bool routineItemsRefs,
             bool sessionExercisesRefs,
             bool bilboPlansRefs,
+            bool userGoalsRefs,
           })
         > {
   $$ExercisesTableTableManager(_$AppDatabase db, $ExercisesTable table)
@@ -14249,6 +15145,7 @@ class $$ExercisesTableTableManager
                 routineItemsRefs = false,
                 sessionExercisesRefs = false,
                 bilboPlansRefs = false,
+                userGoalsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -14257,6 +15154,7 @@ class $$ExercisesTableTableManager
                     if (routineItemsRefs) db.routineItems,
                     if (sessionExercisesRefs) db.sessionExercises,
                     if (bilboPlansRefs) db.bilboPlans,
+                    if (userGoalsRefs) db.userGoals,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -14341,6 +15239,26 @@ class $$ExercisesTableTableManager
                           referencedColumn: 'exercise_id',
                           typedResults: items,
                         ),
+                      if (userGoalsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Exercise,
+                          $ExercisesTable,
+                          UserGoal,
+                          $UserGoalsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ExercisesTableReferences
+                              ._userGoalsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ExercisesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).userGoalsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'exercise_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -14366,6 +15284,7 @@ typedef $$ExercisesTableProcessedTableManager =
         bool routineItemsRefs,
         bool sessionExercisesRefs,
         bool bilboPlansRefs,
+        bool userGoalsRefs,
       })
     >;
 typedef $$ExerciseMuscleGroupsTableCreateCompanionBuilder =
@@ -20820,6 +21739,494 @@ typedef $$BilboEntriesTableProcessedTableManager =
       BilboEntry,
       PrefetchHooks Function({bool planId})
     >;
+typedef $$UserGoalsTableCreateCompanionBuilder = UserGoalsCompanion Function({
+  Value<String> id,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  required GoalKind kind,
+  Value<String?> exerciseId,
+  Value<BodySite?> site,
+  required double target,
+  Value<int?> minReps,
+  Value<double?> distanceM,
+  Value<int?> weeks,
+  Value<double?> startValue,
+  required DateTime startDate,
+  Value<DateTime?> deadline,
+  Value<bool> onHome,
+  Value<int> rowid,
+});
+typedef $$UserGoalsTableUpdateCompanionBuilder = UserGoalsCompanion Function({
+  Value<String> id,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<GoalKind> kind,
+  Value<String?> exerciseId,
+  Value<BodySite?> site,
+  Value<double> target,
+  Value<int?> minReps,
+  Value<double?> distanceM,
+  Value<int?> weeks,
+  Value<double?> startValue,
+  Value<DateTime> startDate,
+  Value<DateTime?> deadline,
+  Value<bool> onHome,
+  Value<int> rowid,
+});
+
+final class $$UserGoalsTableReferences
+    extends BaseReferences<_$AppDatabase, $UserGoalsTable, UserGoal> {
+  $$UserGoalsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ExercisesTable _exerciseIdTable(_$AppDatabase db) =>
+      db.exercises.createAlias('user_goals__exercise_id__exercises__id');
+
+  $$ExercisesTableProcessedTableManager? get exerciseId {
+    final $_column = $_itemColumn<String>('exercise_id');
+    if ($_column == null) return null;
+    final manager = $$ExercisesTableTableManager(
+      $_db,
+      $_db.exercises,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_exerciseIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$UserGoalsTableFilterComposer
+    extends Composer<_$AppDatabase, $UserGoalsTable> {
+  $$UserGoalsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<GoalKind, GoalKind, String> get kind =>
+      $composableBuilder(
+        column: $table.kind,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<BodySite?, BodySite, String> get site =>
+      $composableBuilder(
+        column: $table.site,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<double> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get minReps => $composableBuilder(
+    column: $table.minReps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get distanceM => $composableBuilder(
+    column: $table.distanceM,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get weeks => $composableBuilder(
+    column: $table.weeks,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get startValue => $composableBuilder(
+    column: $table.startValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deadline => $composableBuilder(
+    column: $table.deadline,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get onHome => $composableBuilder(
+    column: $table.onHome,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ExercisesTableFilterComposer get exerciseId {
+    final $$ExercisesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.exerciseId,
+      referencedTable: $db.exercises,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExercisesTableFilterComposer(
+            $db: $db,
+            $table: $db.exercises,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$UserGoalsTableOrderingComposer
+    extends Composer<_$AppDatabase, $UserGoalsTable> {
+  $$UserGoalsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get site => $composableBuilder(
+    column: $table.site,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get minReps => $composableBuilder(
+    column: $table.minReps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get distanceM => $composableBuilder(
+    column: $table.distanceM,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get weeks => $composableBuilder(
+    column: $table.weeks,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get startValue => $composableBuilder(
+    column: $table.startValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deadline => $composableBuilder(
+    column: $table.deadline,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get onHome => $composableBuilder(
+    column: $table.onHome,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ExercisesTableOrderingComposer get exerciseId {
+    final $$ExercisesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.exerciseId,
+      referencedTable: $db.exercises,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExercisesTableOrderingComposer(
+            $db: $db,
+            $table: $db.exercises,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$UserGoalsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $UserGoalsTable> {
+  $$UserGoalsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<GoalKind, String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<BodySite?, String> get site =>
+      $composableBuilder(column: $table.site, builder: (column) => column);
+
+  GeneratedColumn<double> get target =>
+      $composableBuilder(column: $table.target, builder: (column) => column);
+
+  GeneratedColumn<int> get minReps =>
+      $composableBuilder(column: $table.minReps, builder: (column) => column);
+
+  GeneratedColumn<double> get distanceM =>
+      $composableBuilder(column: $table.distanceM, builder: (column) => column);
+
+  GeneratedColumn<int> get weeks =>
+      $composableBuilder(column: $table.weeks, builder: (column) => column);
+
+  GeneratedColumn<double> get startValue => $composableBuilder(
+    column: $table.startValue,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deadline =>
+      $composableBuilder(column: $table.deadline, builder: (column) => column);
+
+  GeneratedColumn<bool> get onHome =>
+      $composableBuilder(column: $table.onHome, builder: (column) => column);
+
+  $$ExercisesTableAnnotationComposer get exerciseId {
+    final $$ExercisesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.exerciseId,
+      referencedTable: $db.exercises,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExercisesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.exercises,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$UserGoalsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $UserGoalsTable,
+          UserGoal,
+          $$UserGoalsTableFilterComposer,
+          $$UserGoalsTableOrderingComposer,
+          $$UserGoalsTableAnnotationComposer,
+          $$UserGoalsTableCreateCompanionBuilder,
+          $$UserGoalsTableUpdateCompanionBuilder,
+          (UserGoal, $$UserGoalsTableReferences),
+          UserGoal,
+          PrefetchHooks Function({bool exerciseId})
+        > {
+  $$UserGoalsTableTableManager(_$AppDatabase db, $UserGoalsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$UserGoalsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$UserGoalsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$UserGoalsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<GoalKind> kind = const Value.absent(),
+                Value<String?> exerciseId = const Value.absent(),
+                Value<BodySite?> site = const Value.absent(),
+                Value<double> target = const Value.absent(),
+                Value<int?> minReps = const Value.absent(),
+                Value<double?> distanceM = const Value.absent(),
+                Value<int?> weeks = const Value.absent(),
+                Value<double?> startValue = const Value.absent(),
+                Value<DateTime> startDate = const Value.absent(),
+                Value<DateTime?> deadline = const Value.absent(),
+                Value<bool> onHome = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserGoalsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                kind: kind,
+                exerciseId: exerciseId,
+                site: site,
+                target: target,
+                minReps: minReps,
+                distanceM: distanceM,
+                weeks: weeks,
+                startValue: startValue,
+                startDate: startDate,
+                deadline: deadline,
+                onHome: onHome,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                required GoalKind kind,
+                Value<String?> exerciseId = const Value.absent(),
+                Value<BodySite?> site = const Value.absent(),
+                required double target,
+                Value<int?> minReps = const Value.absent(),
+                Value<double?> distanceM = const Value.absent(),
+                Value<int?> weeks = const Value.absent(),
+                Value<double?> startValue = const Value.absent(),
+                required DateTime startDate,
+                Value<DateTime?> deadline = const Value.absent(),
+                Value<bool> onHome = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => UserGoalsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                kind: kind,
+                exerciseId: exerciseId,
+                site: site,
+                target: target,
+                minReps: minReps,
+                distanceM: distanceM,
+                weeks: weeks,
+                startValue: startValue,
+                startDate: startDate,
+                deadline: deadline,
+                onHome: onHome,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$UserGoalsTable, UserGoal>(table),
+                  $$UserGoalsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({exerciseId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (exerciseId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.exerciseId,
+                        referencedTable: $$UserGoalsTableReferences
+                            ._exerciseIdTable(db),
+                        referencedColumn: $$UserGoalsTableReferences
+                            ._exerciseIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$UserGoalsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $UserGoalsTable,
+      UserGoal,
+      $$UserGoalsTableFilterComposer,
+      $$UserGoalsTableOrderingComposer,
+      $$UserGoalsTableAnnotationComposer,
+      $$UserGoalsTableCreateCompanionBuilder,
+      $$UserGoalsTableUpdateCompanionBuilder,
+      (UserGoal, $$UserGoalsTableReferences),
+      UserGoal,
+      PrefetchHooks Function({bool exerciseId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -20866,4 +22273,6 @@ class $AppDatabaseManager {
       $$BilboPlansTableTableManager(_db, _db.bilboPlans);
   $$BilboEntriesTableTableManager get bilboEntries =>
       $$BilboEntriesTableTableManager(_db, _db.bilboEntries);
+  $$UserGoalsTableTableManager get userGoals =>
+      $$UserGoalsTableTableManager(_db, _db.userGoals);
 }

@@ -6,6 +6,7 @@ import '../../../app/router.dart';
 import '../../../core/widgets/discipline_icon.dart';
 import '../../../core/labels.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../goals/presentation/goal_widgets.dart';
 import '../../profile/data/profile_repository.dart';
 import '../../profile/presentation/photo_widgets.dart';
 import '../../routines/data/routine_repository.dart';
@@ -115,6 +116,7 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
+                  const HomeGoals(),
                   const SizedBox(height: 8),
                   Card(
                     child: Padding(

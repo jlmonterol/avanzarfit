@@ -86,6 +86,7 @@ class BackupService {
         _db.progressPhotos,
         _db.bilboPlans,
         _db.bilboEntries,
+        _db.userGoals,
       ];
 
   /// Nombres de fotos que usan los registros de [tables] (filas de SQLite).

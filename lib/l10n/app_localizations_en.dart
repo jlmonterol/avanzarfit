@@ -3793,4 +3793,228 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whtrNeeds =>
       'Add your height to your profile to compare it with your waist.';
+
+  @override
+  String get goalBodyWeight => 'Body weight';
+
+  @override
+  String get goalsTitle => 'Goals';
+
+  @override
+  String get goalsEmpty =>
+      'You have no goals yet. Create one and its progress will be worked out from what you log.';
+
+  @override
+  String get goalsNew => 'New goal';
+
+  @override
+  String get goalsEdit => 'Edit goal';
+
+  @override
+  String get goalsActive => 'In progress';
+
+  @override
+  String get goalsAchieved => 'Achieved';
+
+  @override
+  String goalsAchievedOn(String date) {
+    return 'Achieved: $date';
+  }
+
+  @override
+  String get goalsDone => 'Goal achieved!';
+
+  @override
+  String goalsDoneNamed(String name) {
+    return 'Goal achieved! $name';
+  }
+
+  @override
+  String get goalsDeleted => 'Goal deleted.';
+
+  @override
+  String get goalsSeeAll => 'See goals';
+
+  @override
+  String get goalsPin => 'Show on Home';
+
+  @override
+  String get goalsUnpin => 'Remove from Home';
+
+  @override
+  String get goalsPinFull =>
+      'Home fits two goals. Remove one to show this one.';
+
+  @override
+  String goalsNow(String value) {
+    return 'Now: $value';
+  }
+
+  @override
+  String get goalsNoData => 'Nothing logged yet';
+
+  @override
+  String goalsDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '1 day left',
+      zero: 'Due today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalsOverdue(String date) {
+    return 'Was due: $date';
+  }
+
+  @override
+  String goalType(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'strength': 'Strength',
+      'reps': 'Reps or time',
+      'distance': 'Distance',
+      'body': 'Body',
+      'other': 'Consistency',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String goalTypeHint(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'strength': 'Lift a weight in an exercise.',
+      'reps': 'More reps or a longer hold in one set.',
+      'distance': 'Run, ride or swim a distance in one session.',
+      'body': 'Weight, body fat or a measurement.',
+      'other': 'Train several days a week, for several weeks in a row.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String goalWrongExercise(String type) {
+    String _temp0 = intl.Intl.selectLogic(type, {
+      'strength': 'Choose an exercise with weight.',
+      'reps': 'Choose an exercise with reps or a timed hold.',
+      'other': 'Choose a running, cycling or swimming exercise.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get goalPickExercise => 'Choose an exercise';
+
+  @override
+  String goalWeight(String unit) {
+    return 'Weight ($unit)';
+  }
+
+  @override
+  String get goalMinReps => 'Reps with that weight';
+
+  @override
+  String get goalReps => 'Reps in one set';
+
+  @override
+  String get goalHold => 'Time in one set';
+
+  @override
+  String goalDistance(String unit) {
+    return 'Distance ($unit)';
+  }
+
+  @override
+  String get goalTime => 'Maximum time (optional)';
+
+  @override
+  String get goalTimeHint => 'E.g. 25:00 or 1:05:00';
+
+  @override
+  String get goalWhat => 'What you want to change';
+
+  @override
+  String goalTarget(String unit) {
+    return 'Value you want to reach ($unit)';
+  }
+
+  @override
+  String get goalDaysPerWeek => 'Days per week';
+
+  @override
+  String get goalWeeks => 'Weeks in a row';
+
+  @override
+  String get goalDeadline => 'Deadline (optional)';
+
+  @override
+  String get goalNoDeadline => 'No date';
+
+  @override
+  String get goalClearDeadline => 'Remove date';
+
+  @override
+  String goalBaselineBest(String value) {
+    return 'Your best in the last 3 months: $value';
+  }
+
+  @override
+  String goalBaselineLast(String value) {
+    return 'Your last entry: $value';
+  }
+
+  @override
+  String get goalAlready => 'You already have that. Enter a better value.';
+
+  @override
+  String get goalLowBmi =>
+      'That weight is below the reference range for your height. Talk to a health professional before aiming for it.';
+
+  @override
+  String goalWeightReps(String weight, int reps) {
+    return '$weight × $reps';
+  }
+
+  @override
+  String goalRepsValue(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n reps',
+      one: '1 rep',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String goalDistanceIn(String distance, String time) {
+    return '$distance in $time';
+  }
+
+  @override
+  String get goalConsistencyName => 'Train consistently';
+
+  @override
+  String goalConsistencyTarget(int days, int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks weeks in a row',
+      one: '1 week',
+    );
+    return '$_temp0 a week, $_temp1';
+  }
+
+  @override
+  String goalConsistencyNow(int done, int weeks, int days, int target) {
+    return 'Weeks: $done of $weeks · This week: $days of $target';
+  }
 }

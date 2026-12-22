@@ -6,6 +6,7 @@ import '../../../data/db/database.dart';
 import '../../../data/db/database_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../catalog/data/catalog_repository.dart';
+import '../../goals/presentation/goal_widgets.dart';
 import '../../progress/data/progress_repository.dart';
 import '../../progress/presentation/progress_widgets.dart';
 import '../data/session_repository.dart';
@@ -119,6 +120,7 @@ class SessionSummaryScreen extends ConsumerWidget {
                   Text(sessionTitle(l, s, detail.routineName),
                       textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
                   const SizedBox(height: 16),
+                  SessionGoals(sessionId: sessionId),
                   // Fuerza: tiempo, series y volumen. Solo distancia: no se
                   // muestran series ni volumen en kg.
                   if (!onlyDistance)

@@ -22,6 +22,8 @@ import '../features/settings/presentation/about_screen.dart';
 import '../features/settings/presentation/archived_screen.dart';
 import '../features/timer/presentation/quick_timers.dart';
 import '../features/report/presentation/report_screen.dart';
+import '../features/goals/presentation/goal_editor_screen.dart';
+import '../features/goals/presentation/goals_screen.dart';
 import '../features/progress/presentation/body_screen.dart';
 import '../features/progress/presentation/measurements_screen.dart';
 import '../features/routines/presentation/routine_presets_screen.dart';
@@ -65,6 +67,9 @@ abstract final class Routes {
   static const toolNutrition = '/herramientas/nutricion';
   static const report = '/herramientas/informe';
   static const body = '/progreso/cuerpo';
+  static const goals = '/progreso/metas';
+  static const goalNew = '/progreso/metas/nueva';
+  static String goal(String id) => '/progreso/metas/$id';
   static const measurements = '/progreso/cuerpo/medidas';
   static const bilbo = '/herramientas/bilbo';
   static const bilboInfo = '/herramientas/bilbo/que-es';
@@ -142,6 +147,12 @@ GoRouter buildRouter() => GoRouter(
         GoRoute(path: Routes.toolCss, builder: (_, _) => const CssScreen()),
         GoRoute(path: Routes.toolNutrition, builder: (_, _) => const NutritionScreen()),
         GoRoute(path: Routes.report, builder: (_, _) => const ReportScreen()),
+        GoRoute(path: Routes.goals, builder: (_, _) => const GoalsScreen()),
+        GoRoute(path: Routes.goalNew, builder: (_, _) => const GoalEditorScreen()),
+        GoRoute(
+          path: '/progreso/metas/:id',
+          builder: (_, state) => GoalEditorScreen(goalId: state.pathParameters['id']),
+        ),
         GoRoute(path: Routes.measurements, builder: (_, _) => const MeasurementsScreen()),
         GoRoute(path: Routes.body, builder: (_, _) => const BodyScreen()),
         GoRoute(path: Routes.routinePresets, builder: (_, _) => const RoutinePresetsScreen()),

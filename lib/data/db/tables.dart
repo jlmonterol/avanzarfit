@@ -179,6 +179,36 @@ class ExerciseMuscleGroups extends Table {
   Set<Column<Object>> get primaryKey => {exerciseId, muscleGroupId};
 }
 
+/// Meta (v19). El avance y la fecha en que se logró no se guardan: se
+/// calculan con los registros. Los valores van en unidades internas (kg, cm,
+/// metros, segundos, %).
+class UserGoals extends Table with UuidPrimaryKey, Timestamps {
+  TextColumn get kind => textEnum<GoalKind>()();
+  TextColumn get exerciseId => text().nullable().references(Exercises, #id)();
+  TextColumn get site => textEnum<BodySite>().nullable()();
+
+  /// Lo que se quiere alcanzar; en constancia, los días por semana y en
+  /// distancia con tiempo, los segundos.
+  RealColumn get target => real()();
+
+  /// Repeticiones mínimas con el peso (fuerza).
+  IntColumn get minReps => integer().nullable()();
+
+  /// Distancia que se quiere hacer en el tiempo [target].
+  RealColumn get distanceM => real().nullable()();
+
+  /// Semanas seguidas (constancia).
+  IntColumn get weeks => integer().nullable()();
+
+  /// Valor que se tenía al crearla; null si no había registros.
+  RealColumn get startValue => real().nullable()();
+  DateTimeColumn get startDate => dateTime()();
+  DateTimeColumn get deadline => dateTime().nullable()();
+
+  /// Si se muestra en Inicio (hasta dos).
+  BoolColumn get onHome => boolean().withDefault(const Constant(false))();
+}
+
 // ---------------------------------------------------------------------------
 // Rutinas
 // ---------------------------------------------------------------------------

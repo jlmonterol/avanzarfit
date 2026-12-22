@@ -13,6 +13,7 @@ import '../../../data/db/database.dart';
 import '../../../data/db/database_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../catalog/presentation/muscle_figure.dart' show bodySilhouette;
+import '../../goals/presentation/goal_widgets.dart';
 import '../../profile/data/profile_repository.dart';
 import '../domain/progress_math.dart';
 import 'progress_widgets.dart';
@@ -78,8 +79,9 @@ class _MeasurementsScreenState extends ConsumerState<MeasurementsScreen> {
       context: context,
       builder: (_) => _MeasurementsDialog(settings: settings, latest: latest),
     );
-    if (r == null) return;
-    await ref.read(profileRepositoryProvider).saveMeasurements(r.date, r.valuesCm);
+    if (r == null || !mounted) return;
+    final repo = ref.read(profileRepositoryProvider);
+    await withGoalNotice(context, ref, () => repo.saveMeasurements(r.date, r.valuesCm));
     if (mounted && !r.valuesCm.containsKey(_site)) setState(() => _site = r.valuesCm.keys.first);
   }
 

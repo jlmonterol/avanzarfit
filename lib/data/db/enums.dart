@@ -114,3 +114,29 @@ enum BodySite {
   calfLeft,
   calfRight,
 }
+
+/// Qué persigue una meta (v19).
+enum GoalKind {
+  /// Peso en un ejercicio con un mínimo de repeticiones.
+  strength,
+
+  /// Repeticiones en una serie.
+  reps,
+
+  /// Tiempo sostenido en una serie.
+  hold,
+
+  /// Distancia en una sesión.
+  distance,
+
+  /// Una distancia en cierto tiempo.
+  distanceTime,
+  bodyWeight,
+  bodyFat,
+
+  /// Un contorno del cuerpo.
+  measure,
+
+  /// Días de entrenamiento por semana, varias semanas seguidas.
+  consistency,
+}

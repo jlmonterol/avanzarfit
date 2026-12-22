@@ -32,7 +32,13 @@ class ProgressScreen extends StatelessWidget {
         appBar: AppBar(
           title: Text(l.navProgress),
           actions: [
-            // Cuerpo y el informe arriba: las pestañas quedan con más aire.
+            // Metas, Cuerpo y el informe arriba: las pestañas quedan con más aire.
+            IconButton(
+              key: const Key('progress.goals'),
+              tooltip: l.goalsTitle,
+              icon: const Icon(Icons.flag_outlined),
+              onPressed: () => context.push(Routes.goals),
+            ),
             IconButton(
               key: const Key('progress.body'),
               tooltip: l.progressTabBody,

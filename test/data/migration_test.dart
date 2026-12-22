@@ -136,6 +136,8 @@ void main() {
     expect(se.map((c) => c.data['name']), contains('superset_group'));
     // v18: medidas corporales.
     expect(await db.select(db.bodyMeasurements).get(), isEmpty);
-    expect(version.data.values.single, 18);
+    // v19: metas.
+    expect(await db.select(db.userGoals).get(), isEmpty);
+    expect(version.data.values.single, 19);
   });
 }

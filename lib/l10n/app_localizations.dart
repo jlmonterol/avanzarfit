@@ -6502,6 +6502,288 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Agrega tu estatura en el perfil para compararla con tu cintura.'**
   String get whtrNeeds;
+
+  /// No description provided for @goalBodyWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso corporal'**
+  String get goalBodyWeight;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Metas'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes metas. Crea una y su avance se calculará solo con lo que registras.'**
+  String get goalsEmpty;
+
+  /// No description provided for @goalsNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva meta'**
+  String get goalsNew;
+
+  /// No description provided for @goalsEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar meta'**
+  String get goalsEdit;
+
+  /// No description provided for @goalsActive.
+  ///
+  /// In es, this message translates to:
+  /// **'En curso'**
+  String get goalsActive;
+
+  /// No description provided for @goalsAchieved.
+  ///
+  /// In es, this message translates to:
+  /// **'Logradas'**
+  String get goalsAchieved;
+
+  /// No description provided for @goalsAchievedOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Lograda: {date}'**
+  String goalsAchievedOn(String date);
+
+  /// No description provided for @goalsDone.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Meta cumplida!'**
+  String get goalsDone;
+
+  /// No description provided for @goalsDoneNamed.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Meta cumplida! {name}'**
+  String goalsDoneNamed(String name);
+
+  /// No description provided for @goalsDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Meta eliminada.'**
+  String get goalsDeleted;
+
+  /// No description provided for @goalsSeeAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver metas'**
+  String get goalsSeeAll;
+
+  /// No description provided for @goalsPin.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar en Inicio'**
+  String get goalsPin;
+
+  /// No description provided for @goalsUnpin.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar de Inicio'**
+  String get goalsUnpin;
+
+  /// No description provided for @goalsPinFull.
+  ///
+  /// In es, this message translates to:
+  /// **'En Inicio caben dos metas. Quita una para mostrar esta.'**
+  String get goalsPinFull;
+
+  /// No description provided for @goalsNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora: {value}'**
+  String goalsNow(String value);
+
+  /// No description provided for @goalsNoData.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin registros todavía'**
+  String get goalsNoData;
+
+  /// No description provided for @goalsDaysLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{Vence hoy} =1{Queda 1 día} other{Quedan {days} días}}'**
+  String goalsDaysLeft(int days);
+
+  /// No description provided for @goalsOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'Venció: {date}'**
+  String goalsOverdue(String date);
+
+  /// No description provided for @goalType.
+  ///
+  /// In es, this message translates to:
+  /// **'{type, select, strength{Fuerza} reps{Repeticiones o tiempo} distance{Distancia} body{Cuerpo} other{Constancia}}'**
+  String goalType(String type);
+
+  /// No description provided for @goalTypeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'{type, select, strength{Levantar un peso en un ejercicio.} reps{Más repeticiones o más tiempo en una serie.} distance{Correr, pedalear o nadar una distancia en una sesión.} body{Peso, grasa corporal o una medida.} other{Entrenar varios días por semana, varias semanas seguidas.}}'**
+  String goalTypeHint(String type);
+
+  /// No description provided for @goalWrongExercise.
+  ///
+  /// In es, this message translates to:
+  /// **'{type, select, strength{Elige un ejercicio con peso.} reps{Elige un ejercicio de repeticiones o de tiempo sostenido.} other{Elige un ejercicio de running, ciclismo o natación.}}'**
+  String goalWrongExercise(String type);
+
+  /// No description provided for @goalPickExercise.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un ejercicio'**
+  String get goalPickExercise;
+
+  /// No description provided for @goalWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Peso ({unit})'**
+  String goalWeight(String unit);
+
+  /// No description provided for @goalMinReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Repeticiones con ese peso'**
+  String get goalMinReps;
+
+  /// No description provided for @goalReps.
+  ///
+  /// In es, this message translates to:
+  /// **'Repeticiones en una serie'**
+  String get goalReps;
+
+  /// No description provided for @goalHold.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo en una serie'**
+  String get goalHold;
+
+  /// No description provided for @goalDistance.
+  ///
+  /// In es, this message translates to:
+  /// **'Distancia ({unit})'**
+  String goalDistance(String unit);
+
+  /// No description provided for @goalTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo máximo (opcional)'**
+  String get goalTime;
+
+  /// No description provided for @goalTimeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ej.: 25:00 o 1:05:00'**
+  String get goalTimeHint;
+
+  /// No description provided for @goalWhat.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué quieres cambiar'**
+  String get goalWhat;
+
+  /// No description provided for @goalTarget.
+  ///
+  /// In es, this message translates to:
+  /// **'Valor que quieres alcanzar ({unit})'**
+  String goalTarget(String unit);
+
+  /// No description provided for @goalDaysPerWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Días por semana'**
+  String get goalDaysPerWeek;
+
+  /// No description provided for @goalWeeks.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanas seguidas'**
+  String get goalWeeks;
+
+  /// No description provided for @goalDeadline.
+  ///
+  /// In es, this message translates to:
+  /// **'Fecha límite (opcional)'**
+  String get goalDeadline;
+
+  /// No description provided for @goalNoDeadline.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha'**
+  String get goalNoDeadline;
+
+  /// No description provided for @goalClearDeadline.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar fecha'**
+  String get goalClearDeadline;
+
+  /// No description provided for @goalBaselineBest.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu mejor registro de los últimos 3 meses: {value}'**
+  String goalBaselineBest(String value);
+
+  /// No description provided for @goalBaselineLast.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu último registro: {value}'**
+  String goalBaselineLast(String value);
+
+  /// No description provided for @goalAlready.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo tienes. Escribe un valor mejor.'**
+  String get goalAlready;
+
+  /// No description provided for @goalLowBmi.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese peso queda por debajo del rango de referencia para tu estatura. Consulta a un profesional de la salud antes de buscarlo.'**
+  String get goalLowBmi;
+
+  /// No description provided for @goalWeightReps.
+  ///
+  /// In es, this message translates to:
+  /// **'{weight} × {reps}'**
+  String goalWeightReps(String weight, int reps);
+
+  /// No description provided for @goalRepsValue.
+  ///
+  /// In es, this message translates to:
+  /// **'{n, plural, =1{1 repetición} other{{n} repeticiones}}'**
+  String goalRepsValue(int n);
+
+  /// No description provided for @goalDistanceIn.
+  ///
+  /// In es, this message translates to:
+  /// **'{distance} en {time}'**
+  String goalDistanceIn(String distance, String time);
+
+  /// No description provided for @goalConsistencyName.
+  ///
+  /// In es, this message translates to:
+  /// **'Entrenar con constancia'**
+  String get goalConsistencyName;
+
+  /// No description provided for @goalConsistencyTarget.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =1{1 día} other{{days} días}} por semana, {weeks, plural, =1{1 semana} other{{weeks} semanas seguidas}}'**
+  String goalConsistencyTarget(int days, int weeks);
+
+  /// No description provided for @goalConsistencyNow.
+  ///
+  /// In es, this message translates to:
+  /// **'Semanas: {done} de {weeks} · Esta semana: {days} de {target}'**
+  String goalConsistencyNow(int done, int weeks, int days, int target);
 }
 
 class _AppLocalizationsDelegate

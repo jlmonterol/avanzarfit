@@ -6,6 +6,7 @@ import '../../../core/units.dart';
 import '../../../core/widgets/number_field.dart';
 import '../../../data/db/enums.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../goals/presentation/goal_widgets.dart';
 import '../data/profile_repository.dart';
 
 /// Pide un pesaje (peso total y, opcionalmente, masa muscular, grasa
@@ -16,15 +17,20 @@ Future<bool> recordBodyWeight(BuildContext context, WidgetRef ref, WeightUnit un
     context: context,
     builder: (_) => BodyWeightDialog(weightUnit: unit),
   );
-  if (r == null) return false;
+  if (r == null || !context.mounted) return false;
   double? kg(double? v) => v == null ? null : Units.displayToKg(v, unit);
-  await ref.read(profileRepositoryProvider).addBodyWeight(
-        r.date,
-        kg(r.weight)!,
-        muscleMassKg: kg(r.muscle),
-        bodyFatPct: r.fatPct,
-        skeletalMassKg: kg(r.skeletal),
-      );
+  final repo = ref.read(profileRepositoryProvider);
+  await withGoalNotice(
+    context,
+    ref,
+    () => repo.addBodyWeight(
+      r.date,
+      kg(r.weight)!,
+      muscleMassKg: kg(r.muscle),
+      bodyFatPct: r.fatPct,
+      skeletalMassKg: kg(r.skeletal),
+    ),
+  );
   return true;
 }
 
