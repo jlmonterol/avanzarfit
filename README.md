@@ -2,17 +2,28 @@
 
 [Leer en español](README.es.md)
 
+Current version: **1.1.0** · [Downloads](https://github.com/jlmonterol/avanzarfit/releases)
+
 AvanzarFIT is a personal training log built with Flutter for **Windows, Linux and Android**. It works fully offline: all data stays on the device in a local SQLite database.
 
 ## Features
 
-- Workout logging for gym, calisthenics, running, cycling and swimming (sets, weight, reps, hold time, distance segments, swim sets).
+- Short first-time guide with a quick profile, or start by importing a backup.
+- Workout logging for gym, calisthenics, running, cycling and swimming (sets, weight, reps, hold time, distance segments, swim sets), with optional effort per set (reps in reserve, RIR).
+- Progression hints: each exercise suggests what to try today based on your last sessions. You decide whether to apply it.
+- Supersets, with a single rest after each round.
+- Technique cards for 55 exercises: muscles, steps, common mistakes and a safety tip.
 - Routines, training splits (upper/lower, full body, PPL…) with a weekly schedule, rest days and a training calendar.
 - Rest timer, interval timer (HIIT, EMOM, AMRAP, chains) with sounds.
-- Progress: per-exercise charts, session comparison, weekly sets per muscle group, body weight and measurements.
+- Goals for strength, reps or time, distance, body and consistency, tracked from what you log.
+- Progress: per-exercise charts, session comparison, weekly sets per muscle group, body weight and composition, and body measurements on a silhouette.
 - Progress report (full sheet, shareable card and per-set detail) exported as PNG image or Excel (.xlsx).
 - Tools: 1RM, calorie and nutrition calculators (plate builder with saved plates), training tips.
-- Backups (export/import), routine sharing, Spanish and English interface.
+- Backups (export/import), routine sharing, archived items you can restore, Spanish and English interface.
+
+## User manual
+
+[`docs/manual.html`](docs/manual.html) explains every feature with screenshots. It is in Spanish. GitHub does not display it as a page: download the file and open it in your browser.
 
 ## Requirements
 
@@ -162,13 +173,13 @@ lib/
   app/          app shell, router and theme
   core/         shared utilities and widgets
   data/         database (drift), seed catalog and backups
-  features/     one folder per area (workout, routines, progress, report, tools…)
+  features/     one folder per area (workout, routines, goals, progress, report, tools…)
   l10n/         translations (Spanish and English)
-assets/         catalog, food data, images and sounds
+assets/         catalog, technique cards, food data, images and sounds
 android/ linux/ windows/   platform projects
 test/           automated tests
 tool/           build and packaging scripts
-docs/           calculation logic and exercise catalog
+docs/           user manual, calculation logic and exercise catalog
 ```
 
 ## Where the data lives
@@ -177,7 +188,7 @@ docs/           calculation logic and exercise catalog
 - Linux: `~/.local/share/com.jlavanzarfit.app/avanzarfit.sqlite`
 - Android: the app's private storage.
 
-To move data between devices, use **Settings → Data → Export backup / Import backup** (a ZIP file with all data and photos).
+To move data between devices, use **Settings → Data → Export backup / Import backup** (a ZIP file with all data and photos). A backup made in a newer version does not open in an older one, so keep the same version on all your devices.
 
 ## License
 

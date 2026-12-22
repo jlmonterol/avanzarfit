@@ -2,17 +2,28 @@
 
 [Read in English](README.md)
 
+Versión actual: **1.1.0** · [Descargas](https://github.com/jlmonterol/avanzarfit/releases)
+
 AvanzarFIT es una app personal para registrar entrenamientos, hecha con Flutter para **Windows, Linux y Android**. Funciona sin internet: todos los datos quedan en el dispositivo, en una base de datos SQLite local.
 
 ## Funciones
 
-- Registro de entrenamientos de gimnasio, calistenia, running, ciclismo y natación (series, peso, repeticiones, tiempo sostenido, tramos de distancia y series de natación).
+- Guía corta la primera vez, con un perfil rápido, o empezar importando una copia de seguridad.
+- Registro de entrenamientos de gimnasio, calistenia, running, ciclismo y natación (series, peso, repeticiones, tiempo sostenido, tramos de distancia y series de natación), con esfuerzo por serie opcional (repeticiones en reserva, RIR).
+- Sugerencia de progresión: cada ejercicio propone qué intentar hoy según tus últimas sesiones. Tú decides si la aplicas.
+- Superseries, con un solo descanso al completar cada ronda.
+- Fichas de técnica de 55 ejercicios: músculos, pasos, errores comunes y un consejo de seguridad.
 - Rutinas y divisiones (Torso-Pierna, Full Body, PPL…) con programación semanal, días de descanso y calendario de entrenamientos.
 - Temporizador de descanso y temporizador de intervalos (HIIT, EMOM, AMRAP, cadenas) con sonidos.
-- Progreso: gráficas por ejercicio, comparación de sesiones, series semanales por grupo muscular, peso corporal y medidas.
+- Metas de fuerza, repeticiones o tiempo, distancia, cuerpo y constancia, calculadas con lo que registras.
+- Progreso: gráficas por ejercicio, comparación de sesiones, series semanales por grupo muscular, peso y composición corporal, y medidas corporales sobre una silueta.
 - Informe de progreso (informe completo, tarjeta para compartir y detalle serie por serie), exportable como imagen PNG o Excel (.xlsx).
 - Herramientas: 1RM, calculadoras de calorías y nutrición (armado de platos y platos guardados) y consejos de entrenamiento.
-- Copias de seguridad (exportar e importar), compartir rutinas e interfaz en español e inglés.
+- Copias de seguridad (exportar e importar), compartir rutinas, archivados que puedes restaurar e interfaz en español e inglés.
+
+## Manual de uso
+
+[`docs/manual.html`](docs/manual.html) explica todas las funciones con capturas. Está en español. GitHub no lo muestra como página: descarga el archivo y ábrelo en tu navegador.
 
 ## Requisitos
 
@@ -162,13 +173,13 @@ lib/
   app/          estructura de la app, rutas y tema
   core/         utilidades y widgets compartidos
   data/         base de datos (drift), catálogo inicial y copias de seguridad
-  features/     una carpeta por área (entrenamiento, rutinas, progreso, informe, herramientas…)
+  features/     una carpeta por área (entrenamiento, rutinas, metas, progreso, informe, herramientas…)
   l10n/         traducciones (español e inglés)
-assets/         catálogo, datos de alimentos, imágenes y sonidos
+assets/         catálogo, fichas de técnica, datos de alimentos, imágenes y sonidos
 android/ linux/ windows/   proyectos de cada plataforma
 test/           pruebas automáticas
 tool/           scripts de compilación y empaquetado
-docs/           lógica de las calculadoras y catálogo de ejercicios
+docs/           manual de uso, lógica de las calculadoras y catálogo de ejercicios
 ```
 
 ## Dónde quedan los datos
@@ -177,7 +188,7 @@ docs/           lógica de las calculadoras y catálogo de ejercicios
 - Linux: `~/.local/share/com.jlavanzarfit.app/avanzarfit.sqlite`
 - Android: el almacenamiento privado de la app.
 
-Para pasar los datos de un equipo a otro, usa **Ajustes → Datos → Exportar copia de seguridad / Importar copia de seguridad** (un archivo ZIP con todos los datos y fotos).
+Para pasar los datos de un equipo a otro, usa **Ajustes → Datos → Exportar copia de seguridad / Importar copia de seguridad** (un archivo ZIP con todos los datos y fotos). Una copia hecha en una versión más nueva no se abre en una anterior: usa la misma versión en todos tus equipos.
 
 ## Licencia
 
