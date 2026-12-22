@@ -4106,4 +4106,54 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get techniqueNote =>
       'This is a general guide and does not replace a trainer. If you feel pain, stop and talk to a professional.';
+
+  @override
+  String get timerRepeat => 'Repeat the sequence';
+
+  @override
+  String get timerRepeatTimes => 'Times';
+
+  @override
+  String get timerRepeatHint =>
+      'Does everything above again, in order: preparation, rounds, rests and chained parts.';
+
+  @override
+  String get timerRepeatNoRest =>
+      'With no final rest, the next repetition starts right away. Add one above if you want to rest.';
+
+  @override
+  String timerRepetitions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repetitions',
+      one: '1 repetition',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timerRepetitionOf(int n, int total) {
+    return 'Repetition $n / $total';
+  }
+
+  @override
+  String timerRepetitionResult(int n, String result) {
+    return 'Repetition $n: $result';
+  }
+
+  @override
+  String get timerReviewHintRepeat =>
+      'Check the reps and weight before saving. They apply to every time you did the sequence.';
+
+  @override
+  String get timerTapPause => 'Tap to pause';
+
+  @override
+  String get timerTapResume => 'Tap to resume';
+
+  @override
+  String timerLeft(String time) {
+    return '$time left in total';
+  }
 }

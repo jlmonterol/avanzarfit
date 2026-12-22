@@ -2262,5 +2262,20 @@
   "techniqueSteps": "Cómo se hace",
   "techniqueErrors": "Errores comunes",
   "techniqueTip": "Consejo de seguridad",
-  "techniqueNote": "Es una guía general y no reemplaza a un entrenador. Si sientes dolor, detente y consulta a un profesional."
+  "techniqueNote": "Es una guía general y no reemplaza a un entrenador. Si sientes dolor, detente y consulta a un profesional.",
+  "timerRepeat": "Repetir la secuencia",
+  "timerRepeatTimes": "Veces",
+  "timerRepeatHint": "Hace de nuevo todo lo de arriba, en orden: preparación, rondas, descansos y partes encadenadas.",
+  "timerRepeatNoRest": "Sin descanso final, la siguiente repetición empieza enseguida. Agrégalo arriba si quieres descansar.",
+  "timerRepetitions": "{count, plural, =1{1 repetición} other{{count} repeticiones}}",
+  "@timerRepetitions": {"placeholders": {"count": {"type": "int"}}},
+  "timerRepetitionOf": "Repetición {n} / {total}",
+  "@timerRepetitionOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "timerRepetitionResult": "Repetición {n}: {result}",
+  "@timerRepetitionResult": {"placeholders": {"n": {"type": "int"}, "result": {"type": "String"}}},
+  "timerReviewHintRepeat": "Revisa las repeticiones y el peso antes de guardar. Valen para todas las veces que hiciste la secuencia.",
+  "timerTapPause": "Toca para pausar",
+  "timerTapResume": "Toca para seguir",
+  "timerLeft": "Quedan {time} en total",
+  "@timerLeft": {"placeholders": {"time": {"type": "String"}}}
 }

@@ -43,7 +43,7 @@ String configDurationText(AppLocalizations l, TimerConfig c) {
   return total == null ? l.timerOpenEnded : l.timerTotal(formatClock(total));
 }
 
-/// Duración de toda la cadena (partes y descansos finales).
+/// Duración de toda la secuencia (partes, descansos finales y repeticiones).
 String chainDurationText(AppLocalizations l, TimerConfig c) {
   var total = 0;
   for (final b in c.blocks) {
@@ -51,7 +51,7 @@ String chainDurationText(AppLocalizations l, TimerConfig c) {
     if (t == null) return l.timerOpenEnded;
     total += t + b.finalRestS;
   }
-  return l.timerTotal(formatClock(total));
+  return l.timerTotal(formatClock(total * c.repeat));
 }
 
 /// Nombre de la rutina con ese id, si existe.
@@ -135,6 +135,7 @@ class TimerScreen extends ConsumerWidget {
                   if (p.config.then.isNotEmpty)
                     l.timerChainSummary(
                         [for (final b in p.config.blocks) l.methodology(b.methodology)].join(' → ')),
+                  if (p.config.repeat > 1) l.timerRepetitions(p.config.repeat),
                   if (routineName(ref, p.config.routineId) case final r?) l.timerRoutineLoaded(r),
                   chainDurationText(l, p.config),
                 ].join(' · ')),

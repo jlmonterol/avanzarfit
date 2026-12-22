@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,11 +32,15 @@ class TimerRunScreen extends ConsumerStatefulWidget {
 }
 
 class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
-  /// Partes de la cadena; con una sola es un temporizador normal.
+  /// Partes de la cadena (una repetición); con una sola es un temporizador
+  /// normal.
   late final List<TimerConfig> _blocks = widget.config.blocks;
   late final DateTime Function() _now = ref.read(clockProvider);
   late final DateTime _startedAt = _now();
-  int _blockIndex = 0;
+
+  /// Posición en la secuencia completa: las partes de la primera repetición,
+  /// luego las de la segunda, etc.
+  int _step = 0;
   late TimerRun _run = TimerRun(buildPhases(_blocks.first));
 
   /// Descanso final de la parte actual, mientras corre.
@@ -51,9 +56,12 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
   int _chipperDone = 0;
   bool _saving = false;
 
+  int get _repeat => widget.config.repeat;
+  int get _blockIndex => _step % _blocks.length;
+  int get _repetition => _step ~/ _blocks.length + 1;
   TimerConfig get _block => _blocks[_blockIndex];
   TimerMethodology get _m => _block.methodology;
-  bool get _hasNext => _blockIndex + 1 < _blocks.length;
+  bool get _hasNext => _step + 1 < _blocks.length * _repeat;
   AppFeedback get _feedback => ref.read(feedbackProvider);
 
   @override
@@ -113,7 +121,7 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
       _finishAll();
       return;
     }
-    _blockIndex++;
+    _step++;
     _amrapRounds = 0;
     _chipperDone = 0;
     _run = TimerRun(buildPhases(_block))..start(now);
@@ -132,7 +140,35 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
     completedWork: _run.completedWork(now),
     amrapRounds: _amrapRounds,
     chipperDone: _m == TimerMethodology.chipper ? _chipperDone : null,
+    workS: math.max(0, _run.snapshot(now).totalElapsedMs ~/ 1000 - _block.prepareS),
   );
+
+  void _togglePause() {
+    if (_done) return;
+    final now = _now();
+    _active.isPaused ? _active.resume(now) : _active.pause(now);
+    _tick();
+  }
+
+  /// Segundos que faltan de toda la secuencia, o null si alguna parte puede
+  /// acabar antes.
+  int? _remainingTotalS(TimerSnapshot s) {
+    var total = s.remainingS;
+    if (total == null || (_restRun == null && endsEarly(_m))) return null;
+    if (_restRun == null) {
+      for (final p in _run.phases.skip(s.index + 1)) {
+        total = total! + p.durationS!;
+      }
+      total = total! + _block.finalRestS;
+    }
+    for (var i = _step + 1; i < _blocks.length * _repeat; i++) {
+      final b = _blocks[i % _blocks.length];
+      final t = totalDurationS(buildPhases(b));
+      if (t == null || endsEarly(b.methodology)) return null;
+      total = total! + t + b.finalRestS;
+    }
+    return total;
+  }
 
   Future<bool> _confirmStop() async {
     final l = AppLocalizations.of(context);
@@ -158,8 +194,10 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
     if (_done || !await _confirmStop()) return;
     final now = _now();
     if (_restRun == null) {
+      // Una repetición que no pasó de la preparación no se cuenta.
+      final started = _run.snapshot(now).phase.kind != PhaseKind.prepare;
       _run.finish(now);
-      _results.add(_blockResult(now));
+      if (started || _results.isEmpty) _results.add(_blockResult(now));
     }
     _finishAll();
     _tick();
@@ -205,6 +243,18 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
     };
   }
 
+  /// Color del círculo: el de la fase, más marcado.
+  Color _accent(ColorScheme cs, PhaseKind kind) {
+    final dark = cs.brightness == Brightness.dark;
+    return switch (kind) {
+      PhaseKind.prepare => dark ? const Color(0xFFFFD54F) : const Color(0xFF8D6300),
+      PhaseKind.work => dark ? const Color(0xFF7EE08A) : const Color(0xFF1B5E20),
+      PhaseKind.rest => dark ? const Color(0xFF90CAF9) : const Color(0xFF0D47A1),
+      PhaseKind.cycleRest => dark ? const Color(0xFFCBB8F5) : const Color(0xFF4527A0),
+      PhaseKind.finalRest => dark ? const Color(0xFF6FE0D0) : const Color(0xFF004D40),
+    };
+  }
+
   String _phaseLabel(AppLocalizations l, TimerSnapshot s) {
     if (s.paused) return l.phasePaused;
     return switch (s.phase.kind) {
@@ -218,6 +268,7 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
 
   String _progressLabel(AppLocalizations l, TimerPhase p) {
     final parts = <String>[
+      if (_repeat > 1) l.timerRepetitionOf(_repetition, _repeat),
       if (_blocks.length > 1) l.timerPartOf(_blockIndex + 1, _blocks.length),
       l.methodology(_m),
     ];
@@ -254,10 +305,15 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
   String? _nextLine(AppLocalizations l, TimerSnapshot s) {
     String withTime(String what, int? seconds) => seconds == null ? what : '$what $seconds s';
     String nextPart() {
-      final b = _blocks[_blockIndex + 1];
+      final next = _step + 1, part = next % _blocks.length;
+      final b = _blocks[part];
       final first = _exerciseName(b, b.exercises.isEmpty ? null : 0);
       return [
-        l.timerPartOf(_blockIndex + 2, _blocks.length),
+        // Al empezar otra repetición, eso es lo que hay que saber.
+        if (part == 0)
+          l.timerRepetitionOf(next ~/ _blocks.length + 1, _repeat)
+        else
+          l.timerPartOf(part + 1, _blocks.length),
         l.methodology(b.methodology),
         ?first,
       ].join(' · ');
@@ -298,15 +354,23 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
       PhaseKind.work when chipper => _chipperDone,
       _ => p.exerciseIndex,
     };
-    final name = _exerciseName(_block, exerciseIndex);
-    final detail = name == null ? '' : _exerciseDetail(_block, p, exerciseIndex!);
+    // En AMRAP y AFAP se hacen todos en cada ronda: se muestra la lista.
+    final list = p.kind == PhaseKind.work && _block.exercises.length > 1 &&
+            (_m == TimerMethodology.amrap || _m == TimerMethodology.afap)
+        ? _block.exercises
+        : const <TimerExercise>[];
+    final single = _m == TimerMethodology.amrap && p.kind == PhaseKind.work && _block.exercises.length == 1;
+    final name = list.isNotEmpty ? null : _exerciseName(_block, single ? 0 : exerciseIndex);
+    final detail = name == null ? '' : _exerciseDetail(_block, p, single ? 0 : exerciseIndex!);
     final nextLine = _done ? null : _nextLine(l, s);
+    final left = _done ? null : _remainingTotalS(s);
 
     final Widget body;
     if (_done) {
       body = _Result(
         l: l,
         blocks: _blocks,
+        repeat: _repeat,
         results: _results,
         totalS: _now().difference(_startedAt).inSeconds,
         saving: _saving,
@@ -332,17 +396,14 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
           ),
         ),
       ];
-      final clock = FittedBox(
-        child: Text(
-          formatClock(big),
-          key: const Key('timer.clock'),
-          style: TextStyle(
-            fontSize: 140,
-            fontWeight: FontWeight.w700,
-            color: onBg,
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
-        ),
+      Widget clock(double size) => TimerRing(
+        size: size,
+        fraction: s.fraction,
+        time: formatClock(big),
+        paused: s.paused,
+        color: onBg,
+        accent: s.paused ? onBg.withValues(alpha: 0.5) : _accent(cs, p.kind),
+        onTap: _togglePause,
       );
       final info = <Widget>[
         if (name != null) ...[
@@ -365,6 +426,31 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
                 style: theme.textTheme.headlineSmall?.copyWith(color: onBg)),
           ],
         ],
+        if (list.isNotEmpty)
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(
+              key: const Key('timer.exerciseList'),
+              children: [
+                for (var i = 0; i < list.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(_exerciseName(_block, i) ?? '…',
+                              style: theme.textTheme.titleMedium
+                                  ?.copyWith(color: onBg, fontWeight: FontWeight.w700)),
+                        ),
+                        const SizedBox(width: 12),
+                        Text(_exerciseDetail(_block, p, i),
+                            style: theme.textTheme.titleMedium?.copyWith(color: onBg)),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
         if (nextLine != null) ...[
           const SizedBox(height: 12),
           Text(
@@ -378,6 +464,15 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
           const SizedBox(height: 20),
           ..._actionButton(l, p),
         ],
+        if (left != null && left != s.remainingS) ...[
+          const SizedBox(height: 8),
+          Text(
+            l.timerLeft(formatClock(left)),
+            key: const Key('timer.left'),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(color: onBg),
+          ),
+        ],
       ];
       final controls = Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -387,11 +482,7 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
             iconSize: 36,
             tooltip: s.paused ? l.timerResume : l.timerPause,
             icon: Icon(s.paused ? Icons.play_arrow : Icons.pause),
-            onPressed: () {
-              final now = _now();
-              s.paused ? _active.resume(now) : _active.pause(now);
-              _tick();
-            },
+            onPressed: _togglePause,
           ),
           IconButton.filledTonal(
             key: const Key('timer.skip'),
@@ -429,7 +520,12 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
                   child: Column(
                     children: [
                       ShrinkColumn(children: header),
-                      Expanded(child: Center(child: clock)),
+                      const SizedBox(height: 8),
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, side) => Center(child: clock(math.min(side.maxWidth, side.maxHeight))),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -452,10 +548,18 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
           child: Column(
             children: [
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: box.maxHeight * 0.24),
+                child: ShrinkColumn(children: header),
+              ),
+              const SizedBox(height: 12),
+              // El círculo conserva su tamaño: si falta sitio, se encoge lo de
+              // abajo. Con una lista de ejercicios le deja un poco más.
+              clock(math.min(
+                  math.min(box.maxWidth - 48, box.maxHeight * (list.isNotEmpty ? 0.36 : 0.44)), 420)),
+              const SizedBox(height: 16),
               Expanded(
-                child: Center(
-                  child: ShrinkColumn(children: [...header, clock, ...info]),
-                ),
+                child: Align(alignment: Alignment.topCenter, child: ShrinkColumn(children: info)),
               ),
               const SizedBox(height: 12),
               controls,
@@ -534,12 +638,112 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
   }
 }
 
+/// Reloj dentro de un círculo que se completa con la fase. Un toque en
+/// cualquier parte de adentro pausa o sigue.
+class TimerRing extends StatelessWidget {
+  const TimerRing({
+    super.key,
+    required this.size,
+    required this.fraction,
+    required this.time,
+    required this.paused,
+    required this.color,
+    required this.accent,
+    required this.onTap,
+  });
+
+  final double size, fraction;
+  final String time;
+  final bool paused;
+  final Color color, accent;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return SizedBox.square(
+      dimension: size,
+      child: CustomPaint(
+        painter: _RingPainter(fraction: fraction, track: color.withValues(alpha: 0.15), accent: accent),
+        // Recortado: solo responde dentro del círculo.
+        child: ClipOval(child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            key: const Key('timer.ring'),
+            onTap: onTap,
+            child: Padding(
+              padding: EdgeInsets.all(size * 0.14),
+              child: Center(
+                child: FittedBox(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        time,
+                        key: const Key('timer.clock'),
+                        style: TextStyle(
+                          fontSize: 90,
+                          height: 1.1,
+                          fontWeight: FontWeight.w700,
+                          color: color,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(paused ? Icons.play_arrow : Icons.pause, size: 20, color: color),
+                          const SizedBox(width: 4),
+                          Text(
+                            paused ? l.timerTapResume : l.timerTapPause,
+                            key: const Key('timer.ringHint'),
+                            style: TextStyle(fontSize: 17, color: color),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        )),
+      ),
+    );
+  }
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter({required this.fraction, required this.track, required this.accent});
+  final double fraction;
+  final Color track, accent;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.shortestSide * 0.06;
+    final rect = (Offset.zero & size).deflate(w / 2);
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w
+      ..strokeCap = StrokeCap.round;
+    canvas.drawOval(rect, paint..color = track);
+    if (fraction > 0) {
+      canvas.drawArc(rect, -math.pi / 2, 2 * math.pi * fraction, false, paint..color = accent);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) =>
+      old.fraction != fraction || old.track != track || old.accent != accent;
+}
+
 /// Resumen al terminar, con las repeticiones y el peso de cada ejercicio
 /// para confirmarlos antes de guardar.
 class _Result extends ConsumerStatefulWidget {
   const _Result({
     required this.l,
     required this.blocks,
+    required this.repeat,
     required this.results,
     required this.totalS,
     required this.saving,
@@ -549,6 +753,9 @@ class _Result extends ConsumerStatefulWidget {
 
   final AppLocalizations l;
   final List<TimerConfig> blocks;
+
+  /// Repeticiones configuradas; [results] trae las partes de cada una.
+  final int repeat;
   final List<TimerBlockResult> results;
   final int totalS;
   final bool saving;
@@ -560,6 +767,9 @@ class _Result extends ConsumerStatefulWidget {
 }
 
 class _ResultState extends ConsumerState<_Result> {
+  /// Partes a las que se llegó: se revisan una vez, aunque se repitan.
+  late final int _parts = math.min(widget.results.length, widget.blocks.length);
+
   /// Campos de repeticiones y peso por parte y ejercicio.
   late final List<List<(TextEditingController, TextEditingController)>> _fields;
   late final WeightUnit _unit = ref.read(settingsProvider).value?.weightUnit ?? WeightUnit.kg;
@@ -568,7 +778,7 @@ class _ResultState extends ConsumerState<_Result> {
   void initState() {
     super.initState();
     _fields = [
-      for (final r in widget.results)
+      for (final r in widget.results.take(_parts))
         [
           for (final e in r.config.exercises)
             (
@@ -597,9 +807,9 @@ class _ResultState extends ConsumerState<_Result> {
       widget.results[b].withExercises([
         for (var i = 0; i < widget.results[b].config.exercises.length; i++)
           widget.results[b].config.exercises[i].copyWith(
-            reps: () => int.tryParse(_fields[b][i].$1.text),
+            reps: () => int.tryParse(_fields[b % _parts][i].$1.text),
             weightKg: () {
-              final w = Units.parse(_fields[b][i].$2.text);
+              final w = Units.parse(_fields[b % _parts][i].$2.text);
               return w == null ? null : Units.displayToKg(w, _unit);
             },
           ),
@@ -616,7 +826,47 @@ class _ResultState extends ConsumerState<_Result> {
     final results = widget.results;
     final anyExercise = results.any((r) => r.config.exercises.isNotEmpty);
 
+    /// Lo que se logró en un bloque, si depende de la persona.
+    String? achieved(TimerBlockResult r) => switch (r.config.methodology) {
+      TimerMethodology.amrap => l.timerRoundsDone(r.amrapRounds),
+      TimerMethodology.deathBy => l.timerResultMinutes(r.completedWork.length),
+      TimerMethodology.afap || TimerMethodology.chipper => formatClock(r.workS),
+      _ => null,
+    };
+
+    final repeated = <Widget>[
+      if (widget.repeat > 1) ...[
+        Text(
+          [
+            l.timerRepetitions((results.length / widget.blocks.length).ceil()),
+            [for (final b in widget.blocks) l.methodology(b.methodology)].join(' → '),
+          ].join(' · '),
+          key: const Key('timer.repeatSummary'),
+          textAlign: TextAlign.center,
+          style: theme.textTheme.titleMedium,
+        ),
+        for (var b = 0; b < _parts; b++)
+          if (achieved(results[b]) != null) ...[
+            if (widget.blocks.length > 1)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  '${l.timerPartOf(b + 1, widget.blocks.length)} · ${l.methodology(results[b].config.methodology)}',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleSmall,
+                ),
+              ),
+            for (var i = b; i < results.length; i += widget.blocks.length)
+              Text(
+                l.timerRepetitionResult(i ~/ widget.blocks.length + 1, achieved(results[i])!),
+                textAlign: TextAlign.center,
+              ),
+          ],
+      ],
+    ];
+
     final summary = <Widget>[
+      if (widget.repeat > 1) ...repeated else
       for (var b = 0; b < results.length; b++)
         Text(
           [
@@ -705,10 +955,10 @@ class _ResultState extends ConsumerState<_Result> {
           if (anyExercise) ...[
             const SizedBox(height: 24),
             Text(l.timerReviewTitle, style: theme.textTheme.titleMedium),
-            Text(l.timerReviewHint, style: theme.textTheme.bodySmall),
+            Text(widget.repeat > 1 ? l.timerReviewHintRepeat : l.timerReviewHint, style: theme.textTheme.bodySmall),
             const SizedBox(height: 12),
-            for (var b = 0; b < results.length; b++) ...[
-              if (results.length > 1 && results[b].config.exercises.isNotEmpty)
+            for (var b = 0; b < _parts; b++) ...[
+              if (_parts > 1 && results[b].config.exercises.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 8, bottom: 8),
                   child: Text(

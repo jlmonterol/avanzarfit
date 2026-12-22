@@ -163,6 +163,13 @@ int? totalDurationS(List<TimerPhase> phases) {
   return total;
 }
 
+/// Si la parte puede acabar antes de tiempo porque la persona lo decide: su
+/// duración es solo un máximo.
+bool endsEarly(TimerMethodology m) => switch (m) {
+      TimerMethodology.afap || TimerMethodology.chipper || TimerMethodology.deathBy => true,
+      _ => false,
+    };
+
 /// Estado del temporizador en un instante.
 class TimerSnapshot {
   const TimerSnapshot({
@@ -186,6 +193,14 @@ class TimerSnapshot {
   int? get remainingS => phase.durationS == null
       ? null
       : ((phase.durationS! * 1000 - elapsedInPhaseMs) / 1000).ceil().clamp(0, phase.durationS!);
+
+  /// Parte de la fase que ya pasó, de 0 a 1. Una fase abierta da una vuelta
+  /// por minuto.
+  double get fraction {
+    final d = phase.durationS;
+    if (d == null) return elapsedInPhaseMs % 60000 / 60000;
+    return d == 0 ? 1 : (elapsedInPhaseMs / (d * 1000)).clamp(0.0, 1.0);
+  }
 
   /// Segundos transcurridos en la fase.
   int get elapsedInPhaseS => elapsedInPhaseMs ~/ 1000;

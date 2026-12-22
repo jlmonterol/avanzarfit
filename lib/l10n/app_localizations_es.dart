@@ -4114,4 +4114,54 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get techniqueNote =>
       'Es una guía general y no reemplaza a un entrenador. Si sientes dolor, detente y consulta a un profesional.';
+
+  @override
+  String get timerRepeat => 'Repetir la secuencia';
+
+  @override
+  String get timerRepeatTimes => 'Veces';
+
+  @override
+  String get timerRepeatHint =>
+      'Hace de nuevo todo lo de arriba, en orden: preparación, rondas, descansos y partes encadenadas.';
+
+  @override
+  String get timerRepeatNoRest =>
+      'Sin descanso final, la siguiente repetición empieza enseguida. Agrégalo arriba si quieres descansar.';
+
+  @override
+  String timerRepetitions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count repeticiones',
+      one: '1 repetición',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timerRepetitionOf(int n, int total) {
+    return 'Repetición $n / $total';
+  }
+
+  @override
+  String timerRepetitionResult(int n, String result) {
+    return 'Repetición $n: $result';
+  }
+
+  @override
+  String get timerReviewHintRepeat =>
+      'Revisa las repeticiones y el peso antes de guardar. Valen para todas las veces que hiciste la secuencia.';
+
+  @override
+  String get timerTapPause => 'Toca para pausar';
+
+  @override
+  String get timerTapResume => 'Toca para seguir';
+
+  @override
+  String timerLeft(String time) {
+    return 'Quedan $time en total';
+  }
 }

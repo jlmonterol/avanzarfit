@@ -1930,5 +1930,20 @@
   "techniqueSteps": "How to do it",
   "techniqueErrors": "Common mistakes",
   "techniqueTip": "Safety tip",
-  "techniqueNote": "This is a general guide and does not replace a trainer. If you feel pain, stop and talk to a professional."
+  "techniqueNote": "This is a general guide and does not replace a trainer. If you feel pain, stop and talk to a professional.",
+  "timerRepeat": "Repeat the sequence",
+  "timerRepeatTimes": "Times",
+  "timerRepeatHint": "Does everything above again, in order: preparation, rounds, rests and chained parts.",
+  "timerRepeatNoRest": "With no final rest, the next repetition starts right away. Add one above if you want to rest.",
+  "timerRepetitions": "{count, plural, =1{1 repetition} other{{count} repetitions}}",
+  "@timerRepetitions": {"placeholders": {"count": {"type": "int"}}},
+  "timerRepetitionOf": "Repetition {n} / {total}",
+  "@timerRepetitionOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "timerRepetitionResult": "Repetition {n}: {result}",
+  "@timerRepetitionResult": {"placeholders": {"n": {"type": "int"}, "result": {"type": "String"}}},
+  "timerReviewHintRepeat": "Check the reps and weight before saving. They apply to every time you did the sequence.",
+  "timerTapPause": "Tap to pause",
+  "timerTapResume": "Tap to resume",
+  "timerLeft": "{time} left in total",
+  "@timerLeft": {"placeholders": {"time": {"type": "String"}}}
 }

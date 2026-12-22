@@ -55,6 +55,7 @@ class TimerConfig {
     this.finalRestS = 0,
     this.routineId,
     this.then = const [],
+    this.repeat = 1,
   });
 
   final TimerMethodology methodology;
@@ -98,10 +99,14 @@ class TimerConfig {
   /// ejercicios y descanso final. Solo lo usa la primera de la cadena.
   final List<TimerConfig> then;
 
-  /// Esta parte sin las siguientes.
-  TimerConfig get single => then.isEmpty ? this : copyWith(then: const []);
+  /// Cuántas veces se hace la secuencia completa: todas las partes, con su
+  /// preparación y sus descansos. Solo lo usa la primera de la cadena.
+  final int repeat;
 
-  /// Todas las partes de la cadena, empezando por esta.
+  /// Esta parte sola: sin las siguientes ni repeticiones.
+  TimerConfig get single => then.isEmpty && repeat == 1 ? this : copyWith(then: const [], repeat: 1);
+
+  /// Todas las partes de la cadena (una repetición), empezando por esta.
   List<TimerConfig> get blocks => [single, ...then];
 
   static TimerConfig defaults(TimerMethodology m) => switch (m) {
@@ -133,6 +138,7 @@ class TimerConfig {
     int? finalRestS,
     String? Function()? routineId,
     List<TimerConfig>? then,
+    int? repeat,
   }) =>
       TimerConfig(
         methodology: methodology,
@@ -150,6 +156,7 @@ class TimerConfig {
         finalRestS: finalRestS ?? this.finalRestS,
         routineId: routineId == null ? this.routineId : routineId(),
         then: then ?? this.then,
+        repeat: repeat ?? this.repeat,
       );
 
   Map<String, Object?> toJson() => {
@@ -167,6 +174,7 @@ class TimerConfig {
         'exercises': [for (final e in exercises) e.toJson()],
         if (finalRestS > 0) 'finalRestS': finalRestS,
         if (routineId != null) 'routineId': routineId,
+        if (repeat > 1) 'repeat': repeat,
         if (then.isNotEmpty) 'then': [for (final b in then) b.single.toJson()],
       };
 
@@ -194,6 +202,7 @@ class TimerConfig {
       ],
       finalRestS: i('finalRestS', 0),
       routineId: j['routineId'] as String?,
+      repeat: i('repeat', 1),
       then: [
         for (final b in (j['then'] as List? ?? const []))
           TimerConfig.fromJson((b as Map).cast<String, Object?>()).single,

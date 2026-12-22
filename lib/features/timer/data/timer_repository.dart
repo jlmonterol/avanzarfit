@@ -75,7 +75,9 @@ class TimerRepository {
   /// como una sesión terminada. Cada fase de trabajo completa es una serie
   /// del ejercicio que tocaba; en AMRAP, cada ronda sumada es una serie de
   /// cada ejercicio. Si un bloque salió de una rutina, la sesión queda
-  /// asociada a la primera. Devuelve el id de la sesión.
+  /// asociada a la primera. Si la secuencia se repitió, [blocks] trae las
+  /// partes de cada repetición en orden y las series de una misma parte se
+  /// juntan en el mismo ejercicio. Devuelve el id de la sesión.
   Future<String> saveChain({
     required TimerConfig chain,
     required List<TimerBlockResult> blocks,
@@ -106,17 +108,18 @@ class TimerRepository {
             ),
           );
       var position = 0;
-      for (final b in blocks) {
-        position = await _saveBlock(session.id, b, position);
+      final parts = chain.then.length + 1;
+      for (var p = 0; p < parts && p < blocks.length; p++) {
+        position = await _savePart(session.id, [for (var i = p; i < blocks.length; i += parts) blocks[i]], position);
       }
       return session.id;
     });
   }
 
-  Future<int> _saveBlock(String sessionId, TimerBlockResult b, int position) async {
+  /// Series de un bloque por ejercicio, en el orden de la configuración.
+  Map<int, List<({int? reps, int? holdS})>> _setsOf(TimerBlockResult b) {
     final config = b.config;
     final completedWork = b.completedWork;
-    // Series por ejercicio, en el orden de la configuración.
     final setsByExercise = <int, List<({int? reps, int? holdS})>>{};
     final ex = config.exercises;
     if (config.methodology == TimerMethodology.amrap) {
@@ -142,9 +145,15 @@ class TimerRepository {
         ));
       }
     }
+    return setsByExercise;
+  }
 
+  /// Guarda una parte con las series de todas sus repeticiones.
+  Future<int> _savePart(String sessionId, List<TimerBlockResult> repetitions, int position) async {
+    final ex = repetitions.first.config.exercises;
+    final done = [for (final r in repetitions) _setsOf(r)];
     for (var i = 0; i < ex.length; i++) {
-      final sets = setsByExercise[i] ?? const [];
+      final sets = [for (final d in done) ...?d[i]];
       final exercise = await (_db.select(
         _db.exercises,
       )..where((t) => t.id.equals(ex[i].exerciseId))).getSingleOrNull();
@@ -204,6 +213,7 @@ class TimerBlockResult {
     required this.completedWork,
     this.amrapRounds = 0,
     this.chipperDone,
+    this.workS = 0,
   });
 
   /// El bloque tal como se hizo (con las repeticiones y el peso que la
@@ -213,11 +223,15 @@ class TimerBlockResult {
   final int amrapRounds;
   final int? chipperDone;
 
+  /// Segundos que duró el bloque, sin la preparación.
+  final int workS;
+
   TimerBlockResult withExercises(List<TimerExercise> exercises) => TimerBlockResult(
     config: config.copyWith(exercises: exercises),
     completedWork: completedWork,
     amrapRounds: amrapRounds,
     chipperDone: chipperDone,
+    workS: workS,
   );
 }
 

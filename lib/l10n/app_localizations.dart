@@ -6832,6 +6832,72 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Es una guía general y no reemplaza a un entrenador. Si sientes dolor, detente y consulta a un profesional.'**
   String get techniqueNote;
+
+  /// No description provided for @timerRepeat.
+  ///
+  /// In es, this message translates to:
+  /// **'Repetir la secuencia'**
+  String get timerRepeat;
+
+  /// No description provided for @timerRepeatTimes.
+  ///
+  /// In es, this message translates to:
+  /// **'Veces'**
+  String get timerRepeatTimes;
+
+  /// No description provided for @timerRepeatHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Hace de nuevo todo lo de arriba, en orden: preparación, rondas, descansos y partes encadenadas.'**
+  String get timerRepeatHint;
+
+  /// No description provided for @timerRepeatNoRest.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin descanso final, la siguiente repetición empieza enseguida. Agrégalo arriba si quieres descansar.'**
+  String get timerRepeatNoRest;
+
+  /// No description provided for @timerRepetitions.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 repetición} other{{count} repeticiones}}'**
+  String timerRepetitions(int count);
+
+  /// No description provided for @timerRepetitionOf.
+  ///
+  /// In es, this message translates to:
+  /// **'Repetición {n} / {total}'**
+  String timerRepetitionOf(int n, int total);
+
+  /// No description provided for @timerRepetitionResult.
+  ///
+  /// In es, this message translates to:
+  /// **'Repetición {n}: {result}'**
+  String timerRepetitionResult(int n, String result);
+
+  /// No description provided for @timerReviewHintRepeat.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa las repeticiones y el peso antes de guardar. Valen para todas las veces que hiciste la secuencia.'**
+  String get timerReviewHintRepeat;
+
+  /// No description provided for @timerTapPause.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para pausar'**
+  String get timerTapPause;
+
+  /// No description provided for @timerTapResume.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para seguir'**
+  String get timerTapResume;
+
+  /// No description provided for @timerLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Quedan {time} en total'**
+  String timerLeft(String time);
 }
 
 class _AppLocalizationsDelegate

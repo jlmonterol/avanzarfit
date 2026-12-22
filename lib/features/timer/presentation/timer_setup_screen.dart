@@ -443,6 +443,17 @@ class _TimerSetupScreenState extends ConsumerState<TimerSetupScreen> {
                         label: Text(l.timerChainAdd),
                       ),
                     ),
+                    const Divider(height: 32),
+                    Text(l.timerRepeat, style: theme.textTheme.titleSmall),
+                    Text(
+                      c.repeat > 1 && c.blocks.last.finalRestS == 0
+                          ? l.timerRepeatNoRest
+                          : l.timerRepeatHint,
+                      key: const Key('timer.repeatHint'),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 4),
+                    intField('repeat', l.timerRepeatTimes, c.repeat, (v) => _update(_config.copyWith(repeat: v)), min: 1),
                   ],
                 ],
               ),
