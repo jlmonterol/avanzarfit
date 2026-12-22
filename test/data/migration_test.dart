@@ -134,6 +134,8 @@ void main() {
     expect((await db.select(db.exercises).getSingle()).progressionStepKg, isNull);
     // v17: superseries en el entrenamiento.
     expect(se.map((c) => c.data['name']), contains('superset_group'));
-    expect(version.data.values.single, 17);
+    // v18: medidas corporales.
+    expect(await db.select(db.bodyMeasurements).get(), isEmpty);
+    expect(version.data.values.single, 18);
   });
 }

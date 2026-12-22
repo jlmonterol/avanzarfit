@@ -3677,4 +3677,120 @@ class AppLocalizationsEn extends AppLocalizations {
   String supersetRest(String rest) {
     return 'After the round: $rest';
   }
+
+  @override
+  String measureSite(String site) {
+    String _temp0 = intl.Intl.selectLogic(site, {
+      'neck': 'Neck',
+      'chest': 'Chest',
+      'waist': 'Waist',
+      'hip': 'Hips',
+      'armLeft': 'Left arm',
+      'armRight': 'Right arm',
+      'thighLeft': 'Left thigh',
+      'thighRight': 'Right thigh',
+      'calfLeft': 'Left calf',
+      'calfRight': 'Right calf',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String measureHow(String site) {
+    String _temp0 = intl.Intl.selectLogic(site, {
+      'neck': 'Below the Adam’s apple.',
+      'chest': 'At nipple level, after breathing out.',
+      'waist': 'At navel level, without sucking in.',
+      'hip': 'At the widest part of the glutes.',
+      'armLeft':
+          'At the thickest part, always the same way: relaxed or flexed.',
+      'armRight': 'Same as the left one.',
+      'thighLeft': 'At the thickest part, standing.',
+      'thighRight': 'Same as the left one.',
+      'calfLeft': 'At the thickest part, standing.',
+      'calfRight': 'Same as the left one.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get measuresTitle => 'Body measurements';
+
+  @override
+  String get measuresHint => 'Neck, chest, waist, hips, arms and legs.';
+
+  @override
+  String measuresLast(String date) {
+    return 'Last: $date';
+  }
+
+  @override
+  String get measuresAdd => 'Record measurements';
+
+  @override
+  String get measuresTip =>
+      'Measure only what you want, without squeezing the tape, at the same time of day.';
+
+  @override
+  String get measuresPick => 'Tap a body part to see its progress.';
+
+  @override
+  String get measuresNone => 'You have not recorded this measurement yet.';
+
+  @override
+  String get measuresNeedOne => 'Enter at least one measurement.';
+
+  @override
+  String measuresField(String site, String unit) {
+    return '$site ($unit)';
+  }
+
+  @override
+  String measuresPrevious(String value) {
+    return 'Last time: $value';
+  }
+
+  @override
+  String measuresChange(String change, String date) {
+    return '$change since $date';
+  }
+
+  @override
+  String measuresNoChange(String date) {
+    return 'No change since $date';
+  }
+
+  @override
+  String measuresSides(String value) {
+    return 'Difference between sides: $value';
+  }
+
+  @override
+  String get measuresHistory => 'History';
+
+  @override
+  String get measuresDeleted => 'Measurement deleted.';
+
+  @override
+  String get measuresFront =>
+      'Front view: your right side is on the left of the drawing.';
+
+  @override
+  String get whtrTitle => 'Waist and height';
+
+  @override
+  String get whtrBelow => 'Your waist is less than half your height.';
+
+  @override
+  String get whtrAbove => 'Your waist is half your height or more.';
+
+  @override
+  String get whtrNote =>
+      'As a general reference for adults, keeping it below half (0.5) is suggested. This is not a diagnosis: talk to a health professional if you have doubts.';
+
+  @override
+  String get whtrNeeds =>
+      'Add your height to your profile to compare it with your waist.';
 }

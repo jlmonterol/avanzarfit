@@ -100,3 +100,17 @@ enum DistanceUnit { km, mi, m }
 
 /// Tiempo de comida de un plato guardado.
 enum MealTime { breakfast, midMorning, brunch, lunch, afternoon, dinner }
+
+/// Contornos del cuerpo que se miden con cinta (v18).
+enum BodySite {
+  neck,
+  chest,
+  waist,
+  hip,
+  armLeft,
+  armRight,
+  thighLeft,
+  thighRight,
+  calfLeft,
+  calfRight,
+}

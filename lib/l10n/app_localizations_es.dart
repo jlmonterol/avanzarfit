@@ -3685,4 +3685,120 @@ class AppLocalizationsEs extends AppLocalizations {
   String supersetRest(String rest) {
     return 'Tras la ronda: $rest';
   }
+
+  @override
+  String measureSite(String site) {
+    String _temp0 = intl.Intl.selectLogic(site, {
+      'neck': 'Cuello',
+      'chest': 'Pecho',
+      'waist': 'Cintura',
+      'hip': 'Cadera',
+      'armLeft': 'Brazo izquierdo',
+      'armRight': 'Brazo derecho',
+      'thighLeft': 'Muslo izquierdo',
+      'thighRight': 'Muslo derecho',
+      'calfLeft': 'Pantorrilla izquierda',
+      'calfRight': 'Pantorrilla derecha',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String measureHow(String site) {
+    String _temp0 = intl.Intl.selectLogic(site, {
+      'neck': 'Debajo de la nuez.',
+      'chest': 'A la altura de los pezones, al soltar el aire.',
+      'waist': 'A la altura del ombligo, sin meter el abdomen.',
+      'hip': 'En la parte más ancha de los glúteos.',
+      'armLeft': 'En la parte más gruesa, siempre igual: relajado o contraído.',
+      'armRight': 'Igual que el izquierdo.',
+      'thighLeft': 'En la parte más gruesa, de pie.',
+      'thighRight': 'Igual que el izquierdo.',
+      'calfLeft': 'En la parte más gruesa, de pie.',
+      'calfRight': 'Igual que la izquierda.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get measuresTitle => 'Medidas corporales';
+
+  @override
+  String get measuresHint =>
+      'Cuello, pecho, cintura, cadera, brazos y piernas.';
+
+  @override
+  String measuresLast(String date) {
+    return 'Última: $date';
+  }
+
+  @override
+  String get measuresAdd => 'Registrar medidas';
+
+  @override
+  String get measuresTip =>
+      'Mide solo lo que quieras, sin apretar la cinta y a la misma hora del día.';
+
+  @override
+  String get measuresPick => 'Toca una parte del cuerpo para ver su avance.';
+
+  @override
+  String get measuresNone => 'Aún no has registrado esta medida.';
+
+  @override
+  String get measuresNeedOne => 'Escribe al menos una medida.';
+
+  @override
+  String measuresField(String site, String unit) {
+    return '$site ($unit)';
+  }
+
+  @override
+  String measuresPrevious(String value) {
+    return 'Última vez: $value';
+  }
+
+  @override
+  String measuresChange(String change, String date) {
+    return '$change desde el $date';
+  }
+
+  @override
+  String measuresNoChange(String date) {
+    return 'Sin cambio desde el $date';
+  }
+
+  @override
+  String measuresSides(String value) {
+    return 'Diferencia entre lados: $value';
+  }
+
+  @override
+  String get measuresHistory => 'Historial';
+
+  @override
+  String get measuresDeleted => 'Medida borrada.';
+
+  @override
+  String get measuresFront =>
+      'Vista de frente: tu lado derecho está a la izquierda del dibujo.';
+
+  @override
+  String get whtrTitle => 'Cintura y estatura';
+
+  @override
+  String get whtrBelow => 'Tu cintura mide menos de la mitad de tu estatura.';
+
+  @override
+  String get whtrAbove => 'Tu cintura mide la mitad de tu estatura o más.';
+
+  @override
+  String get whtrNote =>
+      'Como referencia general para adultos, se sugiere mantenerla por debajo de la mitad (0,5). No es un diagnóstico: consulta a un profesional de la salud si tienes dudas.';
+
+  @override
+  String get whtrNeeds =>
+      'Agrega tu estatura en el perfil para compararla con tu cintura.';
 }

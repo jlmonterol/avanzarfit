@@ -23,6 +23,7 @@ import '../features/settings/presentation/archived_screen.dart';
 import '../features/timer/presentation/quick_timers.dart';
 import '../features/report/presentation/report_screen.dart';
 import '../features/progress/presentation/body_screen.dart';
+import '../features/progress/presentation/measurements_screen.dart';
 import '../features/routines/presentation/routine_presets_screen.dart';
 import '../features/tools/presentation/bilbo_screens.dart';
 import '../features/tools/presentation/css_screen.dart';
@@ -64,6 +65,7 @@ abstract final class Routes {
   static const toolNutrition = '/herramientas/nutricion';
   static const report = '/herramientas/informe';
   static const body = '/progreso/cuerpo';
+  static const measurements = '/progreso/cuerpo/medidas';
   static const bilbo = '/herramientas/bilbo';
   static const bilboInfo = '/herramientas/bilbo/que-es';
   static const bilboNew = '/herramientas/bilbo/nuevo';
@@ -140,6 +142,7 @@ GoRouter buildRouter() => GoRouter(
         GoRoute(path: Routes.toolCss, builder: (_, _) => const CssScreen()),
         GoRoute(path: Routes.toolNutrition, builder: (_, _) => const NutritionScreen()),
         GoRoute(path: Routes.report, builder: (_, _) => const ReportScreen()),
+        GoRoute(path: Routes.measurements, builder: (_, _) => const MeasurementsScreen()),
         GoRoute(path: Routes.body, builder: (_, _) => const BodyScreen()),
         GoRoute(path: Routes.routinePresets, builder: (_, _) => const RoutinePresetsScreen()),
         GoRoute(path: Routes.bilbo, builder: (_, _) => const BilboScreen()),

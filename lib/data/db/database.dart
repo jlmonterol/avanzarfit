@@ -15,6 +15,7 @@ part 'database.g.dart';
     AppSettings,
     Profiles,
     BodyWeightEntries,
+    BodyMeasurements,
     MuscleGroups,
     Exercises,
     ExerciseMuscleGroups,
@@ -40,7 +41,7 @@ class AppDatabase extends _$AppDatabase {
   /// Subir este número cada vez que cambie el esquema y agregar el paso
   /// correspondiente en [migration].
   @override
-  int get schemaVersion => 17;
+  int get schemaVersion => 18;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -131,6 +132,11 @@ class AppDatabase extends _$AppDatabase {
           if (from < 17) {
             // Superseries en el entrenamiento.
             await m.addColumn(sessionExercises, sessionExercises.supersetGroup);
+          }
+          if (from < 18) {
+            // Medidas corporales.
+            await m.createTable(bodyMeasurements);
+            await m.createIndex(idxBodyMeasurementsSiteDate);
           }
         },
         beforeOpen: (details) async {

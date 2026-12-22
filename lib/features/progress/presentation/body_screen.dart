@@ -14,6 +14,7 @@ import '../../profile/presentation/body_weight_dialog.dart';
 import '../../workout/presentation/workout_format.dart';
 import '../domain/body_assessment.dart';
 import '../domain/progress_math.dart';
+import 'measurements_screen.dart';
 import 'progress_widgets.dart';
 
 /// Qué se grafica en Cuerpo.
@@ -122,6 +123,8 @@ class _BodyScreenState extends ConsumerState<BodyScreen> {
                   const SizedBox(height: 12),
                   BodyAssessmentCard(entries: chrono, profile: profile, settings: settings),
                 ],
+                const SizedBox(height: 12),
+                MeasurementsCard(settings: settings),
                 const SizedBox(height: 8),
                 Text(l.bodyCompositionHint, style: theme.textTheme.bodySmall),
                 if (chrono.isNotEmpty) ...[

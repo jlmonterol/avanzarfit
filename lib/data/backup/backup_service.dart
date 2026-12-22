@@ -68,6 +68,7 @@ class BackupService {
   List<TableInfo> get _tables => [
         _db.profiles,
         _db.bodyWeightEntries,
+        _db.bodyMeasurements,
         _db.muscleGroups,
         _db.exercises,
         _db.exerciseMuscleGroups,

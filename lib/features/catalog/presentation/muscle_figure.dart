@@ -99,8 +99,8 @@ final _back = <_Region>[
   _Region('calves', () => _oval(42, 190, 5, 13)),
 ];
 
-/// Silueta de una vista (100×220), sin cabeza.
-Path _body() {
+/// Silueta de una vista (100×220).
+Path bodySilhouette() {
   final p = Path()
     ..addOval(Rect.fromCircle(center: const Offset(50, 16), radius: 11))
     ..addRect(const Rect.fromLTRB(45, 25, 55, 36))
@@ -144,7 +144,7 @@ class _FigurePainter extends CustomPainter {
   final Color muscle;
   final Color active;
 
-  static final _bodyPath = _body();
+  static final _bodyPath = bodySilhouette();
 
   /// Reflejo horizontal sobre el eje central de la vista (x → 100 − x).
   static final _mirror = Float64List.fromList([-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 100, 0, 0, 1]);

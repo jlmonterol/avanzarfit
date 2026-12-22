@@ -6364,6 +6364,144 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Tras la ronda: {rest}'**
   String supersetRest(String rest);
+
+  /// No description provided for @measureSite.
+  ///
+  /// In es, this message translates to:
+  /// **'{site, select, neck {Cuello} chest {Pecho} waist {Cintura} hip {Cadera} armLeft {Brazo izquierdo} armRight {Brazo derecho} thighLeft {Muslo izquierdo} thighRight {Muslo derecho} calfLeft {Pantorrilla izquierda} calfRight {Pantorrilla derecha} other {}}'**
+  String measureSite(String site);
+
+  /// No description provided for @measureHow.
+  ///
+  /// In es, this message translates to:
+  /// **'{site, select, neck {Debajo de la nuez.} chest {A la altura de los pezones, al soltar el aire.} waist {A la altura del ombligo, sin meter el abdomen.} hip {En la parte más ancha de los glúteos.} armLeft {En la parte más gruesa, siempre igual: relajado o contraído.} armRight {Igual que el izquierdo.} thighLeft {En la parte más gruesa, de pie.} thighRight {Igual que el izquierdo.} calfLeft {En la parte más gruesa, de pie.} calfRight {Igual que la izquierda.} other {}}'**
+  String measureHow(String site);
+
+  /// No description provided for @measuresTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Medidas corporales'**
+  String get measuresTitle;
+
+  /// No description provided for @measuresHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuello, pecho, cintura, cadera, brazos y piernas.'**
+  String get measuresHint;
+
+  /// No description provided for @measuresLast.
+  ///
+  /// In es, this message translates to:
+  /// **'Última: {date}'**
+  String measuresLast(String date);
+
+  /// No description provided for @measuresAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar medidas'**
+  String get measuresAdd;
+
+  /// No description provided for @measuresTip.
+  ///
+  /// In es, this message translates to:
+  /// **'Mide solo lo que quieras, sin apretar la cinta y a la misma hora del día.'**
+  String get measuresTip;
+
+  /// No description provided for @measuresPick.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca una parte del cuerpo para ver su avance.'**
+  String get measuresPick;
+
+  /// No description provided for @measuresNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has registrado esta medida.'**
+  String get measuresNone;
+
+  /// No description provided for @measuresNeedOne.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe al menos una medida.'**
+  String get measuresNeedOne;
+
+  /// No description provided for @measuresField.
+  ///
+  /// In es, this message translates to:
+  /// **'{site} ({unit})'**
+  String measuresField(String site, String unit);
+
+  /// No description provided for @measuresPrevious.
+  ///
+  /// In es, this message translates to:
+  /// **'Última vez: {value}'**
+  String measuresPrevious(String value);
+
+  /// No description provided for @measuresChange.
+  ///
+  /// In es, this message translates to:
+  /// **'{change} desde el {date}'**
+  String measuresChange(String change, String date);
+
+  /// No description provided for @measuresNoChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin cambio desde el {date}'**
+  String measuresNoChange(String date);
+
+  /// No description provided for @measuresSides.
+  ///
+  /// In es, this message translates to:
+  /// **'Diferencia entre lados: {value}'**
+  String measuresSides(String value);
+
+  /// No description provided for @measuresHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial'**
+  String get measuresHistory;
+
+  /// No description provided for @measuresDeleted.
+  ///
+  /// In es, this message translates to:
+  /// **'Medida borrada.'**
+  String get measuresDeleted;
+
+  /// No description provided for @measuresFront.
+  ///
+  /// In es, this message translates to:
+  /// **'Vista de frente: tu lado derecho está a la izquierda del dibujo.'**
+  String get measuresFront;
+
+  /// No description provided for @whtrTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cintura y estatura'**
+  String get whtrTitle;
+
+  /// No description provided for @whtrBelow.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cintura mide menos de la mitad de tu estatura.'**
+  String get whtrBelow;
+
+  /// No description provided for @whtrAbove.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu cintura mide la mitad de tu estatura o más.'**
+  String get whtrAbove;
+
+  /// No description provided for @whtrNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Como referencia general para adultos, se sugiere mantenerla por debajo de la mitad (0,5). No es un diagnóstico: consulta a un profesional de la salud si tienes dudas.'**
+  String get whtrNote;
+
+  /// No description provided for @whtrNeeds.
+  ///
+  /// In es, this message translates to:
+  /// **'Agrega tu estatura en el perfil para compararla con tu cintura.'**
+  String get whtrNeeds;
 }
 
 class _AppLocalizationsDelegate

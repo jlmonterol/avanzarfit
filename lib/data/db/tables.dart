@@ -118,6 +118,15 @@ class BodyWeightEntries extends Table with UuidPrimaryKey, Timestamps {
   RealColumn get skeletalMassKg => real().nullable()();
 }
 
+/// Medida de un contorno del cuerpo (v18), siempre en cm. Un registro por
+/// contorno y día.
+@TableIndex(name: 'idx_body_measurements_site_date', columns: {#site, #date})
+class BodyMeasurements extends Table with UuidPrimaryKey, Timestamps {
+  DateTimeColumn get date => dateTime()();
+  TextColumn get site => textEnum<BodySite>()();
+  RealColumn get valueCm => real()();
+}
+
 // ---------------------------------------------------------------------------
 // Catálogo
 // ---------------------------------------------------------------------------

@@ -79,6 +79,31 @@ class ProfileRepository {
   Future<void> deleteBodyWeight(String id) =>
       (_db.delete(_db.bodyWeightEntries)..where((t) => t.id.equals(id))).go();
 
+  /// Medidas corporales, de la más antigua a la más reciente.
+  Stream<List<BodyMeasurement>> watchMeasurements() => (_db.select(_db.bodyMeasurements)
+        ..orderBy([(t) => OrderingTerm.asc(t.date), (t) => OrderingTerm.asc(t.createdAt)]))
+      .watch();
+
+  /// Guarda las medidas de un día (en cm). Si un contorno ya tenía medida ese
+  /// día, la reemplaza.
+  Future<void> saveMeasurements(DateTime date, Map<BodySite, double> valuesCm) => _db.transaction(() async {
+        final day = dateOnly(date);
+        for (final MapEntry(key: site, value: cm) in valuesCm.entries) {
+          final updated = await (_db.update(_db.bodyMeasurements)
+                ..where((t) => t.date.equals(day) & t.site.equalsValue(site)))
+              .write(BodyMeasurementsCompanion(valueCm: Value(cm), updatedAt: Value(nowUtc())));
+          if (updated > 0) continue;
+          await _db
+              .into(_db.bodyMeasurements)
+              .insert(BodyMeasurementsCompanion.insert(date: day, site: site, valueCm: cm));
+        }
+      });
+
+  Future<void> deleteMeasurement(String id) =>
+      (_db.delete(_db.bodyMeasurements)..where((t) => t.id.equals(id))).go();
+
+  Future<void> restoreMeasurement(BodyMeasurement m) => _db.into(_db.bodyMeasurements).insertOnConflictUpdate(m);
+
   /// Peso vigente en [date]: el último registrado ese día o antes.
   Future<double?> bodyWeightAt(DateTime date) async {
     final row = await (_db.select(_db.bodyWeightEntries)
@@ -101,3 +126,6 @@ final profileProvider = StreamProvider<Profile?>(
 
 final bodyWeightsProvider = StreamProvider<List<BodyWeightEntry>>(
     (ref) => ref.watch(profileRepositoryProvider).watchBodyWeights());
+
+final measurementsProvider = StreamProvider<List<BodyMeasurement>>(
+    (ref) => ref.watch(profileRepositoryProvider).watchMeasurements());
