@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/catalog/presentation/exercise_editor_screen.dart';
 import '../features/catalog/presentation/exercise_picker_screen.dart';
+import '../features/catalog/presentation/technique_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/profile/presentation/progress_photos_screen.dart';
@@ -67,6 +68,7 @@ abstract final class Routes {
   static const toolNutrition = '/herramientas/nutricion';
   static const report = '/herramientas/informe';
   static const body = '/progreso/cuerpo';
+  static String technique(String builtinKey) => '/tecnica/$builtinKey';
   static const goals = '/progreso/metas';
   static const goalNew = '/progreso/metas/nueva';
   static String goal(String id) => '/progreso/metas/$id';
@@ -147,6 +149,10 @@ GoRouter buildRouter() => GoRouter(
         GoRoute(path: Routes.toolCss, builder: (_, _) => const CssScreen()),
         GoRoute(path: Routes.toolNutrition, builder: (_, _) => const NutritionScreen()),
         GoRoute(path: Routes.report, builder: (_, _) => const ReportScreen()),
+        GoRoute(
+          path: '/tecnica/:key',
+          builder: (_, state) => TechniqueScreen(builtinKey: state.pathParameters['key']!),
+        ),
         GoRoute(path: Routes.goals, builder: (_, _) => const GoalsScreen()),
         GoRoute(path: Routes.goalNew, builder: (_, _) => const GoalEditorScreen()),
         GoRoute(

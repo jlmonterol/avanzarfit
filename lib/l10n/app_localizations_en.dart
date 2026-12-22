@@ -4017,4 +4017,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String goalConsistencyNow(int done, int weeks, int days, int target) {
     return 'Weeks: $done of $weeks · This week: $days of $target';
   }
+
+  @override
+  String get techniqueTitle => 'Technique';
+
+  @override
+  String get techniqueSee => 'See technique';
+
+  @override
+  String techniqueMain(String muscles) {
+    return 'Works: $muscles';
+  }
+
+  @override
+  String techniqueAlso(String muscles) {
+    return 'Also: $muscles';
+  }
+
+  @override
+  String get techniqueSteps => 'How to do it';
+
+  @override
+  String get techniqueErrors => 'Common mistakes';
+
+  @override
+  String get techniqueTip => 'Safety tip';
+
+  @override
+  String get techniqueNote =>
+      'This is a general guide and does not replace a trainer. If you feel pain, stop and talk to a professional.';
 }

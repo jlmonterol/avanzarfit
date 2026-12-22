@@ -2252,5 +2252,15 @@
   "goalConsistencyTarget": "{days, plural, =1{1 día} other{{days} días}} por semana, {weeks, plural, =1{1 semana} other{{weeks} semanas seguidas}}",
   "@goalConsistencyTarget": {"placeholders": {"days": {"type": "int"}, "weeks": {"type": "int"}}},
   "goalConsistencyNow": "Semanas: {done} de {weeks} · Esta semana: {days} de {target}",
-  "@goalConsistencyNow": {"placeholders": {"done": {"type": "int"}, "weeks": {"type": "int"}, "days": {"type": "int"}, "target": {"type": "int"}}}
+  "@goalConsistencyNow": {"placeholders": {"done": {"type": "int"}, "weeks": {"type": "int"}, "days": {"type": "int"}, "target": {"type": "int"}}},
+  "techniqueTitle": "Técnica",
+  "techniqueSee": "Ver técnica",
+  "techniqueMain": "Trabaja: {muscles}",
+  "@techniqueMain": {"placeholders": {"muscles": {"type": "String"}}},
+  "techniqueAlso": "También: {muscles}",
+  "@techniqueAlso": {"placeholders": {"muscles": {"type": "String"}}},
+  "techniqueSteps": "Cómo se hace",
+  "techniqueErrors": "Errores comunes",
+  "techniqueTip": "Consejo de seguridad",
+  "techniqueNote": "Es una guía general y no reemplaza a un entrenador. Si sientes dolor, detente y consulta a un profesional."
 }

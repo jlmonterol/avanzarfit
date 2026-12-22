@@ -1,0 +1,1550 @@
+{
+ "gym_bench_press": {
+  "es": {
+   "steps": [
+    "Acuéstate con los ojos bajo la barra, los pies firmes en el suelo y los hombros atrás y abajo.",
+    "Agarra la barra un poco más abierta que los hombros, con las muñecas rectas.",
+    "Baja con control hasta tocar la parte media del pecho, con los codos a medio camino entre el torso y los hombros.",
+    "Empuja hasta estirar los brazos, con la barra terminando sobre los hombros."
+   ],
+   "errors": [
+    "Rebotar la barra en el pecho.",
+    "Abrir los codos en línea con los hombros.",
+    "Levantar la cadera del banco."
+   ],
+   "tip": "Si vas pesado, pide ayuda a alguien o usa topes de seguridad. Cierra siempre el pulgar alrededor de la barra."
+  },
+  "en": {
+   "steps": [
+    "Lie with your eyes under the bar, feet firm on the floor and shoulders back and down.",
+    "Grip the bar slightly wider than your shoulders, with straight wrists.",
+    "Lower it under control to the middle of your chest, elbows halfway between your torso and shoulders.",
+    "Press until your arms are straight, finishing with the bar over your shoulders."
+   ],
+   "errors": [
+    "Bouncing the bar off your chest.",
+    "Flaring your elbows level with your shoulders.",
+    "Lifting your hips off the bench."
+   ],
+   "tip": "When going heavy, ask for a spotter or use safety bars. Always wrap your thumbs around the bar."
+  }
+ },
+ "gym_incline_bench_press": {
+  "es": {
+   "steps": [
+    "Pon el banco entre 30 y 45 grados y apoya bien la espalda y los pies.",
+    "Junta los omóplatos y agarra la barra un poco más abierta que los hombros.",
+    "Baja con control hasta la parte alta del pecho.",
+    "Empuja hacia arriba hasta que la barra quede sobre los hombros."
+   ],
+   "errors": [
+    "Inclinar demasiado el banco: trabaja más el hombro que el pecho.",
+    "Arquear mucho la espalda para levantar más."
+   ],
+   "tip": "Usa menos peso que en el press plano y pide ayuda o usa topes si vas pesado."
+  },
+  "en": {
+   "steps": [
+    "Set the bench between 30 and 45 degrees and rest your back and feet firmly.",
+    "Squeeze your shoulder blades together and grip the bar slightly wider than your shoulders.",
+    "Lower it under control to your upper chest.",
+    "Press up until the bar is over your shoulders."
+   ],
+   "errors": [
+    "Setting the bench too steep: it works the shoulders more than the chest.",
+    "Arching your back a lot to lift more."
+   ],
+   "tip": "Use less weight than on the flat bench press, and use a spotter or safety bars when going heavy."
+  }
+ },
+ "gym_smith_incline_press": {
+  "es": {
+   "steps": [
+    "Pon el banco entre 30 y 45 grados, de modo que la barra baje a la parte alta del pecho.",
+    "Gira la barra para soltar los ganchos y junta los omóplatos.",
+    "Baja con control, con los antebrazos verticales.",
+    "Empuja sin bloquear los codos de golpe y engancha la barra al terminar."
+   ],
+   "errors": [
+    "Colocar mal el banco, con la barra bajando hacia el cuello.",
+    "Despegar la espalda para terminar la repetición."
+   ],
+   "tip": "Ajusta los topes de la máquina un poco por debajo del pecho antes de empezar."
+  },
+  "en": {
+   "steps": [
+    "Set the bench between 30 and 45 degrees so the bar comes down to your upper chest.",
+    "Rotate the bar to release the hooks and squeeze your shoulder blades together.",
+    "Lower it under control, keeping your forearms vertical.",
+    "Press without snapping your elbows straight, and hook the bar when you finish."
+   ],
+   "errors": [
+    "Placing the bench so the bar comes down towards your neck.",
+    "Lifting your back to finish the rep."
+   ],
+   "tip": "Set the machine's safety stops just below chest level before you start."
+  }
+ },
+ "gym_db_bench_press": {
+  "es": {
+   "steps": [
+    "Siéntate con las mancuernas sobre los muslos y acuéstate llevándolas al pecho.",
+    "Junta los omóplatos y apoya los pies en el suelo.",
+    "Baja las mancuernas a los lados del pecho, con las muñecas rectas.",
+    "Empuja hacia arriba acercándolas, sin chocarlas."
+   ],
+   "errors": [
+    "Bajar más de lo que tus hombros permiten sin molestia.",
+    "Dejar que las muñecas se doblen hacia atrás."
+   ],
+   "tip": "Al terminar, lleva las mancuernas a los muslos y siéntate. No las dejes caer a los lados."
+  },
+  "en": {
+   "steps": [
+    "Sit with the dumbbells on your thighs and lie back, bringing them to your chest.",
+    "Squeeze your shoulder blades together and plant your feet on the floor.",
+    "Lower the dumbbells to the sides of your chest with straight wrists.",
+    "Press up, bringing them closer without banging them together."
+   ],
+   "errors": [
+    "Lowering further than your shoulders comfortably allow.",
+    "Letting your wrists bend back."
+   ],
+   "tip": "When you finish, bring the dumbbells to your thighs and sit up. Do not drop them to the sides."
+  }
+ },
+ "gym_machine_chest_press": {
+  "es": {
+   "steps": [
+    "Ajusta el asiento para que los agarres queden a la altura media del pecho.",
+    "Apoya la espalda y la cabeza, con los hombros atrás.",
+    "Empuja hasta casi estirar los brazos.",
+    "Vuelve despacio, sin que las placas se apoyen."
+   ],
+   "errors": [
+    "Tener el asiento muy bajo y empujar con los hombros encogidos.",
+    "Volver de golpe."
+   ],
+   "tip": "Si la máquina tiene pedal o palanca de salida, úsalo para no estirar de más los hombros al empezar."
+  },
+  "en": {
+   "steps": [
+    "Adjust the seat so the handles are at mid-chest height.",
+    "Rest your back and head on the pad, shoulders back.",
+    "Press until your arms are almost straight.",
+    "Return slowly without letting the plates touch down."
+   ],
+   "errors": [
+    "Sitting too low and pressing with shrugged shoulders.",
+    "Letting the weight snap back."
+   ],
+   "tip": "If the machine has a starting pedal or lever, use it to avoid overstretching your shoulders at the start."
+  }
+ },
+ "gym_pec_deck": {
+  "es": {
+   "steps": [
+    "Ajusta el asiento para que los brazos queden a la altura del pecho.",
+    "Apoya la espalda y deja los codos un poco doblados.",
+    "Junta los brazos al frente apretando el pecho.",
+    "Abre despacio hasta sentir un estiramiento cómodo."
+   ],
+   "errors": [
+    "Abrir demasiado los brazos.",
+    "Adelantar los hombros o despegar la espalda."
+   ],
+   "tip": "Regula el tope de apertura de la máquina para que tus hombros no queden forzados."
+  },
+  "en": {
+   "steps": [
+    "Adjust the seat so your arms are at chest height.",
+    "Rest your back on the pad and keep your elbows slightly bent.",
+    "Bring your arms together in front, squeezing your chest.",
+    "Open slowly until you feel a comfortable stretch."
+   ],
+   "errors": [
+    "Opening your arms too far.",
+    "Rolling your shoulders forward or lifting your back off the pad."
+   ],
+   "tip": "Set the machine's range stop so your shoulders are not strained."
+  }
+ },
+ "gym_cable_crossover": {
+  "es": {
+   "steps": [
+    "Pon las poleas altas, toma un agarre en cada mano y da un paso al frente.",
+    "Inclina un poco el torso y deja los codos algo doblados.",
+    "Junta las manos al frente, como en un abrazo.",
+    "Vuelve despacio hasta sentir que el pecho se estira."
+   ],
+   "errors": [
+    "Doblar y estirar los codos como si fuera un press.",
+    "Usar tanto peso que te arrastra hacia atrás."
+   ],
+   "tip": "Pon un pie delante del otro para tener más equilibrio."
+  },
+  "en": {
+   "steps": [
+    "Set the pulleys high, take a handle in each hand and step forward.",
+    "Lean slightly forward and keep your elbows a little bent.",
+    "Bring your hands together in front, as in a hug.",
+    "Return slowly until you feel your chest stretch."
+   ],
+   "errors": [
+    "Bending and straightening your elbows as in a press.",
+    "Using so much weight that it pulls you back."
+   ],
+   "tip": "Put one foot in front of the other for better balance."
+  }
+ },
+ "gym_overhead_press": {
+  "es": {
+   "steps": [
+    "De pie, con la barra apoyada en la parte alta del pecho y las manos un poco más abiertas que los hombros.",
+    "Aprieta el abdomen y los glúteos.",
+    "Empuja la barra hacia arriba, apartando un poco la cabeza para que pase cerca de la cara.",
+    "Termina con la barra sobre la cabeza y baja con control."
+   ],
+   "errors": [
+    "Arquear la zona lumbar para empujar.",
+    "Llevar la barra hacia delante, lejos del cuerpo."
+   ],
+   "tip": "Si no puedes subir sin arquear la espalda, baja el peso o hazlo sentado con respaldo."
+  },
+  "en": {
+   "steps": [
+    "Stand with the bar resting on your upper chest and your hands slightly wider than your shoulders.",
+    "Brace your abs and glutes.",
+    "Press the bar up, moving your head back slightly so it passes close to your face.",
+    "Finish with the bar over your head and lower it under control."
+   ],
+   "errors": [
+    "Arching your lower back to press.",
+    "Pushing the bar forward, away from your body."
+   ],
+   "tip": "If you cannot press without arching your back, lower the weight or do it seated with a backrest."
+  }
+ },
+ "gym_lateral_raise": {
+  "es": {
+   "steps": [
+    "De pie, con una mancuerna en cada mano y los codos un poco doblados.",
+    "Sube los brazos hacia los lados hasta la altura de los hombros.",
+    "Haz una pausa corta arriba.",
+    "Baja despacio, sin dejar caer el peso."
+   ],
+   "errors": [
+    "Balancear el cuerpo para subir.",
+    "Encoger los hombros hacia las orejas."
+   ],
+   "tip": "Empieza con poco peso. Si te molesta el hombro, sube con los brazos algo adelantados y sin pasar de su altura."
+  },
+  "en": {
+   "steps": [
+    "Stand with a dumbbell in each hand and your elbows slightly bent.",
+    "Raise your arms to the sides up to shoulder height.",
+    "Pause briefly at the top.",
+    "Lower slowly without dropping the weight."
+   ],
+   "errors": [
+    "Swinging your body to lift.",
+    "Shrugging your shoulders towards your ears."
+   ],
+   "tip": "Start light. If your shoulder bothers you, raise your arms slightly in front of you and no higher than shoulder level."
+  }
+ },
+ "gym_rear_delt_machine": {
+  "es": {
+   "steps": [
+    "Siéntate mirando al respaldo, con el pecho apoyado y los agarres a la altura de los hombros.",
+    "Con los codos un poco doblados, abre los brazos hacia atrás.",
+    "Detente cuando queden en línea con los hombros.",
+    "Vuelve despacio al frente."
+   ],
+   "errors": [
+    "Encoger los hombros.",
+    "Usar mucho peso y despegar el pecho."
+   ],
+   "tip": "Mueve los brazos sin tirones. Los músculos que trabajan aquí son pequeños y necesitan poco peso."
+  },
+  "en": {
+   "steps": [
+    "Sit facing the pad with your chest supported and the handles at shoulder height.",
+    "With your elbows slightly bent, open your arms backwards.",
+    "Stop when they are in line with your shoulders.",
+    "Return slowly to the front."
+   ],
+   "errors": [
+    "Shrugging your shoulders.",
+    "Using too much weight and lifting your chest off the pad."
+   ],
+   "tip": "Move your arms without jerking. The muscles working here are small and need little weight."
+  }
+ },
+ "gym_face_pull": {
+  "es": {
+   "steps": [
+    "Pon la polea a la altura de la cara con una cuerda y da un paso atrás.",
+    "Tira de la cuerda hacia la cara, separando las manos.",
+    "Termina con los codos altos y las manos junto a las orejas.",
+    "Vuelve despacio."
+   ],
+   "errors": [
+    "Echar el cuerpo hacia atrás para tirar.",
+    "Bajar los codos y convertirlo en un remo."
+   ],
+   "tip": "Usa un peso que te permita hacer una pausa de un segundo al final."
+  },
+  "en": {
+   "steps": [
+    "Set the pulley at face height with a rope and step back.",
+    "Pull the rope towards your face, separating your hands.",
+    "Finish with your elbows high and your hands beside your ears.",
+    "Return slowly."
+   ],
+   "errors": [
+    "Leaning back to pull.",
+    "Dropping your elbows and turning it into a row."
+   ],
+   "tip": "Use a weight that lets you pause for a second at the end."
+  }
+ },
+ "gym_lat_pulldown": {
+  "es": {
+   "steps": [
+    "Ajusta el rodillo sobre los muslos y agarra la barra un poco más abierta que los hombros.",
+    "Saca el pecho e inclina apenas el torso hacia atrás.",
+    "Baja la barra a la parte alta del pecho llevando los codos hacia las costillas.",
+    "Sube despacio hasta estirar los brazos."
+   ],
+   "errors": [
+    "Balancearte hacia atrás para bajar el peso.",
+    "Bajar la barra por detrás de la nuca."
+   ],
+   "tip": "Acompaña la barra hasta arriba antes de levantarte. No la sueltes con el peso colgando."
+  },
+  "en": {
+   "steps": [
+    "Set the pad over your thighs and grip the bar slightly wider than your shoulders.",
+    "Lift your chest and lean back very slightly.",
+    "Pull the bar to your upper chest, driving your elbows towards your ribs.",
+    "Raise it slowly until your arms are straight."
+   ],
+   "errors": [
+    "Swinging back to pull the weight down.",
+    "Pulling the bar behind your neck."
+   ],
+   "tip": "Guide the bar all the way up before you stand. Do not let go while the weight is hanging."
+  }
+ },
+ "gym_machine_row": {
+  "es": {
+   "steps": [
+    "Ajusta el asiento para que los agarres queden a la altura de la parte baja del pecho.",
+    "Apoya el pecho y estira los brazos.",
+    "Tira llevando los codos hacia atrás y juntando los omóplatos.",
+    "Vuelve despacio hasta estirar los brazos."
+   ],
+   "errors": [
+    "Despegar el pecho para tirar con todo el cuerpo.",
+    "Encoger los hombros."
+   ],
+   "tip": "Ajusta el apoyo del pecho para alcanzar los agarres sin redondear la espalda."
+  },
+  "en": {
+   "steps": [
+    "Adjust the seat so the handles are at lower-chest height.",
+    "Rest your chest on the pad and straighten your arms.",
+    "Pull your elbows back, squeezing your shoulder blades together.",
+    "Return slowly until your arms are straight."
+   ],
+   "errors": [
+    "Lifting your chest off the pad to pull with your whole body.",
+    "Shrugging your shoulders."
+   ],
+   "tip": "Set the chest pad so you can reach the handles without rounding your back."
+  }
+ },
+ "gym_t_bar_row": {
+  "es": {
+   "steps": [
+    "Colócate sobre la barra con las rodillas un poco dobladas y el torso inclinado.",
+    "Mantén la espalda recta y el abdomen firme.",
+    "Tira del agarre hacia el abdomen, con los codos cerca del cuerpo.",
+    "Baja con control hasta estirar los brazos."
+   ],
+   "errors": [
+    "Redondear la espalda.",
+    "Subir el torso en cada repetición para ayudarte."
+   ],
+   "tip": "Si tu máquina tiene apoyo para el pecho, úsalo: descarga la zona lumbar."
+  },
+  "en": {
+   "steps": [
+    "Stand over the bar with your knees slightly bent and your torso leaning forward.",
+    "Keep your back straight and your abs braced.",
+    "Pull the handle towards your abdomen, elbows close to your body.",
+    "Lower under control until your arms are straight."
+   ],
+   "errors": [
+    "Rounding your back.",
+    "Lifting your torso on every rep to help."
+   ],
+   "tip": "If your machine has a chest pad, use it: it takes load off your lower back."
+  }
+ },
+ "gym_barbell_row": {
+  "es": {
+   "steps": [
+    "Agarra la barra algo más abierta que los hombros y ponte de pie.",
+    "Lleva la cadera atrás e inclina el torso, con la espalda recta.",
+    "Tira de la barra hacia la parte baja del abdomen.",
+    "Baja con control, sin mover el torso."
+   ],
+   "errors": [
+    "Redondear la espalda.",
+    "Usar impulso con las piernas y la cadera."
+   ],
+   "tip": "Si la espalda se cansa antes que el resto, usa un remo con el pecho apoyado."
+  },
+  "en": {
+   "steps": [
+    "Grip the bar slightly wider than your shoulders and stand up.",
+    "Push your hips back and lean forward with a straight back.",
+    "Pull the bar towards your lower abdomen.",
+    "Lower under control without moving your torso."
+   ],
+   "errors": [
+    "Rounding your back.",
+    "Using momentum from your legs and hips."
+   ],
+   "tip": "If your back tires before everything else, use a chest-supported row."
+  }
+ },
+ "gym_seated_cable_row": {
+  "es": {
+   "steps": [
+    "Siéntate con los pies apoyados y las rodillas un poco dobladas.",
+    "Endereza la espalda y estira los brazos.",
+    "Tira del agarre hacia el abdomen, juntando los omóplatos.",
+    "Vuelve despacio sin dejar que el peso te doble."
+   ],
+   "errors": [
+    "Balancear el torso adelante y atrás.",
+    "Encoger los hombros al tirar."
+   ],
+   "tip": "Toma y deja el agarre doblando las rodillas, no la espalda."
+  },
+  "en": {
+   "steps": [
+    "Sit with your feet on the platform and your knees slightly bent.",
+    "Straighten your back and extend your arms.",
+    "Pull the handle to your abdomen, squeezing your shoulder blades together.",
+    "Return slowly without letting the weight fold you forward."
+   ],
+   "errors": [
+    "Rocking your torso back and forth.",
+    "Shrugging your shoulders as you pull."
+   ],
+   "tip": "Pick up and put down the handle by bending your knees, not your back."
+  }
+ },
+ "gym_deadlift": {
+  "es": {
+   "steps": [
+    "Párate con la barra sobre la mitad de los pies, separados al ancho de la cadera.",
+    "Agarra la barra, acerca las canillas y endereza la espalda.",
+    "Aprieta el abdomen y empuja el suelo con las piernas, con la barra pegada al cuerpo.",
+    "Termina de pie y baja llevando la cadera hacia atrás."
+   ],
+   "errors": [
+    "Redondear la espalda.",
+    "Alejar la barra del cuerpo.",
+    "Tirar de golpe al empezar."
+   ],
+   "tip": "Aprende el movimiento con poco peso. Si la espalda se redondea, termina la serie."
+  },
+  "en": {
+   "steps": [
+    "Stand with the bar over the middle of your feet, hip-width apart.",
+    "Grip the bar, bring your shins close and straighten your back.",
+    "Brace your abs and push the floor away with your legs, keeping the bar close to your body.",
+    "Finish standing tall and lower by pushing your hips back."
+   ],
+   "errors": [
+    "Rounding your back.",
+    "Letting the bar drift away from your body.",
+    "Jerking the bar at the start."
+   ],
+   "tip": "Learn the movement with light weight. If your back starts to round, end the set."
+  }
+ },
+ "gym_romanian_deadlift": {
+  "es": {
+   "steps": [
+    "De pie con la barra frente a los muslos y las rodillas un poco dobladas.",
+    "Lleva la cadera hacia atrás y baja la barra pegada a las piernas.",
+    "Detente cuando sientas estirada la parte de atrás del muslo, con la espalda recta.",
+    "Lleva la cadera al frente para volver a subir."
+   ],
+   "errors": [
+    "Redondear la espalda para bajar más.",
+    "Doblar mucho las rodillas y convertirlo en sentadilla."
+   ],
+   "tip": "No hace falta tocar el suelo: baja solo hasta donde la espalda siga recta."
+  },
+  "en": {
+   "steps": [
+    "Stand with the bar in front of your thighs and your knees slightly bent.",
+    "Push your hips back and lower the bar close to your legs.",
+    "Stop when you feel the back of your thighs stretch, keeping your back straight.",
+    "Drive your hips forward to come back up."
+   ],
+   "errors": [
+    "Rounding your back to go lower.",
+    "Bending your knees a lot and turning it into a squat."
+   ],
+   "tip": "You do not need to touch the floor: go only as low as your back stays straight."
+  }
+ },
+ "gym_db_romanian_deadlift": {
+  "es": {
+   "steps": [
+    "De pie con una mancuerna en cada mano, frente a los muslos.",
+    "Con las rodillas un poco dobladas, lleva la cadera hacia atrás.",
+    "Baja las mancuernas cerca de las piernas hasta sentir el estiramiento detrás del muslo.",
+    "Sube llevando la cadera al frente."
+   ],
+   "errors": [
+    "Redondear la espalda.",
+    "Separar las mancuernas de las piernas."
+   ],
+   "tip": "Mira al suelo unos metros delante de ti para mantener el cuello alineado."
+  },
+  "en": {
+   "steps": [
+    "Stand with a dumbbell in each hand in front of your thighs.",
+    "With your knees slightly bent, push your hips back.",
+    "Lower the dumbbells close to your legs until you feel a stretch behind your thighs.",
+    "Come up by driving your hips forward."
+   ],
+   "errors": [
+    "Rounding your back.",
+    "Letting the dumbbells drift away from your legs."
+   ],
+   "tip": "Look at the floor a few metres ahead to keep your neck in line."
+  }
+ },
+ "gym_back_squat": {
+  "es": {
+   "steps": [
+    "Apoya la barra en la parte alta de la espalda, no en el cuello, y separa los pies al ancho de los hombros.",
+    "Toma aire, aprieta el abdomen y baja doblando cadera y rodillas a la vez.",
+    "Baja hasta donde mantengas la espalda recta y los talones apoyados.",
+    "Sube empujando el suelo con todo el pie."
+   ],
+   "errors": [
+    "Dejar que las rodillas se vayan hacia dentro.",
+    "Levantar los talones.",
+    "Redondear la zona lumbar abajo."
+   ],
+   "tip": "Usa una jaula con los topes un poco por debajo de tu punto más bajo."
+  },
+  "en": {
+   "steps": [
+    "Rest the bar on your upper back, not your neck, with your feet shoulder-width apart.",
+    "Breathe in, brace your abs and lower by bending your hips and knees together.",
+    "Go as low as you can with a straight back and your heels down.",
+    "Stand up by pushing the floor with your whole foot."
+   ],
+   "errors": [
+    "Letting your knees cave in.",
+    "Lifting your heels.",
+    "Rounding your lower back at the bottom."
+   ],
+   "tip": "Use a rack with the safety bars just below your lowest point."
+  }
+ },
+ "gym_hack_squat": {
+  "es": {
+   "steps": [
+    "Apoya la espalda y los hombros en la máquina, con los pies al ancho de los hombros.",
+    "Suelta los seguros y aprieta el abdomen.",
+    "Baja con control, con las rodillas en la dirección de los pies.",
+    "Sube sin bloquear las rodillas de golpe."
+   ],
+   "errors": [
+    "Despegar la zona lumbar del respaldo.",
+    "Levantar los talones."
+   ],
+   "tip": "Vuelve a poner los seguros antes de salir de la máquina."
+  },
+  "en": {
+   "steps": [
+    "Rest your back and shoulders on the machine, feet shoulder-width apart.",
+    "Release the safeties and brace your abs.",
+    "Lower under control with your knees in line with your feet.",
+    "Come up without snapping your knees straight."
+   ],
+   "errors": [
+    "Lifting your lower back off the pad.",
+    "Lifting your heels."
+   ],
+   "tip": "Put the safeties back on before you leave the machine."
+  }
+ },
+ "gym_belt_squat": {
+  "es": {
+   "steps": [
+    "Ajusta el cinturón en la cadera y engancha el peso.",
+    "Separa los pies al ancho de los hombros y suelta el seguro.",
+    "Baja con el torso recto y las rodillas en la dirección de los pies.",
+    "Sube empujando con todo el pie."
+   ],
+   "errors": [
+    "Inclinarte hacia delante y colgarte de los agarres.",
+    "Bajar tan rápido que rebotas abajo."
+   ],
+   "tip": "Pon el seguro antes de desenganchar el cinturón."
+  },
+  "en": {
+   "steps": [
+    "Fit the belt around your hips and attach the weight.",
+    "Set your feet shoulder-width apart and release the safety.",
+    "Lower with an upright torso and your knees in line with your feet.",
+    "Come up by pushing through your whole foot."
+   ],
+   "errors": [
+    "Leaning forward and hanging from the handles.",
+    "Going down so fast that you bounce at the bottom."
+   ],
+   "tip": "Put the safety back on before you unhook the belt."
+  }
+ },
+ "gym_leg_press": {
+  "es": {
+   "steps": [
+    "Apoya bien la espalda y la cadera, con los pies al ancho de los hombros en la plataforma.",
+    "Suelta los seguros y baja con control.",
+    "Detente antes de que la cadera se despegue del asiento.",
+    "Empuja con todo el pie, sin bloquear las rodillas de golpe."
+   ],
+   "errors": [
+    "Bajar tanto que la zona lumbar se redondea.",
+    "Empujar las rodillas con las manos."
+   ],
+   "tip": "Comprueba que los topes de seguridad estén puestos antes de cargar la máquina."
+  },
+  "en": {
+   "steps": [
+    "Rest your back and hips firmly, feet shoulder-width apart on the platform.",
+    "Release the safeties and lower under control.",
+    "Stop before your hips lift off the seat.",
+    "Push with your whole foot without snapping your knees straight."
+   ],
+   "errors": [
+    "Going so low that your lower back rounds.",
+    "Pushing your knees with your hands."
+   ],
+   "tip": "Check that the safety stops are set before loading the machine."
+  }
+ },
+ "gym_leg_extension": {
+  "es": {
+   "steps": [
+    "Ajusta el respaldo para que las rodillas queden alineadas con el eje de la máquina.",
+    "Pon el rodillo justo encima de los tobillos.",
+    "Estira las piernas y haz una pausa corta arriba.",
+    "Baja despacio."
+   ],
+   "errors": [
+    "Lanzar el peso con impulso.",
+    "Levantar la cadera del asiento."
+   ],
+   "tip": "Si te molestan las rodillas, usa menos peso y un recorrido más corto."
+  },
+  "en": {
+   "steps": [
+    "Adjust the backrest so your knees line up with the machine's pivot.",
+    "Place the pad just above your ankles.",
+    "Straighten your legs and pause briefly at the top.",
+    "Lower slowly."
+   ],
+   "errors": [
+    "Swinging the weight up.",
+    "Lifting your hips off the seat."
+   ],
+   "tip": "If your knees bother you, use less weight and a shorter range."
+  }
+ },
+ "gym_seated_leg_curl": {
+  "es": {
+   "steps": [
+    "Ajusta el respaldo para que las rodillas queden alineadas con el eje de la máquina.",
+    "Fija el rodillo de los muslos y apoya los tobillos en el otro.",
+    "Dobla las rodillas llevando los talones hacia abajo y atrás.",
+    "Vuelve despacio hasta casi estirar las piernas."
+   ],
+   "errors": [
+    "Dejar que el peso suba de golpe.",
+    "Arquear la espalda para ayudarte."
+   ],
+   "tip": "Ajusta bien el rodillo de los muslos para que la cadera no se mueva."
+  },
+  "en": {
+   "steps": [
+    "Adjust the backrest so your knees line up with the machine's pivot.",
+    "Lock the thigh pad and rest your ankles on the other pad.",
+    "Bend your knees, bringing your heels down and back.",
+    "Return slowly until your legs are almost straight."
+   ],
+   "errors": [
+    "Letting the weight snap back up.",
+    "Arching your back to help."
+   ],
+   "tip": "Fit the thigh pad snugly so your hips do not move."
+  }
+ },
+ "gym_hip_thrust": {
+  "es": {
+   "steps": [
+    "Apoya la parte alta de la espalda en un banco y pon la barra sobre la cadera, con una almohadilla.",
+    "Planta los pies de modo que las canillas queden verticales arriba.",
+    "Sube la cadera apretando los glúteos hasta alinear hombros, cadera y rodillas.",
+    "Baja con control."
+   ],
+   "errors": [
+    "Arquear la zona lumbar arriba en vez de usar los glúteos.",
+    "Empujar con la punta de los pies."
+   ],
+   "tip": "Comprueba que el banco no se mueva. Mantén el mentón hacia el pecho para no arquear la espalda."
+  },
+  "en": {
+   "steps": [
+    "Rest your upper back on a bench and place the bar over your hips with a pad.",
+    "Plant your feet so your shins are vertical at the top.",
+    "Raise your hips, squeezing your glutes, until shoulders, hips and knees line up.",
+    "Lower under control."
+   ],
+   "errors": [
+    "Arching your lower back at the top instead of using your glutes.",
+    "Pushing through your toes."
+   ],
+   "tip": "Make sure the bench cannot slide. Keep your chin tucked to avoid arching your back."
+  }
+ },
+ "gym_glute_kickback_machine": {
+  "es": {
+   "steps": [
+    "Apoya el pecho o los antebrazos en la máquina y pon un pie en la plataforma.",
+    "Aprieta el abdomen y mantén la cadera quieta.",
+    "Empuja la plataforma hacia atrás apretando el glúteo.",
+    "Vuelve despacio y cambia de pierna al terminar."
+   ],
+   "errors": [
+    "Arquear la espalda para llegar más lejos.",
+    "Girar la cadera hacia un lado."
+   ],
+   "tip": "Un recorrido corto y controlado trabaja mejor el glúteo que uno largo con impulso."
+  },
+  "en": {
+   "steps": [
+    "Rest your chest or forearms on the machine and place one foot on the platform.",
+    "Brace your abs and keep your hips still.",
+    "Push the platform back, squeezing your glute.",
+    "Return slowly and switch legs when you finish."
+   ],
+   "errors": [
+    "Arching your back to go further.",
+    "Rotating your hips to one side."
+   ],
+   "tip": "A short, controlled range works your glute better than a long one with momentum."
+  }
+ },
+ "gym_hip_abduction": {
+  "es": {
+   "steps": [
+    "Siéntate con la espalda apoyada y las almohadillas por fuera de las rodillas.",
+    "Abre las piernas empujando con las rodillas.",
+    "Haz una pausa corta con las piernas abiertas.",
+    "Cierra despacio, sin dejar que el peso se apoye."
+   ],
+   "errors": [
+    "Usar impulso para abrir.",
+    "Cerrar de golpe."
+   ],
+   "tip": "Ajusta la máquina para empezar con las piernas juntas y sin forzar la cadera."
+  },
+  "en": {
+   "steps": [
+    "Sit with your back supported and the pads on the outside of your knees.",
+    "Open your legs by pushing with your knees.",
+    "Pause briefly with your legs open.",
+    "Close slowly without letting the weight touch down."
+   ],
+   "errors": [
+    "Using momentum to open.",
+    "Letting your legs snap shut."
+   ],
+   "tip": "Set the machine so you start with your legs together and no strain on your hips."
+  }
+ },
+ "gym_hip_adduction": {
+  "es": {
+   "steps": [
+    "Siéntate con la espalda apoyada y las almohadillas por dentro de las rodillas.",
+    "Ajusta la apertura hasta un punto que te resulte cómodo.",
+    "Junta las piernas apretando la parte interna del muslo.",
+    "Abre despacio."
+   ],
+   "errors": [
+    "Empezar con una apertura demasiado grande.",
+    "Dejar que el peso te abra las piernas de golpe."
+   ],
+   "tip": "Aumenta la apertura poco a poco: esta zona se resiente si la estiras con mucho peso."
+  },
+  "en": {
+   "steps": [
+    "Sit with your back supported and the pads on the inside of your knees.",
+    "Set the opening to a comfortable point.",
+    "Bring your legs together, squeezing your inner thighs.",
+    "Open slowly."
+   ],
+   "errors": [
+    "Starting with too wide an opening.",
+    "Letting the weight pull your legs open quickly."
+   ],
+   "tip": "Widen the opening gradually: this area gets strained if you stretch it under heavy weight."
+  }
+ },
+ "gym_standing_calf_raise": {
+  "es": {
+   "steps": [
+    "Apoya la parte delantera de los pies en el escalón y los hombros bajo las almohadillas.",
+    "Baja los talones hasta sentir el estiramiento.",
+    "Sube todo lo que puedas y haz una pausa corta.",
+    "Baja despacio."
+   ],
+   "errors": [
+    "Rebotar abajo.",
+    "Hacer solo la mitad del recorrido."
+   ],
+   "tip": "Mantén las rodillas casi estiradas, sin bloquearlas."
+  },
+  "en": {
+   "steps": [
+    "Place the front of your feet on the step and your shoulders under the pads.",
+    "Lower your heels until you feel a stretch.",
+    "Rise as high as you can and pause briefly.",
+    "Lower slowly."
+   ],
+   "errors": [
+    "Bouncing at the bottom.",
+    "Doing only half the range."
+   ],
+   "tip": "Keep your knees almost straight, without locking them."
+  }
+ },
+ "gym_leg_press_calf_raise": {
+  "es": {
+   "steps": [
+    "Siéntate en la prensa y apoya solo la parte delantera de los pies en el borde bajo de la plataforma.",
+    "Estira las piernas sin bloquear las rodillas.",
+    "Empuja con la punta de los pies y haz una pausa corta.",
+    "Vuelve despacio hasta sentir el estiramiento."
+   ],
+   "errors": [
+    "Doblar las rodillas para empujar.",
+    "Apoyar los pies tan abajo que se resbalen."
+   ],
+   "tip": "Deja puestos los seguros de la máquina: si se te resbala un pie, detienen el peso."
+  },
+  "en": {
+   "steps": [
+    "Sit in the leg press and place only the front of your feet on the lower edge of the platform.",
+    "Straighten your legs without locking your knees.",
+    "Push with the balls of your feet and pause briefly.",
+    "Return slowly until you feel a stretch."
+   ],
+   "errors": [
+    "Bending your knees to push.",
+    "Placing your feet so low that they slip."
+   ],
+   "tip": "Leave the machine's safeties on: if a foot slips, they stop the weight."
+  }
+ },
+ "gym_db_curl": {
+  "es": {
+   "steps": [
+    "De pie, con una mancuerna en cada mano y los brazos a los lados.",
+    "Dobla los codos y sube las mancuernas, girando las palmas hacia arriba.",
+    "Aprieta el bíceps arriba.",
+    "Baja despacio hasta estirar los brazos."
+   ],
+   "errors": [
+    "Balancear el cuerpo.",
+    "Adelantar los codos para subir."
+   ],
+   "tip": "Si necesitas impulso para subir, baja el peso."
+  },
+  "en": {
+   "steps": [
+    "Stand with a dumbbell in each hand and your arms at your sides.",
+    "Bend your elbows and lift the dumbbells, turning your palms up.",
+    "Squeeze your biceps at the top.",
+    "Lower slowly until your arms are straight."
+   ],
+   "errors": [
+    "Swinging your body.",
+    "Moving your elbows forward to lift."
+   ],
+   "tip": "If you need momentum to lift, reduce the weight."
+  }
+ },
+ "gym_preacher_curl": {
+  "es": {
+   "steps": [
+    "Ajusta el banco para que las axilas queden junto al borde superior.",
+    "Apoya toda la parte de atrás del brazo en la almohadilla.",
+    "Sube la barra doblando los codos.",
+    "Baja despacio hasta casi estirar los brazos."
+   ],
+   "errors": [
+    "Bajar de golpe y estirar el codo con el peso cayendo.",
+    "Despegar los brazos de la almohadilla."
+   ],
+   "tip": "La parte baja es la más exigente para el codo: controla el peso y no rebotes."
+  },
+  "en": {
+   "steps": [
+    "Adjust the bench so your armpits are at the top edge.",
+    "Rest the whole back of your upper arms on the pad.",
+    "Lift the bar by bending your elbows.",
+    "Lower slowly until your arms are almost straight."
+   ],
+   "errors": [
+    "Dropping the weight and snapping your elbows straight.",
+    "Lifting your arms off the pad."
+   ],
+   "tip": "The bottom is the hardest part for your elbows: control the weight and do not bounce."
+  }
+ },
+ "gym_machine_preacher_curl": {
+  "es": {
+   "steps": [
+    "Ajusta el asiento para que los brazos queden apoyados y los codos alineados con el eje de la máquina.",
+    "Agarra las manijas con las muñecas rectas.",
+    "Dobla los codos hasta arriba.",
+    "Baja despacio hasta casi estirar los brazos."
+   ],
+   "errors": [
+    "Levantar los hombros o el cuerpo para ayudarte.",
+    "Dejar caer el peso."
+   ],
+   "tip": "Si no alcanzas las manijas con comodidad, dobla las rodillas y levántate un poco para tomarlas."
+  },
+  "en": {
+   "steps": [
+    "Adjust the seat so your arms are supported and your elbows line up with the machine's pivot.",
+    "Grip the handles with straight wrists.",
+    "Bend your elbows all the way up.",
+    "Lower slowly until your arms are almost straight."
+   ],
+   "errors": [
+    "Lifting your shoulders or body to help.",
+    "Letting the weight drop."
+   ],
+   "tip": "If you cannot reach the handles comfortably, bend your knees and rise a little to take them."
+  }
+ },
+ "gym_machine_curl": {
+  "es": {
+   "steps": [
+    "Ajusta el asiento para que los codos queden alineados con el eje de la máquina.",
+    "Apoya la espalda o el pecho, según la máquina.",
+    "Sube doblando los codos, con las muñecas rectas.",
+    "Baja despacio."
+   ],
+   "errors": [
+    "Doblar las muñecas para terminar.",
+    "Usar todo el cuerpo para mover el peso."
+   ],
+   "tip": "Haz una serie ligera primero para comprobar que los codos no se desplazan."
+  },
+  "en": {
+   "steps": [
+    "Adjust the seat so your elbows line up with the machine's pivot.",
+    "Rest your back or chest on the pad, depending on the machine.",
+    "Lift by bending your elbows, with straight wrists.",
+    "Lower slowly."
+   ],
+   "errors": [
+    "Bending your wrists to finish.",
+    "Using your whole body to move the weight."
+   ],
+   "tip": "Do a light set first to check that your elbows stay in place."
+  }
+ },
+ "gym_bayesian_curl": {
+  "es": {
+   "steps": [
+    "Pon la polea abajo, toma el agarre y da un paso al frente, de espaldas a la máquina.",
+    "Deja el brazo un poco por detrás del cuerpo.",
+    "Dobla el codo sin adelantar el brazo.",
+    "Baja despacio hasta sentir el bíceps estirado."
+   ],
+   "errors": [
+    "Adelantar el codo al subir.",
+    "Girar el torso hacia la polea."
+   ],
+   "tip": "El bíceps trabaja estirado: empieza con menos peso que en un curl normal."
+  },
+  "en": {
+   "steps": [
+    "Set the pulley low, take the handle and step forward, facing away from the machine.",
+    "Let your arm sit slightly behind your body.",
+    "Bend your elbow without moving your upper arm forward.",
+    "Lower slowly until you feel your biceps stretch."
+   ],
+   "errors": [
+    "Moving your elbow forward as you lift.",
+    "Turning your torso towards the pulley."
+   ],
+   "tip": "Your biceps works in a stretched position: start lighter than on a regular curl."
+  }
+ },
+ "gym_triceps_pushdown": {
+  "es": {
+   "steps": [
+    "De pie frente a la polea alta, con los codos pegados al cuerpo.",
+    "Empuja la barra hacia abajo hasta estirar los brazos.",
+    "Aprieta el tríceps abajo.",
+    "Sube despacio hasta que los antebrazos pasen un poco la horizontal."
+   ],
+   "errors": [
+    "Separar los codos del cuerpo.",
+    "Echar todo el peso del torso sobre la barra."
+   ],
+   "tip": "Mantén las muñecas rectas. Si te molestan, usa una cuerda."
+  },
+  "en": {
+   "steps": [
+    "Stand facing the high pulley with your elbows close to your body.",
+    "Push the bar down until your arms are straight.",
+    "Squeeze your triceps at the bottom.",
+    "Raise slowly until your forearms are just past horizontal."
+   ],
+   "errors": [
+    "Moving your elbows away from your body.",
+    "Leaning your whole torso over the bar."
+   ],
+   "tip": "Keep your wrists straight. If they bother you, use a rope."
+  }
+ },
+ "gym_overhead_cable_extension": {
+  "es": {
+   "steps": [
+    "Toma la cuerda y ponte de espaldas a la polea, con un pie delante del otro.",
+    "Lleva las manos detrás de la cabeza, con los codos hacia el frente.",
+    "Estira los brazos hacia arriba y adelante.",
+    "Vuelve despacio hasta sentir el tríceps estirado."
+   ],
+   "errors": [
+    "Abrir mucho los codos.",
+    "Arquear la espalda al estirar los brazos."
+   ],
+   "tip": "Si te molesta el hombro, inclina un poco más el torso o elige la extensión hacia abajo."
+  },
+  "en": {
+   "steps": [
+    "Take the rope and face away from the pulley, one foot in front of the other.",
+    "Bring your hands behind your head, elbows pointing forward.",
+    "Straighten your arms up and forward.",
+    "Return slowly until you feel your triceps stretch."
+   ],
+   "errors": [
+    "Flaring your elbows a lot.",
+    "Arching your back as you straighten your arms."
+   ],
+   "tip": "If your shoulder bothers you, lean forward a little more or choose the pushdown instead."
+  }
+ },
+ "gym_db_skull_crusher": {
+  "es": {
+   "steps": [
+    "Acuéstate en un banco con una mancuerna en cada mano y los brazos estirados.",
+    "Lleva los brazos un poco hacia atrás y déjalos quietos.",
+    "Dobla los codos y baja las mancuernas a los lados de la cabeza.",
+    "Estira los brazos sin mover los hombros."
+   ],
+   "errors": [
+    "Abrir los codos hacia los lados.",
+    "Mover todo el brazo como en un pullover."
+   ],
+   "tip": "Usa un peso que controles siempre: las mancuernas pasan cerca de la cara."
+  },
+  "en": {
+   "steps": [
+    "Lie on a bench with a dumbbell in each hand and your arms straight.",
+    "Tilt your arms slightly back and keep them still.",
+    "Bend your elbows and lower the dumbbells beside your head.",
+    "Straighten your arms without moving your shoulders."
+   ],
+   "errors": [
+    "Flaring your elbows to the sides.",
+    "Moving your whole arm as in a pullover."
+   ],
+   "tip": "Use a weight you can always control: the dumbbells pass close to your face."
+  }
+ },
+ "gym_wrist_curl": {
+  "es": {
+   "steps": [
+    "Siéntate con los antebrazos sobre los muslos, las palmas hacia arriba y las manos por fuera de las rodillas.",
+    "Deja que las muñecas bajen con control.",
+    "Sube la barra doblando solo las muñecas.",
+    "Haz una pausa corta y baja despacio."
+   ],
+   "errors": [
+    "Despegar los antebrazos de los muslos.",
+    "Usar mucho peso y mover los codos."
+   ],
+   "tip": "Usa poco peso y más repeticiones. Para si sientes dolor en la muñeca."
+  },
+  "en": {
+   "steps": [
+    "Sit with your forearms on your thighs, palms up and hands past your knees.",
+    "Let your wrists lower under control.",
+    "Lift the bar by bending only your wrists.",
+    "Pause briefly and lower slowly."
+   ],
+   "errors": [
+    "Lifting your forearms off your thighs.",
+    "Using too much weight and moving your elbows."
+   ],
+   "tip": "Use light weight and more reps. Stop if you feel wrist pain."
+  }
+ },
+ "gym_cable_wrist_curl": {
+  "es": {
+   "steps": [
+    "Pon la polea abajo y apoya el antebrazo en un banco o en el muslo, con la palma hacia arriba.",
+    "Deja bajar la mano con control.",
+    "Dobla la muñeca hacia arriba.",
+    "Baja despacio."
+   ],
+   "errors": [
+    "Ayudarte con el codo o el hombro.",
+    "Hacer el movimiento muy rápido."
+   ],
+   "tip": "La polea tira todo el tiempo: empieza con el peso más bajo."
+  },
+  "en": {
+   "steps": [
+    "Set the pulley low and rest your forearm on a bench or thigh, palm up.",
+    "Let your hand lower under control.",
+    "Curl your wrist up.",
+    "Lower slowly."
+   ],
+   "errors": [
+    "Helping with your elbow or shoulder.",
+    "Moving too fast."
+   ],
+   "tip": "The cable pulls all the time: start with the lightest weight."
+  }
+ },
+ "gym_cable_wrist_extension": {
+  "es": {
+   "steps": [
+    "Pon la polea abajo y apoya el antebrazo con la palma hacia abajo.",
+    "Deja bajar la mano con control.",
+    "Sube el dorso de la mano hacia ti.",
+    "Baja despacio."
+   ],
+   "errors": [
+    "Levantar el antebrazo del apoyo.",
+    "Usar el mismo peso que en el curl de muñeca."
+   ],
+   "tip": "Estos músculos son más débiles que los de la palma: usa menos peso."
+  },
+  "en": {
+   "steps": [
+    "Set the pulley low and rest your forearm palm down.",
+    "Let your hand lower under control.",
+    "Raise the back of your hand towards you.",
+    "Lower slowly."
+   ],
+   "errors": [
+    "Lifting your forearm off the support.",
+    "Using the same weight as for the wrist curl."
+   ],
+   "tip": "These muscles are weaker than the ones on the palm side: use less weight."
+  }
+ },
+ "cal_pull_up": {
+  "es": {
+   "steps": [
+    "Cuélgate con las palmas hacia delante y las manos algo más abiertas que los hombros.",
+    "Baja los hombros y aprieta el abdomen antes de subir.",
+    "Lleva los codos hacia las costillas hasta pasar el mentón por encima de la barra.",
+    "Baja despacio hasta estirar los brazos."
+   ],
+   "errors": [
+    "Balancear las piernas para subir.",
+    "Estirar el cuello para alcanzar la barra."
+   ],
+   "tip": "Si aún no puedes, usa una banda o haz solo la bajada lenta."
+  },
+  "en": {
+   "steps": [
+    "Hang with your palms facing forward and hands slightly wider than your shoulders.",
+    "Pull your shoulders down and brace your abs before you start.",
+    "Drive your elbows towards your ribs until your chin passes the bar.",
+    "Lower slowly until your arms are straight."
+   ],
+   "errors": [
+    "Swinging your legs to get up.",
+    "Stretching your neck to reach the bar."
+   ],
+   "tip": "If you cannot do one yet, use a band or do only the slow lowering part."
+  }
+ },
+ "cal_chin_up": {
+  "es": {
+   "steps": [
+    "Cuélgate con las palmas hacia ti y las manos al ancho de los hombros.",
+    "Baja los hombros y aprieta el abdomen.",
+    "Sube llevando el pecho hacia la barra.",
+    "Baja despacio hasta estirar los brazos."
+   ],
+   "errors": [
+    "Hacer solo la mitad del recorrido.",
+    "Dejarte caer al bajar."
+   ],
+   "tip": "Si te molestan los codos o las muñecas, prueba con las palmas enfrentadas."
+  },
+  "en": {
+   "steps": [
+    "Hang with your palms facing you and hands shoulder-width apart.",
+    "Pull your shoulders down and brace your abs.",
+    "Pull up, bringing your chest towards the bar.",
+    "Lower slowly until your arms are straight."
+   ],
+   "errors": [
+    "Doing only half the range.",
+    "Dropping down."
+   ],
+   "tip": "If your elbows or wrists bother you, try with your palms facing each other."
+  }
+ },
+ "cal_push_up": {
+  "es": {
+   "steps": [
+    "Apoya las manos un poco más abiertas que los hombros y estira el cuerpo.",
+    "Aprieta el abdomen y los glúteos para formar una línea recta.",
+    "Baja el pecho hasta cerca del suelo, con los codos algo cerrados.",
+    "Empuja hasta estirar los brazos."
+   ],
+   "errors": [
+    "Dejar caer la cadera.",
+    "Abrir los codos en línea con los hombros.",
+    "Adelantar la cabeza."
+   ],
+   "tip": "Si pierdes la línea del cuerpo, apoya las manos en un banco o las rodillas en el suelo."
+  },
+  "en": {
+   "steps": [
+    "Place your hands slightly wider than your shoulders and extend your body.",
+    "Brace your abs and glutes to form a straight line.",
+    "Lower your chest close to the floor, elbows slightly tucked.",
+    "Push until your arms are straight."
+   ],
+   "errors": [
+    "Letting your hips sag.",
+    "Flaring your elbows level with your shoulders.",
+    "Poking your head forward."
+   ],
+   "tip": "If you lose the straight line, put your hands on a bench or your knees on the floor."
+  }
+ },
+ "cal_dip": {
+  "es": {
+   "steps": [
+    "Sube a las paralelas con los brazos estirados y los hombros abajo.",
+    "Inclina un poco el torso y baja doblando los codos.",
+    "Detente cuando los brazos queden más o menos paralelos al suelo.",
+    "Empuja hasta estirar los brazos."
+   ],
+   "errors": [
+    "Bajar demasiado y forzar el hombro.",
+    "Encoger los hombros hacia las orejas."
+   ],
+   "tip": "Si sientes molestia en el hombro, baja menos o usa una banda de ayuda."
+  },
+  "en": {
+   "steps": [
+    "Get up on the bars with straight arms and your shoulders down.",
+    "Lean slightly forward and lower by bending your elbows.",
+    "Stop when your upper arms are roughly parallel to the floor.",
+    "Push until your arms are straight."
+   ],
+   "errors": [
+    "Going too low and straining your shoulders.",
+    "Shrugging your shoulders towards your ears."
+   ],
+   "tip": "If your shoulder feels uncomfortable, go less deep or use an assistance band."
+  }
+ },
+ "cal_squat": {
+  "es": {
+   "steps": [
+    "Separa los pies al ancho de los hombros, con las puntas un poco hacia fuera.",
+    "Baja doblando cadera y rodillas, como para sentarte.",
+    "Mantén el pecho alto y los talones en el suelo.",
+    "Sube empujando con todo el pie."
+   ],
+   "errors": [
+    "Dejar que las rodillas se vayan hacia dentro.",
+    "Levantar los talones."
+   ],
+   "tip": "Si te cuesta el equilibrio, estira los brazos al frente o baja hasta tocar una silla."
+  },
+  "en": {
+   "steps": [
+    "Set your feet shoulder-width apart, toes slightly out.",
+    "Lower by bending your hips and knees, as if sitting down.",
+    "Keep your chest up and your heels on the floor.",
+    "Stand up by pushing with your whole foot."
+   ],
+   "errors": [
+    "Letting your knees cave in.",
+    "Lifting your heels."
+   ],
+   "tip": "If balance is hard, hold your arms out in front or lower until you touch a chair."
+  }
+ },
+ "cal_lunge": {
+  "es": {
+   "steps": [
+    "De pie, da un paso largo al frente.",
+    "Baja en vertical hasta que la rodilla de atrás quede cerca del suelo.",
+    "Mantén el torso recto y el pie delantero apoyado por completo.",
+    "Empuja con la pierna de delante para volver y cambia de lado."
+   ],
+   "errors": [
+    "Dar un paso muy corto y levantar el talón de delante.",
+    "Dejar que la rodilla se vaya hacia dentro."
+   ],
+   "tip": "Baja con control para no golpear la rodilla. Si pierdes el equilibrio, apóyate en una pared."
+  },
+  "en": {
+   "steps": [
+    "Stand and take a long step forward.",
+    "Lower straight down until your back knee is close to the floor.",
+    "Keep your torso upright and your front foot flat.",
+    "Push with your front leg to return and switch sides."
+   ],
+   "errors": [
+    "Taking too short a step and lifting your front heel.",
+    "Letting your knee cave in."
+   ],
+   "tip": "Lower under control so you do not hit your knee. If you lose balance, hold on to a wall."
+  }
+ },
+ "cal_plank": {
+  "es": {
+   "steps": [
+    "Apoya los antebrazos con los codos bajo los hombros.",
+    "Estira las piernas y apóyate en la punta de los pies.",
+    "Aprieta el abdomen y los glúteos, con el cuerpo en línea recta.",
+    "Mantén la posición respirando con normalidad."
+   ],
+   "errors": [
+    "Dejar caer la cadera o subirla demasiado.",
+    "Aguantar la respiración."
+   ],
+   "tip": "Termina la serie cuando pierdas la línea recta, aunque quede tiempo."
+  },
+  "en": {
+   "steps": [
+    "Rest on your forearms with your elbows under your shoulders.",
+    "Extend your legs and support yourself on your toes.",
+    "Brace your abs and glutes, keeping your body in a straight line.",
+    "Hold the position, breathing normally."
+   ],
+   "errors": [
+    "Letting your hips sag or lifting them too high.",
+    "Holding your breath."
+   ],
+   "tip": "End the set when you lose the straight line, even if there is time left."
+  }
+ },
+ "cal_crunch": {
+  "es": {
+   "steps": [
+    "Acuéstate boca arriba con las rodillas dobladas y los pies apoyados.",
+    "Pon las manos en el pecho o a los lados de la cabeza.",
+    "Sube los hombros acercando las costillas a la cadera.",
+    "Baja despacio."
+   ],
+   "errors": [
+    "Tirar del cuello con las manos.",
+    "Subir todo el torso con impulso."
+   ],
+   "tip": "Suelta el aire al subir y deja un espacio entre el mentón y el pecho."
+  },
+  "en": {
+   "steps": [
+    "Lie on your back with your knees bent and feet flat.",
+    "Place your hands on your chest or beside your head.",
+    "Lift your shoulders, bringing your ribs towards your hips.",
+    "Lower slowly."
+   ],
+   "errors": [
+    "Pulling your neck with your hands.",
+    "Lifting your whole torso with momentum."
+   ],
+   "tip": "Breathe out as you lift and keep a gap between your chin and chest."
+  }
+ },
+ "swim_freestyle": {
+  "es": {
+   "steps": [
+    "Estira el cuerpo boca abajo, con la mirada hacia el fondo y la cadera alta.",
+    "Entra con la mano delante del hombro y estira el brazo.",
+    "Tira del agua hacia atrás con el codo alto hasta pasar la cadera.",
+    "Gira el cuerpo para respirar de lado, con una patada corta y continua."
+   ],
+   "errors": [
+    "Levantar la cabeza al frente para respirar.",
+    "Cruzar la mano por delante de la cabeza."
+   ],
+   "tip": "Suelta el aire dentro del agua. Nada donde haya socorrista o acompañamiento."
+  },
+  "en": {
+   "steps": [
+    "Stretch out face down, looking at the bottom with your hips high.",
+    "Enter with your hand in front of your shoulder and extend your arm.",
+    "Pull the water back with a high elbow until you pass your hip.",
+    "Roll your body to breathe to the side, with a short, steady kick."
+   ],
+   "errors": [
+    "Lifting your head forward to breathe.",
+    "Crossing your hand in front of your head."
+   ],
+   "tip": "Breathe out in the water. Swim where there is a lifeguard or someone with you."
+  }
+ },
+ "swim_drill_catchup": {
+  "es": {
+   "steps": [
+    "Nada crol con un brazo estirado al frente.",
+    "Haz la brazada completa con el otro brazo.",
+    "Espera a que las dos manos se junten delante antes de cambiar.",
+    "Mantén la patada continua para no hundirte."
+   ],
+   "errors": [
+    "Parar la patada durante la espera.",
+    "Bajar el brazo que está al frente."
+   ],
+   "tip": "Nada despacio: el objetivo es alargar la brazada, no la velocidad."
+  },
+  "en": {
+   "steps": [
+    "Swim freestyle with one arm extended in front.",
+    "Do a full stroke with the other arm.",
+    "Wait until both hands meet in front before switching.",
+    "Keep a steady kick so you do not sink."
+   ],
+   "errors": [
+    "Stopping your kick while you wait.",
+    "Dropping the arm that is in front."
+   ],
+   "tip": "Swim slowly: the goal is a longer stroke, not speed."
+  }
+ },
+ "swim_kick_board": {
+  "es": {
+   "steps": [
+    "Sujeta la tabla con los brazos estirados.",
+    "Mantén la cadera alta y el cuerpo estirado.",
+    "Patea desde la cadera, con las rodillas y los tobillos sueltos.",
+    "Respira levantando apenas la cara o de lado."
+   ],
+   "errors": [
+    "Patear doblando mucho las rodillas.",
+    "Sacar los pies por completo del agua."
+   ],
+   "tip": "Si te molesta la zona lumbar, mete la cara en el agua entre respiraciones."
+  },
+  "en": {
+   "steps": [
+    "Hold the board with straight arms.",
+    "Keep your hips high and your body long.",
+    "Kick from your hips with loose knees and ankles.",
+    "Breathe by lifting your face just a little, or to the side."
+   ],
+   "errors": [
+    "Kicking with your knees bent a lot.",
+    "Lifting your feet completely out of the water."
+   ],
+   "tip": "If your lower back bothers you, put your face in the water between breaths."
+  }
+ },
+ "swim_pull_buoy": {
+  "es": {
+   "steps": [
+    "Pon el pull buoy entre los muslos y aprieta un poco las piernas.",
+    "Estira el cuerpo y deja de patear.",
+    "Tira del agua con el codo alto hasta pasar la cadera.",
+    "Gira los hombros en cada brazada para respirar."
+   ],
+   "errors": [
+    "Doblar el cuerpo por la cintura.",
+    "Tirar con el brazo recto."
+   ],
+   "tip": "Aumenta los metros poco a poco: el hombro trabaja más que en el nado completo."
+  },
+  "en": {
+   "steps": [
+    "Place the pull buoy between your thighs and squeeze your legs slightly.",
+    "Stretch out and stop kicking.",
+    "Pull the water with a high elbow until you pass your hip.",
+    "Roll your shoulders on each stroke to breathe."
+   ],
+   "errors": [
+    "Bending at the waist.",
+    "Pulling with a straight arm."
+   ],
+   "tip": "Add distance gradually: your shoulders work harder than in full swimming."
+  }
+ },
+ "swim_easy": {
+  "es": {
+   "steps": [
+    "Elige el estilo que te resulte más cómodo.",
+    "Nada con brazadas largas y sin prisa.",
+    "Respira de forma regular y suelta el aire en el agua.",
+    "Mantén un ritmo con el que podrías conversar al parar."
+   ],
+   "errors": [
+    "Empezar demasiado rápido.",
+    "Acortar la brazada al cansarte."
+   ],
+   "tip": "Úsalo para calentar, recuperarte entre series o terminar la sesión."
+  },
+  "en": {
+   "steps": [
+    "Choose whichever stroke feels most comfortable.",
+    "Swim with long, unhurried strokes.",
+    "Breathe regularly and exhale into the water.",
+    "Keep a pace at which you could hold a conversation when you stop."
+   ],
+   "errors": [
+    "Starting too fast.",
+    "Shortening your stroke as you tire."
+   ],
+   "tip": "Use it to warm up, recover between sets or finish the session."
+  }
+ }
+}

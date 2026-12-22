@@ -13,6 +13,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../routines/data/routine_repository.dart';
 import '../../routines/presentation/routine_item_sheet.dart';
 import '../../catalog/data/catalog_repository.dart';
+import '../../catalog/data/technique_repository.dart';
 import '../data/session_repository.dart';
 import '../domain/progression.dart';
 import '../domain/superset_view.dart';
@@ -72,6 +73,9 @@ class ExerciseLogCard extends ConsumerWidget {
     final swim = measure == MeasureType.swim;
     final index = superset?.members.indexWhere((m) => m.id == detail.id) ?? -1;
     final linkedNext = superset != null && index < superset!.members.length - 1;
+    final techniqueKey = detail.exercise.builtinKey;
+    final hasTechnique = ref.watch(techniqueProvider).has(techniqueKey);
+    void openTechnique() => context.push(Routes.technique(techniqueKey!));
     final target = detail.target;
     final targetText = target == null
         ? ''
@@ -90,9 +94,28 @@ class ExerciseLogCard extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 8),
-                      Text(superset == null ? name : '${superset!.labelOf(index)} · $name',
-                          style: theme.textTheme.titleMedium),
+                      // Con ficha, el nombre abre la técnica.
+                      InkWell(
+                        key: Key('log.technique.${detail.exercise.builtinKey ?? detail.exercise.id}'),
+                        borderRadius: BorderRadius.circular(8),
+                        onTap: hasTechnique ? openTechnique : null,
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 8, bottom: 2),
+                          child: Row(
+                            children: [
+                              Flexible(
+                                child: Text(superset == null ? name : '${superset!.labelOf(index)} · $name',
+                                    style: theme.textTheme.titleMedium),
+                              ),
+                              if (hasTechnique) ...[
+                                const SizedBox(width: 6),
+                                Icon(Icons.info_outline,
+                                    size: 18, color: theme.colorScheme.primary, semanticLabel: l.techniqueSee),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
                       Text(
                         targetText.isEmpty ? l.measure(measure) : l.workoutTarget(targetText),
                         style: theme.textTheme.bodySmall,
@@ -120,6 +143,8 @@ class ExerciseLogCard extends ConsumerWidget {
                 PopupMenuButton<String>(
                   onSelected: (a) async {
                     switch (a) {
+                      case 'technique':
+                        openTechnique();
                       case 'up':
                         await repo.moveExercise(detail.entry.sessionId, detail.id, -1);
                       case 'down':
@@ -139,6 +164,7 @@ class ExerciseLogCard extends ConsumerWidget {
                     }
                   },
                   itemBuilder: (_) => [
+                    if (hasTechnique) PopupMenuItem(value: 'technique', child: Text(l.techniqueSee)),
                     if (!isFirst) PopupMenuItem(value: 'up', child: Text(l.workoutMoveUp)),
                     if (!isLast) PopupMenuItem(value: 'down', child: Text(l.workoutMoveDown)),
                     if (linkedNext)

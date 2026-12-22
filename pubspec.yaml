@@ -80,6 +80,7 @@ flutter:
     - assets/seed/
     - assets/sounds/
     - assets/nutrition/
+    - assets/technique/
     - assets/images/icon_256.png
     - assets/images/icon_512.png
 

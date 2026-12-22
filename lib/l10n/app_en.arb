@@ -1920,5 +1920,15 @@
   "goalConsistencyTarget": "{days, plural, =1{1 day} other{{days} days}} a week, {weeks, plural, =1{1 week} other{{weeks} weeks in a row}}",
   "@goalConsistencyTarget": {"placeholders": {"days": {"type": "int"}, "weeks": {"type": "int"}}},
   "goalConsistencyNow": "Weeks: {done} of {weeks} · This week: {days} of {target}",
-  "@goalConsistencyNow": {"placeholders": {"done": {"type": "int"}, "weeks": {"type": "int"}, "days": {"type": "int"}, "target": {"type": "int"}}}
+  "@goalConsistencyNow": {"placeholders": {"done": {"type": "int"}, "weeks": {"type": "int"}, "days": {"type": "int"}, "target": {"type": "int"}}},
+  "techniqueTitle": "Technique",
+  "techniqueSee": "See technique",
+  "techniqueMain": "Works: {muscles}",
+  "@techniqueMain": {"placeholders": {"muscles": {"type": "String"}}},
+  "techniqueAlso": "Also: {muscles}",
+  "@techniqueAlso": {"placeholders": {"muscles": {"type": "String"}}},
+  "techniqueSteps": "How to do it",
+  "techniqueErrors": "Common mistakes",
+  "techniqueTip": "Safety tip",
+  "techniqueNote": "This is a general guide and does not replace a trainer. If you feel pain, stop and talk to a professional."
 }

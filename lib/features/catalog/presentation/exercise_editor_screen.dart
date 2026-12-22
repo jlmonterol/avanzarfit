@@ -2,11 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router.dart';
 import '../../../core/labels.dart';
 import '../../../data/db/database.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../data/seed/catalog_seed.dart';
 import '../data/catalog_repository.dart';
+import '../data/technique_repository.dart';
 
 /// Crear o editar un ejercicio propio. Los del catálogo base solo se pueden
 /// ver y archivar.
@@ -161,6 +163,15 @@ class _ExerciseEditorScreenState extends ConsumerState<ExerciseEditorScreen> {
                     padding: const EdgeInsets.all(16),
                     children: [
                       if (_readOnly) ...[
+                        if (ref.watch(techniqueProvider).has(_loaded?.exercise.builtinKey)) ...[
+                          FilledButton.tonalIcon(
+                            key: const Key('exercise.technique'),
+                            onPressed: () => context.push(Routes.technique(_loaded!.exercise.builtinKey!)),
+                            icon: const Icon(Icons.menu_book_outlined),
+                            label: Text(l.techniqueSee),
+                          ),
+                          const SizedBox(height: 8),
+                        ],
                         Card(
                           child: Padding(
                             padding: const EdgeInsets.all(12),

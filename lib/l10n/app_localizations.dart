@@ -6784,6 +6784,54 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Semanas: {done} de {weeks} · Esta semana: {days} de {target}'**
   String goalConsistencyNow(int done, int weeks, int days, int target);
+
+  /// No description provided for @techniqueTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Técnica'**
+  String get techniqueTitle;
+
+  /// No description provided for @techniqueSee.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver técnica'**
+  String get techniqueSee;
+
+  /// No description provided for @techniqueMain.
+  ///
+  /// In es, this message translates to:
+  /// **'Trabaja: {muscles}'**
+  String techniqueMain(String muscles);
+
+  /// No description provided for @techniqueAlso.
+  ///
+  /// In es, this message translates to:
+  /// **'También: {muscles}'**
+  String techniqueAlso(String muscles);
+
+  /// No description provided for @techniqueSteps.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo se hace'**
+  String get techniqueSteps;
+
+  /// No description provided for @techniqueErrors.
+  ///
+  /// In es, this message translates to:
+  /// **'Errores comunes'**
+  String get techniqueErrors;
+
+  /// No description provided for @techniqueTip.
+  ///
+  /// In es, this message translates to:
+  /// **'Consejo de seguridad'**
+  String get techniqueTip;
+
+  /// No description provided for @techniqueNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Es una guía general y no reemplaza a un entrenador. Si sientes dolor, detente y consulta a un profesional.'**
+  String get techniqueNote;
 }
 
 class _AppLocalizationsDelegate
