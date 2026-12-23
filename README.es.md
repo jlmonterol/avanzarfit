@@ -23,7 +23,7 @@ AvanzarFIT es una app personal para registrar entrenamientos, hecha con Flutter 
 
 ## Manual de uso
 
-[`docs/manual.html`](docs/manual.html) explica todas las funciones con capturas. Está en español. GitHub no lo muestra como página: descarga el archivo y ábrelo en tu navegador.
+El manual explica todas las funciones con capturas: [español](docs/manual.html) e [inglés](docs/manual_en.html). GitHub no lo muestra como página: descarga el archivo y ábrelo en tu navegador.
 
 ## Requisitos
 

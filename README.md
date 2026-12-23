@@ -23,7 +23,7 @@ AvanzarFIT is a personal training log built with Flutter for **Windows, Linux an
 
 ## User manual
 
-[`docs/manual.html`](docs/manual.html) explains every feature with screenshots. It is in Spanish. GitHub does not display it as a page: download the file and open it in your browser.
+The manual explains every feature with screenshots: [English](docs/manual_en.html) and [Spanish](docs/manual.html). GitHub does not display it as a page: download the file and open it in your browser.
 
 ## Requirements
 
