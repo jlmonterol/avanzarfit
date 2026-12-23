@@ -2,6 +2,7 @@ import 'package:avanzarfit/data/db/enums.dart';
 import 'package:avanzarfit/features/progress/domain/progress_math.dart';
 import 'package:avanzarfit/features/timer/domain/timer_config.dart';
 import 'package:avanzarfit/features/timer/presentation/quick_timers.dart';
+import 'package:avanzarfit/features/timer/presentation/timer_colors.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -76,14 +77,15 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
     }
 
-    final dark = Theme.of(tester.element(find.byType(Scaffold).last)).brightness == Brightness.dark;
+    final brightness = Theme.of(tester.element(find.byType(Scaffold).last)).brightness;
+    Color level(RestLevel l) => timerSchemes.first.of(restTone(l), brightness).background;
     expect(find.textContaining('Fatiga'), findsNothing);
     expect(find.byKey(const Key('restq.bar')), findsOneWidget);
-    expect(background(), restLevelColor(RestLevel.high, dark));
+    expect(background(), level(RestLevel.high));
     await advance(30); // 50 %
-    expect(background(), restLevelColor(RestLevel.medium, dark));
+    expect(background(), level(RestLevel.medium));
     await advance(21); // 85 %
-    expect(background(), restLevelColor(RestLevel.recovered, dark));
+    expect(background(), level(RestLevel.recovered));
     await advance(10);
     expect(find.byKey(const Key('restq.repeat')), findsOneWidget);
   });

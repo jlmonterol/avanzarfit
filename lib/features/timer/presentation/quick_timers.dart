@@ -10,6 +10,8 @@ import '../../../core/widgets/rest_picker.dart';
 import '../../../core/widgets/shrink_column.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workout/presentation/workout_format.dart';
+import '../domain/timer_voice.dart';
+import 'timer_colors.dart';
 
 /// Reloj grande con décimas: "1:05.3".
 String _clockTenths(int ms) => '${formatClock(ms ~/ 1000)}.${(ms % 1000) ~/ 100}';
@@ -82,9 +84,12 @@ class _StopwatchScreenState extends ConsumerState<StopwatchScreen> {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final elapsed = _elapsedMs;
+    // El esquema de siempre deja el cronómetro en los colores de la app.
+    final scheme = ref.watch(timerSchemeProvider);
+    final colors = scheme.isClassic ? null : scheme.of(TimerTone.stopwatch, theme.brightness);
 
     final clock = FittedBox(
-      child: Text(_clockTenths(elapsed), key: const Key('sw.clock'), style: _bigClock(theme.colorScheme.onSurface)),
+      child: Text(_clockTenths(elapsed), key: const Key('sw.clock'), style: _bigClock(colors?.text ?? theme.colorScheme.onSurface)),
     );
     final buttons = Wrap(
       alignment: WrapAlignment.center,
@@ -122,17 +127,18 @@ class _StopwatchScreenState extends ConsumerState<StopwatchScreen> {
         for (var i = _laps.length - 1; i >= 0; i--)
           ListTile(
             dense: true,
-            leading: Text(l.swLapN(i + 1), style: theme.textTheme.titleSmall),
+            leading: Text(l.swLapN(i + 1), style: theme.textTheme.titleSmall?.copyWith(color: colors?.text)),
             title: Text(_clockTenths(_laps[i] - (i == 0 ? 0 : _laps[i - 1])),
-                textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
-            trailing: Text(_clockTenths(_laps[i]), style: theme.textTheme.bodyMedium),
+                textAlign: TextAlign.center, style: theme.textTheme.titleMedium?.copyWith(color: colors?.text)),
+            trailing: Text(_clockTenths(_laps[i]), style: theme.textTheme.bodyMedium?.copyWith(color: colors?.text)),
           ),
       ],
     );
 
     return KeepScreenOn(
-      child: Scaffold(
-        appBar: AppBar(title: Text(l.timerStopwatch)),
+      child: ToneTheme(colors: colors, child: Scaffold(
+        backgroundColor: colors?.background,
+        appBar: AppBar(title: Text(l.timerStopwatch), backgroundColor: colors?.background, foregroundColor: colors?.text),
         body: SafeArea(
           child: LayoutBuilder(builder: (context, box) {
             final landscape = box.maxWidth > box.maxHeight && box.maxHeight < 700;
@@ -168,7 +174,7 @@ class _StopwatchScreenState extends ConsumerState<StopwatchScreen> {
             );
           }),
         ),
-      ),
+      )),
     );
   }
 }
@@ -193,18 +199,19 @@ RestLevel restLevel(double progress) => progress >= 0.85
         ? RestLevel.medium
         : RestLevel.high;
 
-Color restLevelColor(RestLevel level, bool dark) => switch (level) {
-      RestLevel.high => dark ? const Color(0xFFB71C1C) : const Color(0xFFEF9A9A),
-      RestLevel.medium => dark ? const Color(0xFFE65100) : const Color(0xFFFFCC80),
-      RestLevel.recovered => dark ? const Color(0xFF1B5E20) : const Color(0xFFA5D6A7),
+TimerTone restTone(RestLevel level) => switch (level) {
+      RestLevel.high => TimerTone.restHigh,
+      RestLevel.medium => TimerTone.restMedium,
+      RestLevel.recovered => TimerTone.restReady,
     };
 
-/// Colores intensos de la barra del descanso: rojo, naranja y verde.
+/// Colores intensos de la barra del descanso en el esquema de siempre: rojo,
+/// naranja y verde.
 const restBarColors = (Color(0xFFE53935), Color(0xFFFB8C00), Color(0xFF43A047));
 
 /// Barra del descanso en tres tramos (hasta el 50 %, hasta el 85 % y el
 /// resto). Lo que ya pasó se ve en color intenso; lo que falta, apagado.
-class RestBar extends StatelessWidget {
+class RestBar extends ConsumerWidget {
   const RestBar({super.key, required this.progress, this.height = 16, this.rounded = true});
   final double progress;
   final double height;
@@ -213,8 +220,35 @@ class RestBar extends StatelessWidget {
   final bool rounded;
 
   @override
-  Widget build(BuildContext context) {
-    final (red, orange, green) = restBarColors;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scheme = ref.watch(timerSchemeProvider);
+    final brightness = Theme.of(context).brightness;
+    if (scheme.highVisibility) {
+      // Un solo color bien marcado sobre el fondo del momento.
+      final c = scheme.of(restTone(restLevel(progress)), brightness);
+      return Container(
+        key: const Key('restq.bar'),
+        height: height,
+        alignment: Alignment.centerLeft,
+        decoration: BoxDecoration(
+          color: Color.alphaBlend(c.text.withValues(alpha: 0.3), c.background),
+          borderRadius: BorderRadius.circular(rounded ? height / 2 : 0),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: FractionallySizedBox(
+          widthFactor: progress.clamp(0.0, 1.0),
+          heightFactor: 1,
+          child: ColoredBox(color: c.accent),
+        ),
+      );
+    }
+    final (red, orange, green) = scheme.isClassic
+        ? restBarColors
+        : (
+            scheme.of(TimerTone.restHigh, brightness).accent,
+            scheme.of(TimerTone.restMedium, brightness).accent,
+            scheme.of(TimerTone.restReady, brightness).accent,
+          );
     const stops = [(0.0, 0.5), (0.5, 0.85), (0.85, 1.0)];
     final colors = [red, orange, green];
     return ClipRRect(
@@ -294,6 +328,8 @@ class _RestCountdownScreenState extends ConsumerState<RestCountdownScreen> {
 
   void _start(int seconds) {
     _ticker?.cancel();
+    _feedback.prepareVoice();
+    _feedback.say(Voice.rest);
     setState(() {
       _durationS = seconds;
       _totalS = seconds;
@@ -312,9 +348,12 @@ class _RestCountdownScreenState extends ConsumerState<RestCountdownScreen> {
       if (r == 0) {
         _done = true;
         _ticker?.cancel();
-        _feedback.play(Cue.finish);
+        _feedback.play(Cue.finish, voice: Voice.restOver);
       } else if (r <= 3) {
-        _feedback.play(Cue.tick);
+        _feedback.play(Cue.tick, voice: countdownVoice(r));
+      } else {
+        final notice = noticeVoice(remainingS: r, totalS: _totalS);
+        if (notice != null) _feedback.say(notice);
       }
       _lastShown = r;
     }
@@ -322,6 +361,7 @@ class _RestCountdownScreenState extends ConsumerState<RestCountdownScreen> {
   }
 
   void _togglePause() => setState(() {
+        _feedback.say(_pausedRemainingMs == null ? Voice.paused : Voice.resumed);
         if (_pausedRemainingMs == null) {
           _pausedRemainingMs = _remainingMs;
         } else {
@@ -357,8 +397,8 @@ class _RestCountdownScreenState extends ConsumerState<RestCountdownScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final dark = cs.brightness == Brightness.dark;
+    final scheme = ref.watch(timerSchemeProvider);
+    ToneColors? colors;
 
     Widget body;
     Color? background;
@@ -409,8 +449,11 @@ class _RestCountdownScreenState extends ConsumerState<RestCountdownScreen> {
       final progress = _totalS == 0 ? 0.0 : (1 - _remainingMs / (_totalS * 1000)).clamp(0.0, 1.0);
       final level = _done ? RestLevel.recovered : restLevel(progress);
       // Toda la pantalla toma el color del nivel de fatiga.
-      background = restLevelColor(level, dark);
-      final onBg = cs.onSurface;
+      colors = paused && scheme.highVisibility
+          ? scheme.paused(theme.colorScheme)
+          : scheme.of(restTone(level), theme.brightness);
+      background = colors.background;
+      final onBg = colors.text;
       final info = <Widget>[
         Text(
           (_done ? l.restqDone : paused ? l.phasePaused : l.phaseRest).toUpperCase(),
@@ -484,11 +527,15 @@ class _RestCountdownScreenState extends ConsumerState<RestCountdownScreen> {
       );
     }
 
-    final scaffold = Scaffold(
+    final scaffold = ToneTheme(colors: scheme.isClassic ? null : colors, child: Scaffold(
       backgroundColor: background,
-      appBar: AppBar(title: Text(l.timerRestQuick), backgroundColor: background),
+      appBar: AppBar(
+        title: Text(l.timerRestQuick),
+        backgroundColor: background,
+        foregroundColor: scheme.isClassic ? null : colors?.text,
+      ),
       body: SafeArea(child: body),
-    );
+    ));
     return _endsAt == null || _done ? scaffold : KeepScreenOn(child: scaffold);
   }
 }

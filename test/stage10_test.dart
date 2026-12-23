@@ -55,6 +55,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byKey(const Key('settings.about')), 200,
         scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.byKey(const Key('settings.about')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('settings.about')));
     await tester.pumpAndSettle();
 

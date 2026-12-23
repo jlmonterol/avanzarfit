@@ -14,6 +14,7 @@ import '../features/routines/presentation/routines_screen.dart';
 import '../features/routines/presentation/split_editor_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/timer/domain/timer_config.dart';
+import '../features/timer/presentation/timer_colors_screen.dart';
 import '../features/timer/presentation/timer_run_screen.dart';
 import '../features/timer/presentation/timer_screen.dart';
 import '../features/timer/presentation/timer_setup_screen.dart';
@@ -29,6 +30,7 @@ import '../features/progress/presentation/body_screen.dart';
 import '../features/progress/presentation/measurements_screen.dart';
 import '../features/routines/presentation/routine_presets_screen.dart';
 import '../features/tools/presentation/bilbo_screens.dart';
+import '../features/tools/presentation/creatine_screen.dart';
 import '../features/tools/presentation/css_screen.dart';
 import '../features/tools/presentation/nutrition_screen.dart';
 import '../features/workout/presentation/session_summary_screen.dart';
@@ -57,6 +59,7 @@ abstract final class Routes {
   static const timerRun = '/temporizador/correr';
   static const stopwatch = '/temporizador/cronometro';
   static const quickRest = '/temporizador/descanso';
+  static const timerColors = '/temporizador/colores';
   static String progressExercise(String id) => '/progreso/ejercicio/$id';
   static const profile = '/perfil';
   static const archived = '/ajustes/archivados';
@@ -64,6 +67,7 @@ abstract final class Routes {
   static const tools = '/herramientas';
   static const toolEnergy = '/herramientas/calorias';
   static const toolOneRm = '/herramientas/1rm';
+  static const toolCreatine = '/herramientas/creatina';
   static const toolCss = '/herramientas/natacion-css';
   static const toolNutrition = '/herramientas/nutricion';
   static const report = '/herramientas/informe';
@@ -133,6 +137,7 @@ GoRouter buildRouter() => GoRouter(
           builder: (_, state) => TimerSetupScreen(args: state.extra! as TimerSetupArgs),
         ),
         GoRoute(path: Routes.stopwatch, builder: (_, _) => const StopwatchScreen()),
+        GoRoute(path: Routes.timerColors, builder: (_, _) => const TimerColorsScreen()),
         GoRoute(path: Routes.quickRest, builder: (_, _) => const RestCountdownScreen()),
         GoRoute(
           path: Routes.timerRun,
@@ -146,6 +151,7 @@ GoRouter buildRouter() => GoRouter(
         GoRoute(path: Routes.tools, builder: (_, _) => const ToolsScreen()),
         GoRoute(path: Routes.toolEnergy, builder: (_, _) => const EnergyScreen()),
         GoRoute(path: Routes.toolOneRm, builder: (_, _) => const OneRmScreen()),
+        GoRoute(path: Routes.toolCreatine, builder: (_, _) => const CreatineScreen()),
         GoRoute(path: Routes.toolCss, builder: (_, _) => const CssScreen()),
         GoRoute(path: Routes.toolNutrition, builder: (_, _) => const NutritionScreen()),
         GoRoute(path: Routes.report, builder: (_, _) => const ReportScreen()),

@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/feedback.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../timer/presentation/quick_timers.dart' show RestBar, RestLevel, restLevel, restLevelColor;
+import '../../timer/domain/timer_voice.dart';
+import '../../timer/presentation/quick_timers.dart' show RestBar, RestLevel, restLevel, restTone;
+import '../../timer/presentation/timer_colors.dart';
 import 'workout_format.dart';
 
 /// Descanso en curso: termina en [endsAt]. Se guarda la hora de fin (no un
@@ -72,13 +74,20 @@ class _RestBannerState extends ConsumerState<RestBanner> {
     final rest = ref.read(restTimerProvider);
     if (rest == null) return;
     final remaining = rest.remainingS;
-    if (remaining != _lastRemaining && remaining >= 1 && remaining <= 3) {
-      ref.read(feedbackProvider).play(Cue.tick);
+    if (remaining != _lastRemaining) {
+      final feedback = ref.read(feedbackProvider);
+      final count = countdownVoice(remaining);
+      if (count != null) {
+        feedback.play(Cue.tick, voice: count);
+      } else {
+        final notice = noticeVoice(remainingS: remaining, totalS: rest.totalS);
+        if (notice != null) feedback.say(notice);
+      }
     }
     _lastRemaining = remaining;
     if (remaining <= 0 && _notifiedFor != rest.endsAt) {
       _notifiedFor = rest.endsAt;
-      ref.read(feedbackProvider).play(Cue.phase);
+      ref.read(feedbackProvider).play(Cue.phase, voice: Voice.restOver);
     }
     // Quitar el aviso unos segundos después de terminar.
     if (rest.remainingS <= -4) ref.read(restTimerProvider.notifier).stop();
@@ -103,12 +112,13 @@ class _RestBannerState extends ConsumerState<RestBanner> {
 
     // El fondo pasa de rojo a naranja (50 %) y a verde (85 %), como en
     // Timer → Descanso.
-    final dark = theme.colorScheme.brightness == Brightness.dark;
     final level = done ? RestLevel.recovered : restLevel(rest.progress);
-    final onColor = dark ? Colors.white : Colors.black87;
-    return Material(
+    final scheme = ref.watch(timerSchemeProvider);
+    final colors = scheme.of(restTone(level), theme.brightness);
+    final onColor = colors.text;
+    return ToneTheme(colors: scheme.isClassic ? null : colors, child: Material(
       key: Key('rest.banner.${level.name}'),
-      color: restLevelColor(level, dark),
+      color: colors.background,
       child: SafeArea(
         top: false,
         child: Column(
@@ -150,7 +160,7 @@ class _RestBannerState extends ConsumerState<RestBanner> {
           ],
         ),
       ),
-    );
+    ));
   }
 }
 

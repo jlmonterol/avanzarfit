@@ -1538,7 +1538,7 @@ abstract class AppLocalizations {
   /// No description provided for @timerInterval.
   ///
   /// In es, this message translates to:
-  /// **'Ventana'**
+  /// **'Trabajo / Ventana'**
   String get timerInterval;
 
   /// No description provided for @timerMinutes.
@@ -6848,13 +6848,13 @@ abstract class AppLocalizations {
   /// No description provided for @timerRepeatHint.
   ///
   /// In es, this message translates to:
-  /// **'Hace de nuevo todo lo de arriba, en orden: preparación, rondas, descansos y partes encadenadas.'**
+  /// **'Repite todo en orden: preparación, rondas, descansos y partes encadenadas.'**
   String get timerRepeatHint;
 
   /// No description provided for @timerRepeatNoRest.
   ///
   /// In es, this message translates to:
-  /// **'Sin descanso final, la siguiente repetición empieza enseguida. Agrégalo arriba si quieres descansar.'**
+  /// **'Sin descanso final, la siguiente repetición empieza enseguida. Agrega uno si quieres descansar.'**
   String get timerRepeatNoRest;
 
   /// No description provided for @timerRepetitions.
@@ -6898,6 +6898,372 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Quedan {time} en total'**
   String timerLeft(String time);
+
+  /// No description provided for @timerColorsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Colores del Timer'**
+  String get timerColorsTitle;
+
+  /// No description provided for @timerColorsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Se aplican a todos los temporizadores, el cronómetro y el descanso, también al que corre durante el entrenamiento.'**
+  String get timerColorsHint;
+
+  /// No description provided for @timerColorsNormal.
+  ///
+  /// In es, this message translates to:
+  /// **'Normales'**
+  String get timerColorsNormal;
+
+  /// No description provided for @timerColorsNormalHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambian con el modo claro u oscuro.'**
+  String get timerColorsNormalHint;
+
+  /// No description provided for @timerColorsHigh.
+  ///
+  /// In es, this message translates to:
+  /// **'Máxima visibilidad'**
+  String get timerColorsHigh;
+
+  /// No description provided for @timerColorsHighHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Contraste muy alto, para verlo de lejos o a pleno sol. Se ven igual en modo claro y oscuro.'**
+  String get timerColorsHighHint;
+
+  /// No description provided for @timerSchemeClassic.
+  ///
+  /// In es, this message translates to:
+  /// **'AvanzarFIT'**
+  String get timerSchemeClassic;
+
+  /// No description provided for @timerSchemeOcean.
+  ///
+  /// In es, this message translates to:
+  /// **'Océano'**
+  String get timerSchemeOcean;
+
+  /// No description provided for @timerSchemeSunset.
+  ///
+  /// In es, this message translates to:
+  /// **'Atardecer'**
+  String get timerSchemeSunset;
+
+  /// No description provided for @timerSchemeForest.
+  ///
+  /// In es, this message translates to:
+  /// **'Bosque'**
+  String get timerSchemeForest;
+
+  /// No description provided for @timerSchemeLavender.
+  ///
+  /// In es, this message translates to:
+  /// **'Lavanda'**
+  String get timerSchemeLavender;
+
+  /// No description provided for @timerSchemeTraffic.
+  ///
+  /// In es, this message translates to:
+  /// **'Semáforo'**
+  String get timerSchemeTraffic;
+
+  /// No description provided for @timerSchemeNeon.
+  ///
+  /// In es, this message translates to:
+  /// **'Neón sobre negro'**
+  String get timerSchemeNeon;
+
+  /// No description provided for @timerSchemeBlackWhite.
+  ///
+  /// In es, this message translates to:
+  /// **'Blanco y negro'**
+  String get timerSchemeBlackWhite;
+
+  /// No description provided for @timerSchemeYellowBlack.
+  ///
+  /// In es, this message translates to:
+  /// **'Amarillo y negro'**
+  String get timerSchemeYellowBlack;
+
+  /// No description provided for @timerSchemeColorBlind.
+  ///
+  /// In es, this message translates to:
+  /// **'Azul y naranja (daltonismo)'**
+  String get timerSchemeColorBlind;
+
+  /// No description provided for @settingsTimers.
+  ///
+  /// In es, this message translates to:
+  /// **'Temporizadores'**
+  String get settingsTimers;
+
+  /// No description provided for @settingsTimerVoice.
+  ///
+  /// In es, this message translates to:
+  /// **'Voz'**
+  String get settingsTimerVoice;
+
+  /// No description provided for @settingsTimerVoiceHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Además de los pitidos, una voz avisa los cambios y la cuenta regresiva en el idioma de la app. Desactivada, solo suenan los pitidos.'**
+  String get settingsTimerVoiceHint;
+
+  /// No description provided for @creatineTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Creatina'**
+  String get creatineTitle;
+
+  /// No description provided for @creatineHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuánta tomar al día según tu peso'**
+  String get creatineHint;
+
+  /// No description provided for @creatineIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Dosis de creatina monohidratada para adultos sanos, según la evidencia científica.'**
+  String get creatineIntro;
+
+  /// No description provided for @creatineWeight.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu peso ({unit})'**
+  String creatineWeight(String unit);
+
+  /// No description provided for @creatineHow.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo empezar'**
+  String get creatineHow;
+
+  /// No description provided for @creatineNoLoading.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin carga'**
+  String get creatineNoLoading;
+
+  /// No description provided for @creatineLoading.
+  ///
+  /// In es, this message translates to:
+  /// **'Con carga'**
+  String get creatineLoading;
+
+  /// No description provided for @creatineNoLoadingHint.
+  ///
+  /// In es, this message translates to:
+  /// **'La misma dosis todos los días. Es lo más sencillo y llega al mismo punto, solo que más despacio.'**
+  String get creatineNoLoadingHint;
+
+  /// No description provided for @creatineLoadingHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Una dosis alta los primeros días para llegar antes. Puede caer pesada al estómago; por eso se reparte en 4 tomas.'**
+  String get creatineLoadingHint;
+
+  /// No description provided for @creatineLarge.
+  ///
+  /// In es, this message translates to:
+  /// **'Soy deportista de mucho peso y entreno intenso'**
+  String get creatineLarge;
+
+  /// No description provided for @creatineLargeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Algunos estudios indican que pueden necesitar de 5 a 10 g al día.'**
+  String get creatineLargeHint;
+
+  /// No description provided for @creatineCautions.
+  ///
+  /// In es, this message translates to:
+  /// **'Marca lo que se aplique a ti'**
+  String get creatineCautions;
+
+  /// No description provided for @creatineMinor.
+  ///
+  /// In es, this message translates to:
+  /// **'Tengo menos de 18 años'**
+  String get creatineMinor;
+
+  /// No description provided for @creatinePregnancy.
+  ///
+  /// In es, this message translates to:
+  /// **'Estoy en embarazo o lactancia'**
+  String get creatinePregnancy;
+
+  /// No description provided for @creatineKidney.
+  ///
+  /// In es, this message translates to:
+  /// **'Tengo una enfermedad de los riñones o tomo medicinas que los afectan'**
+  String get creatineKidney;
+
+  /// No description provided for @creatineAskFirst.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta primero con un profesional de la salud'**
+  String get creatineAskFirst;
+
+  /// No description provided for @creatineMinorWhy.
+  ///
+  /// In es, this message translates to:
+  /// **'En menores hay menos estudios. La ISSN solo la considera para jóvenes que compiten, con supervisión y buena alimentación.'**
+  String get creatineMinorWhy;
+
+  /// No description provided for @creatinePregnancyWhy.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay ensayos clínicos de calidad que confirmen que sea segura en el embarazo.'**
+  String get creatinePregnancyWhy;
+
+  /// No description provided for @creatineKidneyWhy.
+  ///
+  /// In es, this message translates to:
+  /// **'Los estudios de seguridad se hicieron sobre todo en personas sanas. Tu médico debe decidirlo.'**
+  String get creatineKidneyWhy;
+
+  /// No description provided for @creatineWeightError.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un peso entre {min} y {max} {unit}.'**
+  String creatineWeightError(String min, String max, String unit);
+
+  /// No description provided for @creatineEveryDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos los días'**
+  String get creatineEveryDay;
+
+  /// No description provided for @creatineStep1.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero: carga, de 5 a 7 días'**
+  String get creatineStep1;
+
+  /// No description provided for @creatineStep2.
+  ///
+  /// In es, this message translates to:
+  /// **'Después: todos los días'**
+  String get creatineStep2;
+
+  /// No description provided for @creatinePerDay.
+  ///
+  /// In es, this message translates to:
+  /// **'{amount} al día'**
+  String creatinePerDay(String amount);
+
+  /// No description provided for @creatineSplit.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} tomas de {amount}, con las comidas'**
+  String creatineSplit(int count, String amount);
+
+  /// No description provided for @creatineRange.
+  ///
+  /// In es, this message translates to:
+  /// **'Rango respaldado: de {min} a {max} g al día'**
+  String creatineRange(String min, String max);
+
+  /// No description provided for @creatineReadyDaily.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus músculos se llenan de creatina en unas 4 semanas.'**
+  String get creatineReadyDaily;
+
+  /// No description provided for @creatineReadyLoading.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus músculos se llenan de creatina en cerca de una semana.'**
+  String get creatineReadyLoading;
+
+  /// No description provided for @creatineMonth.
+  ///
+  /// In es, this message translates to:
+  /// **'Para 30 días a dosis diaria necesitas {amount}.'**
+  String creatineMonth(String amount);
+
+  /// No description provided for @creatineTips.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que conviene saber'**
+  String get creatineTips;
+
+  /// No description provided for @creatineTipForm.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige monohidrato: es la forma más estudiada y efectiva.'**
+  String get creatineTipForm;
+
+  /// No description provided for @creatineTipTime.
+  ///
+  /// In es, this message translates to:
+  /// **'La hora no importa mucho. Lo importante es tomarla todos los días, también los de descanso.'**
+  String get creatineTipTime;
+
+  /// No description provided for @creatineTipTraining.
+  ///
+  /// In es, this message translates to:
+  /// **'Ayuda sobre todo en esfuerzos cortos e intensos y a ganar fuerza y músculo si entrenas.'**
+  String get creatineTipTraining;
+
+  /// No description provided for @creatineTipWater.
+  ///
+  /// In es, this message translates to:
+  /// **'Con la carga puedes subir de 1 a 3 kg. Es sobre todo agua, no grasa.'**
+  String get creatineTipWater;
+
+  /// No description provided for @creatineTipBlood.
+  ///
+  /// In es, this message translates to:
+  /// **'Puede subir un poco la creatinina en un examen de sangre sin que los riñones estén mal. Avisa a tu médico que la tomas.'**
+  String get creatineTipBlood;
+
+  /// No description provided for @creatineSources.
+  ///
+  /// In es, this message translates to:
+  /// **'En qué se basa'**
+  String get creatineSources;
+
+  /// No description provided for @creatineSource1.
+  ///
+  /// In es, this message translates to:
+  /// **'Dosis de carga y diaria, deportistas grandes, seguridad y menores de edad.'**
+  String get creatineSource1;
+
+  /// No description provided for @creatineSource2.
+  ///
+  /// In es, this message translates to:
+  /// **'Dosis de 0,1 g por kg, carga opcional y aumento de peso.'**
+  String get creatineSource2;
+
+  /// No description provided for @creatineSource3.
+  ///
+  /// In es, this message translates to:
+  /// **'3 g al día durante 28 días llenan el músculo casi igual que 20 g durante 6 días.'**
+  String get creatineSource3;
+
+  /// No description provided for @creatineSource4.
+  ///
+  /// In es, this message translates to:
+  /// **'Hora de la toma, embarazo y personas vegetarianas.'**
+  String get creatineSource4;
+
+  /// No description provided for @creatineSource5.
+  ///
+  /// In es, this message translates to:
+  /// **'Creatinina y función de los riñones: revisión con metaanálisis.'**
+  String get creatineSource5;
+
+  /// No description provided for @creatineDisclaimer.
+  ///
+  /// In es, this message translates to:
+  /// **'Información general; no reemplaza el consejo de un profesional de la salud.'**
+  String get creatineDisclaimer;
 }
 
 class _AppLocalizationsDelegate

@@ -42,7 +42,7 @@ class AppDatabase extends _$AppDatabase {
   /// Subir este número cada vez que cambie el esquema y agregar el paso
   /// correspondiente en [migration].
   @override
-  int get schemaVersion => 19;
+  int get schemaVersion => 21;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -142,6 +142,14 @@ class AppDatabase extends _$AppDatabase {
           if (from < 19) {
             // Metas.
             await m.createTable(userGoals);
+          }
+          if (from < 20) {
+            // Colores de los temporizadores.
+            await m.addColumn(appSettings, appSettings.timerColors);
+          }
+          if (from < 21) {
+            // Voz en los temporizadores.
+            await m.addColumn(appSettings, appSettings.timerVoice);
           }
         },
         beforeOpen: (details) async {

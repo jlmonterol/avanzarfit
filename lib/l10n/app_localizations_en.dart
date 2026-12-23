@@ -755,7 +755,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Every minute do the block and rest the remainder.';
 
   @override
-  String get methodEtotHint => 'Like EMOM, in 30-second windows.';
+  String get methodEtotHint => 'Like EMOM, in 30-second intervals.';
 
   @override
   String get methodAmrapHint => 'As many rounds as possible in a fixed time.';
@@ -809,7 +809,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timerLapRest => 'Rest between laps';
 
   @override
-  String get timerInterval => 'Window';
+  String get timerInterval => 'Interval';
 
   @override
   String get timerMinutes => 'Minutes';
@@ -4115,7 +4115,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timerRepeatHint =>
-      'Does everything above again, in order: preparation, rounds, rests and chained parts.';
+      'Repeats everything in order: preparation, rounds, rests and chained parts.';
 
   @override
   String get timerRepeatNoRest =>
@@ -4156,4 +4156,222 @@ class AppLocalizationsEn extends AppLocalizations {
   String timerLeft(String time) {
     return '$time left in total';
   }
+
+  @override
+  String get timerColorsTitle => 'Timer colors';
+
+  @override
+  String get timerColorsHint =>
+      'They apply to every timer, the stopwatch and the rest, including the one that runs during a workout.';
+
+  @override
+  String get timerColorsNormal => 'Standard';
+
+  @override
+  String get timerColorsNormalHint => 'They follow light or dark mode.';
+
+  @override
+  String get timerColorsHigh => 'High visibility';
+
+  @override
+  String get timerColorsHighHint =>
+      'Very high contrast, to read it from afar or in bright sun. They look the same in light and dark mode.';
+
+  @override
+  String get timerSchemeClassic => 'AvanzarFIT';
+
+  @override
+  String get timerSchemeOcean => 'Ocean';
+
+  @override
+  String get timerSchemeSunset => 'Sunset';
+
+  @override
+  String get timerSchemeForest => 'Forest';
+
+  @override
+  String get timerSchemeLavender => 'Lavender';
+
+  @override
+  String get timerSchemeTraffic => 'Traffic light';
+
+  @override
+  String get timerSchemeNeon => 'Neon on black';
+
+  @override
+  String get timerSchemeBlackWhite => 'Black and white';
+
+  @override
+  String get timerSchemeYellowBlack => 'Yellow and black';
+
+  @override
+  String get timerSchemeColorBlind => 'Blue and orange (color blind)';
+
+  @override
+  String get settingsTimers => 'Timers';
+
+  @override
+  String get settingsTimerVoice => 'Voice';
+
+  @override
+  String get settingsTimerVoiceHint =>
+      'Along with the beeps, a voice calls out changes and the countdown in the app\'s language. When off, you only hear the beeps.';
+
+  @override
+  String get creatineTitle => 'Creatine';
+
+  @override
+  String get creatineHint => 'How much to take per day for your weight';
+
+  @override
+  String get creatineIntro =>
+      'Creatine monohydrate dose for healthy adults, based on scientific evidence.';
+
+  @override
+  String creatineWeight(String unit) {
+    return 'Your weight ($unit)';
+  }
+
+  @override
+  String get creatineHow => 'How to start';
+
+  @override
+  String get creatineNoLoading => 'No loading';
+
+  @override
+  String get creatineLoading => 'Loading';
+
+  @override
+  String get creatineNoLoadingHint =>
+      'The same dose every day. It\'s the simplest way and gets you to the same point, just more slowly.';
+
+  @override
+  String get creatineLoadingHint =>
+      'A high dose for the first few days to get there sooner. It can upset your stomach, so it\'s split into 4 servings.';
+
+  @override
+  String get creatineLarge => 'I\'m a large athlete and train hard';
+
+  @override
+  String get creatineLargeHint =>
+      'Some studies suggest they may need 5 to 10 g per day.';
+
+  @override
+  String get creatineCautions => 'Check what applies to you';
+
+  @override
+  String get creatineMinor => 'I\'m under 18';
+
+  @override
+  String get creatinePregnancy => 'I\'m pregnant or breastfeeding';
+
+  @override
+  String get creatineKidney =>
+      'I have kidney disease or take medicine that affects the kidneys';
+
+  @override
+  String get creatineAskFirst => 'Talk to a health professional first';
+
+  @override
+  String get creatineMinorWhy =>
+      'There are fewer studies in minors. The ISSN only considers it for young athletes who compete, with supervision and a good diet.';
+
+  @override
+  String get creatinePregnancyWhy =>
+      'There are no good-quality clinical trials confirming it\'s safe during pregnancy.';
+
+  @override
+  String get creatineKidneyWhy =>
+      'Most safety studies were done in healthy people. Your doctor should decide.';
+
+  @override
+  String creatineWeightError(String min, String max, String unit) {
+    return 'Enter a weight between $min and $max $unit.';
+  }
+
+  @override
+  String get creatineEveryDay => 'Every day';
+
+  @override
+  String get creatineStep1 => 'First: loading, 5 to 7 days';
+
+  @override
+  String get creatineStep2 => 'Then: every day';
+
+  @override
+  String creatinePerDay(String amount) {
+    return '$amount per day';
+  }
+
+  @override
+  String creatineSplit(int count, String amount) {
+    return '$count servings of $amount, with meals';
+  }
+
+  @override
+  String creatineRange(String min, String max) {
+    return 'Supported range: $min to $max g per day';
+  }
+
+  @override
+  String get creatineReadyDaily =>
+      'Your muscles fill up with creatine in about 4 weeks.';
+
+  @override
+  String get creatineReadyLoading =>
+      'Your muscles fill up with creatine in about a week.';
+
+  @override
+  String creatineMonth(String amount) {
+    return 'For 30 days at the daily dose you need $amount.';
+  }
+
+  @override
+  String get creatineTips => 'Good to know';
+
+  @override
+  String get creatineTipForm =>
+      'Choose monohydrate: it\'s the most studied and effective form.';
+
+  @override
+  String get creatineTipTime =>
+      'Timing doesn\'t matter much. What matters is taking it every day, rest days included.';
+
+  @override
+  String get creatineTipTraining =>
+      'It mainly helps with short, intense efforts, and with gaining strength and muscle if you train.';
+
+  @override
+  String get creatineTipWater =>
+      'With loading you may gain 1 to 3 kg (2 to 7 lb). It\'s mostly water, not fat.';
+
+  @override
+  String get creatineTipBlood =>
+      'It can slightly raise creatinine in a blood test without anything being wrong with your kidneys. Tell your doctor you take it.';
+
+  @override
+  String get creatineSources => 'What this is based on';
+
+  @override
+  String get creatineSource1 =>
+      'Loading and daily doses, large athletes, safety and minors.';
+
+  @override
+  String get creatineSource2 =>
+      '0.1 g per kg dose, optional loading and weight gain.';
+
+  @override
+  String get creatineSource3 =>
+      '3 g per day for 28 days fills the muscle about as much as 20 g for 6 days.';
+
+  @override
+  String get creatineSource4 => 'Timing, pregnancy and vegetarians.';
+
+  @override
+  String get creatineSource5 =>
+      'Creatinine and kidney function: systematic review and meta-analysis.';
+
+  @override
+  String get creatineDisclaimer =>
+      'General information; it doesn\'t replace advice from a health professional.';
 }

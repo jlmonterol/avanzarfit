@@ -67,6 +67,8 @@ void main() {
 
     await tester.tap(find.text('Ajustes').last);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byKey(const Key('settings.archived')), 200,
+        scrollable: find.byType(Scrollable).first);
     await tapKey(tester, 'settings.archived');
     expect(find.text('Torso viejo'), findsOneWidget);
     expect(find.text('Press de banca con barra'), findsNWidgets(2)); // ejercicio y plan
@@ -88,6 +90,8 @@ void main() {
             ProfilesCompanion.insert(firstName: const Value('Ana'), birthDate: Value(DateTime.utc(1995, 4, 12)))));
     await tester.tap(find.text('Ajustes').last);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byKey(const Key('settings.profile')), 200,
+        scrollable: find.byType(Scrollable).first);
     await tapKey(tester, 'settings.profile');
     expect(find.textContaining('12 abr 1995 · '), findsOneWidget);
 

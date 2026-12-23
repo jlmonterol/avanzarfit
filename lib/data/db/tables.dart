@@ -70,6 +70,12 @@ class AppSettings extends Table {
   /// Mostrar la sugerencia de progresión al entrenar (v16).
   BoolColumn get progressionHints => boolean().withDefault(const Constant(true))();
 
+  /// Esquema de colores de los temporizadores (v20); ver `TimerSchemeId`.
+  TextColumn get timerColors => text().withDefault(const Constant('classic'))();
+
+  /// Voz en los temporizadores, además de los pitidos (v21).
+  BoolColumn get timerVoice => boolean().withDefault(const Constant(true))();
+
   /// Ya se vio la guía de la primera vez (v15).
   BoolColumn get welcomeDone => boolean().withDefault(const Constant(false))();
 

@@ -40,6 +40,8 @@ class ToolsScreen extends StatelessWidget {
                       l.toolEnergyHint, Routes.toolEnergy),
                   _tool(context, 'tools.nutrition', Icons.restaurant_outlined, l.nutriTitle, l.nutriHint,
                       Routes.toolNutrition),
+                  _tool(context, 'tools.creatine', Icons.science_outlined, l.creatineTitle, l.creatineHint,
+                      Routes.toolCreatine),
                   _tool(context, 'tools.oneRm', Icons.fitness_center, l.toolOneRm, l.toolOneRmHint,
                       Routes.toolOneRm),
                   _tool(context, 'tools.report', Icons.summarize_outlined, l.toolReport, l.toolReportHint,

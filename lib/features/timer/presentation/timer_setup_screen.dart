@@ -335,7 +335,21 @@ class _TimerSetupScreenState extends ConsumerState<TimerSetupScreen> {
                   Text(l.methodologyHint(_m), style: theme.textTheme.bodyMedium),
                   const SizedBox(height: 16),
                   for (final f in fields) Padding(padding: const EdgeInsets.only(bottom: 12), child: f),
-                  const SizedBox(height: 8),
+                  if (!_isPart) ...[
+                    const SizedBox(height: 8),
+                    Text(l.timerRepeat, style: theme.textTheme.titleSmall),
+                    Text(
+                      c.repeat > 1 && c.blocks.last.finalRestS == 0
+                          ? l.timerRepeatNoRest
+                          : l.timerRepeatHint,
+                      key: const Key('timer.repeatHint'),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 4),
+                    intField('repeat', l.timerRepeatTimes, c.repeat, (v) => _update(_config.copyWith(repeat: v)), min: 1),
+                    const Divider(height: 32),
+                  ] else
+                    const SizedBox(height: 8),
                   Text(l.timerExercises, style: theme.textTheme.titleSmall),
                   Text(l.timerExercisesHint, style: theme.textTheme.bodySmall),
                   if (routineName(ref, c.routineId) case final name?)
@@ -443,17 +457,6 @@ class _TimerSetupScreenState extends ConsumerState<TimerSetupScreen> {
                         label: Text(l.timerChainAdd),
                       ),
                     ),
-                    const Divider(height: 32),
-                    Text(l.timerRepeat, style: theme.textTheme.titleSmall),
-                    Text(
-                      c.repeat > 1 && c.blocks.last.finalRestS == 0
-                          ? l.timerRepeatNoRest
-                          : l.timerRepeatHint,
-                      key: const Key('timer.repeatHint'),
-                      style: theme.textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: 4),
-                    intField('repeat', l.timerRepeatTimes, c.repeat, (v) => _update(_config.copyWith(repeat: v)), min: 1),
                   ],
                 ],
               ),

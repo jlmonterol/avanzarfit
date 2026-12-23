@@ -20,6 +20,8 @@ import '../../workout/presentation/workout_format.dart';
 import '../data/timer_repository.dart';
 import '../domain/timer_config.dart';
 import '../domain/timer_engine.dart';
+import '../domain/timer_voice.dart';
+import 'timer_colors.dart';
 
 /// Temporizador en marcha, a pantalla completa. El color de fondo cambia
 /// con la fase; suena en los 3 últimos segundos y al cambiar de fase.
@@ -68,6 +70,8 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
   void initState() {
     super.initState();
     _run.start(_startedAt);
+    _feedback.prepareVoice();
+    _feedback.say(_phaseVoice(0));
     _ticker = Timer.periodic(const Duration(milliseconds: 100), (_) => _tick());
   }
 
@@ -78,6 +82,15 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
   }
 
   TimerRun get _active => _restRun ?? _run;
+
+  Voice _phaseVoice(int index) => voiceForPhase(_active.phases, index, _m);
+
+  /// Al llegar a otra parte o repetición. Sin preparación se empieza a
+  /// trabajar de una vez, y si es corta la frase larga taparía el "tres".
+  Voice _blockVoice() {
+    if (_run.phases.first.kind != PhaseKind.prepare || _block.prepareS < 6) return _phaseVoice(0);
+    return _blockIndex == 0 ? Voice.newRepetition : Voice.nextPart;
+  }
 
   void _tick() {
     if (_done) {
@@ -92,7 +105,7 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
         _results.add(_blockResult(now));
         if (_block.finalRestS > 0) {
           _restRun = TimerRun(finalRestPhases(_block))..start(now);
-          _feedback.play(Cue.phase);
+          _feedback.play(Cue.phase, voice: Voice.finalRest);
           _last = _restRun!.snapshot(now);
         } else {
           _nextBlock(now);
@@ -102,11 +115,22 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
       }
     } else {
       if (prev != null && s.index != prev.index) {
-        _feedback.play(Cue.phase);
+        _feedback.play(Cue.phase, voice: _phaseVoice(s.index));
       } else {
         final r = s.remainingS;
-        if (prev != null && r != null && r != prev.remainingS && r >= 1 && r <= 3) {
-          _feedback.play(Cue.tick);
+        if (prev != null && r != null && r != prev.remainingS) {
+          final count = countdownVoice(r);
+          if (count != null) {
+            _feedback.play(Cue.tick, voice: count);
+          } else if (s.phase.kind != PhaseKind.prepare) {
+            // La mitad solo en los trabajos de un tirón (AMRAP y con límite).
+            final notice = noticeVoice(
+              remainingS: r,
+              totalS: s.phase.durationS!,
+              halfway: s.phase.kind == PhaseKind.work && _run.phases.where((p) => p.kind == PhaseKind.work).length == 1,
+            );
+            if (notice != null) _feedback.say(notice);
+          }
         }
       }
       _last = s;
@@ -126,13 +150,13 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
     _chipperDone = 0;
     _run = TimerRun(buildPhases(_block))..start(now);
     _last = _run.snapshot(now);
-    _feedback.play(Cue.phase);
+    _feedback.play(Cue.phase, voice: _blockVoice());
   }
 
   void _finishAll() {
     _done = true;
     _restRun = null;
-    _feedback.play(Cue.finish);
+    _feedback.play(Cue.finish, voice: Voice.finished);
   }
 
   TimerBlockResult _blockResult(DateTime now) => TimerBlockResult(
@@ -146,7 +170,9 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
   void _togglePause() {
     if (_done) return;
     final now = _now();
-    _active.isPaused ? _active.resume(now) : _active.pause(now);
+    final paused = _active.isPaused;
+    paused ? _active.resume(now) : _active.pause(now);
+    _feedback.say(paused ? Voice.resumed : Voice.paused);
     _tick();
   }
 
@@ -209,7 +235,7 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
     if (n == 0 || _chipperDone >= n) {
       _run.finish(_now());
     } else {
-      _feedback.play(Cue.phase);
+      _feedback.play(Cue.phase, voice: Voice.nextExercise);
     }
     _tick();
   }
@@ -230,30 +256,9 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
     if (mounted) context.pushReplacement(Routes.session(id));
   }
 
-  Color _background(ColorScheme cs, TimerSnapshot s) {
-    final dark = cs.brightness == Brightness.dark;
-    if (_done) return cs.surfaceContainerHighest;
-    if (s.paused) return cs.surfaceContainerHigh;
-    return switch (s.phase.kind) {
-      PhaseKind.prepare => dark ? const Color(0xFF5C4A00) : const Color(0xFFFFE082),
-      PhaseKind.work => dark ? const Color(0xFF1B5E20) : const Color(0xFFA5D6A7),
-      PhaseKind.rest => dark ? const Color(0xFF0D47A1) : const Color(0xFF90CAF9),
-      PhaseKind.cycleRest => dark ? const Color(0xFF311B92) : const Color(0xFFB39DDB),
-      PhaseKind.finalRest => dark ? const Color(0xFF004D40) : const Color(0xFF80CBC4),
-    };
-  }
-
-  /// Color del círculo: el de la fase, más marcado.
-  Color _accent(ColorScheme cs, PhaseKind kind) {
-    final dark = cs.brightness == Brightness.dark;
-    return switch (kind) {
-      PhaseKind.prepare => dark ? const Color(0xFFFFD54F) : const Color(0xFF8D6300),
-      PhaseKind.work => dark ? const Color(0xFF7EE08A) : const Color(0xFF1B5E20),
-      PhaseKind.rest => dark ? const Color(0xFF90CAF9) : const Color(0xFF0D47A1),
-      PhaseKind.cycleRest => dark ? const Color(0xFFCBB8F5) : const Color(0xFF4527A0),
-      PhaseKind.finalRest => dark ? const Color(0xFF6FE0D0) : const Color(0xFF004D40),
-    };
-  }
+  /// Fondo, texto y círculo según la fase y el esquema elegido.
+  ToneColors _colors(ColorScheme cs, TimerScheme scheme, TimerSnapshot s) =>
+      s.paused ? scheme.paused(cs) : scheme.of(toneOf(s.phase.kind), cs.brightness);
 
   String _phaseLabel(AppLocalizations l, TimerSnapshot s) {
     if (s.paused) return l.phasePaused;
@@ -345,7 +350,9 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
     ref.watch(catalogNamesProvider);
     final s = _last ?? _active.snapshot(_now());
     final p = s.phase;
-    final onBg = cs.onSurface;
+    final scheme = ref.watch(timerSchemeProvider);
+    final colors = _colors(cs, scheme, s);
+    final onBg = colors.text;
     // Fases abiertas (AFAP, Chipper) cuentan hacia arriba; las demás, hacia abajo.
     final big = p.isOpen ? s.elapsedInPhaseS : s.remainingS ?? 0;
     final chipper = _m == TimerMethodology.chipper;
@@ -402,7 +409,7 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
         time: formatClock(big),
         paused: s.paused,
         color: onBg,
-        accent: s.paused ? onBg.withValues(alpha: 0.5) : _accent(cs, p.kind),
+        accent: colors.accent,
         onTap: _togglePause,
       );
       final info = <Widget>[
@@ -576,8 +583,11 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
           if (!didPop) await _stop();
         },
         child: Scaffold(
-          backgroundColor: _background(cs, s),
-          body: SafeArea(child: Center(child: body)),
+          backgroundColor: _done ? cs.surfaceContainerHighest : colors.background,
+          body: ToneTheme(
+            colors: _done || scheme.isClassic ? null : colors,
+            child: SafeArea(child: Center(child: body)),
+          ),
         ),
       ),
     );

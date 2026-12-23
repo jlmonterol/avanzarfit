@@ -182,6 +182,33 @@ class $AppSettingsTable extends AppSettings
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _timerColorsMeta = const VerificationMeta(
+    'timerColors',
+  );
+  @override
+  late final GeneratedColumn<String> timerColors = GeneratedColumn<String>(
+    'timer_colors',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('classic'),
+  );
+  static const VerificationMeta _timerVoiceMeta = const VerificationMeta(
+    'timerVoice',
+  );
+  @override
+  late final GeneratedColumn<bool> timerVoice = GeneratedColumn<bool>(
+    'timer_voice',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("timer_voice" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
   static const VerificationMeta _welcomeDoneMeta = const VerificationMeta(
     'welcomeDone',
   );
@@ -214,6 +241,8 @@ class $AppSettingsTable extends AppSettings
     poolLength,
     rirEnabled,
     progressionHints,
+    timerColors,
+    timerVoice,
     welcomeDone,
   ];
   @override
@@ -309,6 +338,21 @@ class $AppSettingsTable extends AppSettings
         ),
       );
     }
+    if (data.containsKey('timer_colors')) {
+      context.handle(
+        _timerColorsMeta,
+        timerColors.isAcceptableOrUnknown(
+          data['timer_colors']!,
+          _timerColorsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('timer_voice')) {
+      context.handle(
+        _timerVoiceMeta,
+        timerVoice.isAcceptableOrUnknown(data['timer_voice']!, _timerVoiceMeta),
+      );
+    }
     if (data.containsKey('welcome_done')) {
       context.handle(
         _welcomeDoneMeta,
@@ -395,6 +439,14 @@ class $AppSettingsTable extends AppSettings
         DriftSqlType.bool,
         data['${effectivePrefix}progression_hints'],
       )!,
+      timerColors: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}timer_colors'],
+      )!,
+      timerVoice: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}timer_voice'],
+      )!,
       welcomeDone: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}welcome_done'],
@@ -455,6 +507,12 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
   /// Mostrar la sugerencia de progresión al entrenar (v16).
   final bool progressionHints;
 
+  /// Esquema de colores de los temporizadores (v20); ver `TimerSchemeId`.
+  final String timerColors;
+
+  /// Voz en los temporizadores, además de los pitidos (v21).
+  final bool timerVoice;
+
   /// Ya se vio la guía de la primera vez (v15).
   final bool welcomeDone;
   const AppSetting({
@@ -473,6 +531,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     required this.poolLength,
     required this.rirEnabled,
     required this.progressionHints,
+    required this.timerColors,
+    required this.timerVoice,
     required this.welcomeDone,
   });
   @override
@@ -517,6 +577,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     map['pool_length'] = Variable<int>(poolLength);
     map['rir_enabled'] = Variable<bool>(rirEnabled);
     map['progression_hints'] = Variable<bool>(progressionHints);
+    map['timer_colors'] = Variable<String>(timerColors);
+    map['timer_voice'] = Variable<bool>(timerVoice);
     map['welcome_done'] = Variable<bool>(welcomeDone);
     return map;
   }
@@ -546,6 +608,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       poolLength: Value(poolLength),
       rirEnabled: Value(rirEnabled),
       progressionHints: Value(progressionHints),
+      timerColors: Value(timerColors),
+      timerVoice: Value(timerVoice),
       welcomeDone: Value(welcomeDone),
     );
   }
@@ -581,6 +645,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       poolLength: serializer.fromJson<int>(json['poolLength']),
       rirEnabled: serializer.fromJson<bool>(json['rirEnabled']),
       progressionHints: serializer.fromJson<bool>(json['progressionHints']),
+      timerColors: serializer.fromJson<String>(json['timerColors']),
+      timerVoice: serializer.fromJson<bool>(json['timerVoice']),
       welcomeDone: serializer.fromJson<bool>(json['welcomeDone']),
     );
   }
@@ -611,6 +677,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       'poolLength': serializer.toJson<int>(poolLength),
       'rirEnabled': serializer.toJson<bool>(rirEnabled),
       'progressionHints': serializer.toJson<bool>(progressionHints),
+      'timerColors': serializer.toJson<String>(timerColors),
+      'timerVoice': serializer.toJson<bool>(timerVoice),
       'welcomeDone': serializer.toJson<bool>(welcomeDone),
     };
   }
@@ -631,6 +699,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     int? poolLength,
     bool? rirEnabled,
     bool? progressionHints,
+    String? timerColors,
+    bool? timerVoice,
     bool? welcomeDone,
   }) => AppSetting(
     id: id ?? this.id,
@@ -652,6 +722,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     poolLength: poolLength ?? this.poolLength,
     rirEnabled: rirEnabled ?? this.rirEnabled,
     progressionHints: progressionHints ?? this.progressionHints,
+    timerColors: timerColors ?? this.timerColors,
+    timerVoice: timerVoice ?? this.timerVoice,
     welcomeDone: welcomeDone ?? this.welcomeDone,
   );
   AppSetting copyWithCompanion(AppSettingsCompanion data) {
@@ -693,6 +765,12 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       progressionHints: data.progressionHints.present
           ? data.progressionHints.value
           : this.progressionHints,
+      timerColors: data.timerColors.present
+          ? data.timerColors.value
+          : this.timerColors,
+      timerVoice: data.timerVoice.present
+          ? data.timerVoice.value
+          : this.timerVoice,
       welcomeDone: data.welcomeDone.present
           ? data.welcomeDone.value
           : this.welcomeDone,
@@ -717,6 +795,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           ..write('poolLength: $poolLength, ')
           ..write('rirEnabled: $rirEnabled, ')
           ..write('progressionHints: $progressionHints, ')
+          ..write('timerColors: $timerColors, ')
+          ..write('timerVoice: $timerVoice, ')
           ..write('welcomeDone: $welcomeDone')
           ..write(')'))
         .toString();
@@ -739,6 +819,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     poolLength,
     rirEnabled,
     progressionHints,
+    timerColors,
+    timerVoice,
     welcomeDone,
   );
   @override
@@ -760,6 +842,8 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           other.poolLength == this.poolLength &&
           other.rirEnabled == this.rirEnabled &&
           other.progressionHints == this.progressionHints &&
+          other.timerColors == this.timerColors &&
+          other.timerVoice == this.timerVoice &&
           other.welcomeDone == this.welcomeDone);
 }
 
@@ -779,6 +863,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
   final Value<int> poolLength;
   final Value<bool> rirEnabled;
   final Value<bool> progressionHints;
+  final Value<String> timerColors;
+  final Value<bool> timerVoice;
   final Value<bool> welcomeDone;
   const AppSettingsCompanion({
     this.id = const Value.absent(),
@@ -796,6 +882,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.poolLength = const Value.absent(),
     this.rirEnabled = const Value.absent(),
     this.progressionHints = const Value.absent(),
+    this.timerColors = const Value.absent(),
+    this.timerVoice = const Value.absent(),
     this.welcomeDone = const Value.absent(),
   });
   AppSettingsCompanion.insert({
@@ -814,6 +902,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.poolLength = const Value.absent(),
     this.rirEnabled = const Value.absent(),
     this.progressionHints = const Value.absent(),
+    this.timerColors = const Value.absent(),
+    this.timerVoice = const Value.absent(),
     this.welcomeDone = const Value.absent(),
   });
   static Insertable<AppSetting> custom({
@@ -832,6 +922,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Expression<int>? poolLength,
     Expression<bool>? rirEnabled,
     Expression<bool>? progressionHints,
+    Expression<String>? timerColors,
+    Expression<bool>? timerVoice,
     Expression<bool>? welcomeDone,
   }) {
     return RawValuesInsertable({
@@ -850,6 +942,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
       if (poolLength != null) 'pool_length': poolLength,
       if (rirEnabled != null) 'rir_enabled': rirEnabled,
       if (progressionHints != null) 'progression_hints': progressionHints,
+      if (timerColors != null) 'timer_colors': timerColors,
+      if (timerVoice != null) 'timer_voice': timerVoice,
       if (welcomeDone != null) 'welcome_done': welcomeDone,
     });
   }
@@ -870,6 +964,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Value<int>? poolLength,
     Value<bool>? rirEnabled,
     Value<bool>? progressionHints,
+    Value<String>? timerColors,
+    Value<bool>? timerVoice,
     Value<bool>? welcomeDone,
   }) {
     return AppSettingsCompanion(
@@ -888,6 +984,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
       poolLength: poolLength ?? this.poolLength,
       rirEnabled: rirEnabled ?? this.rirEnabled,
       progressionHints: progressionHints ?? this.progressionHints,
+      timerColors: timerColors ?? this.timerColors,
+      timerVoice: timerVoice ?? this.timerVoice,
       welcomeDone: welcomeDone ?? this.welcomeDone,
     );
   }
@@ -948,6 +1046,12 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     if (progressionHints.present) {
       map['progression_hints'] = Variable<bool>(progressionHints.value);
     }
+    if (timerColors.present) {
+      map['timer_colors'] = Variable<String>(timerColors.value);
+    }
+    if (timerVoice.present) {
+      map['timer_voice'] = Variable<bool>(timerVoice.value);
+    }
     if (welcomeDone.present) {
       map['welcome_done'] = Variable<bool>(welcomeDone.value);
     }
@@ -972,6 +1076,8 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
           ..write('poolLength: $poolLength, ')
           ..write('rirEnabled: $rirEnabled, ')
           ..write('progressionHints: $progressionHints, ')
+          ..write('timerColors: $timerColors, ')
+          ..write('timerVoice: $timerVoice, ')
           ..write('welcomeDone: $welcomeDone')
           ..write(')'))
         .toString();
@@ -12854,6 +12960,8 @@ typedef $$AppSettingsTableCreateCompanionBuilder =
       Value<int> poolLength,
       Value<bool> rirEnabled,
       Value<bool> progressionHints,
+      Value<String> timerColors,
+      Value<bool> timerVoice,
       Value<bool> welcomeDone,
     });
 typedef $$AppSettingsTableUpdateCompanionBuilder =
@@ -12873,6 +12981,8 @@ typedef $$AppSettingsTableUpdateCompanionBuilder =
       Value<int> poolLength,
       Value<bool> rirEnabled,
       Value<bool> progressionHints,
+      Value<String> timerColors,
+      Value<bool> timerVoice,
       Value<bool> welcomeDone,
     });
 
@@ -12961,6 +13071,16 @@ class $$AppSettingsTableFilterComposer
 
   ColumnFilters<bool> get progressionHints => $composableBuilder(
     column: $table.progressionHints,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get timerColors => $composableBuilder(
+    column: $table.timerColors,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get timerVoice => $composableBuilder(
+    column: $table.timerVoice,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -13054,6 +13174,16 @@ class $$AppSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get timerColors => $composableBuilder(
+    column: $table.timerColors,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get timerVoice => $composableBuilder(
+    column: $table.timerVoice,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get welcomeDone => $composableBuilder(
     column: $table.welcomeDone,
     builder: (column) => ColumnOrderings(column),
@@ -13138,6 +13268,16 @@ class $$AppSettingsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get timerColors => $composableBuilder(
+    column: $table.timerColors,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get timerVoice => $composableBuilder(
+    column: $table.timerVoice,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<bool> get welcomeDone => $composableBuilder(
     column: $table.welcomeDone,
     builder: (column) => column,
@@ -13190,6 +13330,8 @@ class $$AppSettingsTableTableManager
                 Value<int> poolLength = const Value.absent(),
                 Value<bool> rirEnabled = const Value.absent(),
                 Value<bool> progressionHints = const Value.absent(),
+                Value<String> timerColors = const Value.absent(),
+                Value<bool> timerVoice = const Value.absent(),
                 Value<bool> welcomeDone = const Value.absent(),
               }) => AppSettingsCompanion(
                 id: id,
@@ -13207,6 +13349,8 @@ class $$AppSettingsTableTableManager
                 poolLength: poolLength,
                 rirEnabled: rirEnabled,
                 progressionHints: progressionHints,
+                timerColors: timerColors,
+                timerVoice: timerVoice,
                 welcomeDone: welcomeDone,
               ),
           createCompanionCallback:
@@ -13226,6 +13370,8 @@ class $$AppSettingsTableTableManager
                 Value<int> poolLength = const Value.absent(),
                 Value<bool> rirEnabled = const Value.absent(),
                 Value<bool> progressionHints = const Value.absent(),
+                Value<String> timerColors = const Value.absent(),
+                Value<bool> timerVoice = const Value.absent(),
                 Value<bool> welcomeDone = const Value.absent(),
               }) => AppSettingsCompanion.insert(
                 id: id,
@@ -13243,6 +13389,8 @@ class $$AppSettingsTableTableManager
                 poolLength: poolLength,
                 rirEnabled: rirEnabled,
                 progressionHints: progressionHints,
+                timerColors: timerColors,
+                timerVoice: timerVoice,
                 welcomeDone: welcomeDone,
               ),
           withReferenceMapper: (p0) => p0

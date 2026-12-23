@@ -138,6 +138,10 @@ void main() {
     expect(await db.select(db.bodyMeasurements).get(), isEmpty);
     // v19: metas.
     expect(await db.select(db.userGoals).get(), isEmpty);
-    expect(version.data.values.single, 19);
+    // v20: colores de los temporizadores.
+    expect(settings.timerColors, 'classic');
+    // v21: voz en los temporizadores.
+    expect(settings.timerVoice, isTrue);
+    expect(version.data.values.single, 21);
   });
 }

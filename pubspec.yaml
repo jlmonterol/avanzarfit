@@ -79,6 +79,8 @@ flutter:
   assets:
     - assets/seed/
     - assets/sounds/
+    - assets/voice/es/
+    - assets/voice/en/
     - assets/nutrition/
     - assets/technique/
     - assets/images/icon_256.png

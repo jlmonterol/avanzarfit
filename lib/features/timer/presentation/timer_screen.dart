@@ -154,7 +154,17 @@ class TimerScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.timerTitle)),
+      appBar: AppBar(
+        title: Text(l.timerTitle),
+        actions: [
+          IconButton(
+            key: const Key('timer.colors'),
+            tooltip: l.timerColorsTitle,
+            icon: const Icon(Icons.palette_outlined),
+            onPressed: () => context.push(Routes.timerColors),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [

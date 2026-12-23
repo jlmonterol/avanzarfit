@@ -813,7 +813,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get timerLapRest => 'Descanso entre vueltas';
 
   @override
-  String get timerInterval => 'Ventana';
+  String get timerInterval => 'Trabajo / Ventana';
 
   @override
   String get timerMinutes => 'Minutos';
@@ -4123,11 +4123,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get timerRepeatHint =>
-      'Hace de nuevo todo lo de arriba, en orden: preparación, rondas, descansos y partes encadenadas.';
+      'Repite todo en orden: preparación, rondas, descansos y partes encadenadas.';
 
   @override
   String get timerRepeatNoRest =>
-      'Sin descanso final, la siguiente repetición empieza enseguida. Agrégalo arriba si quieres descansar.';
+      'Sin descanso final, la siguiente repetición empieza enseguida. Agrega uno si quieres descansar.';
 
   @override
   String timerRepetitions(int count) {
@@ -4164,4 +4164,224 @@ class AppLocalizationsEs extends AppLocalizations {
   String timerLeft(String time) {
     return 'Quedan $time en total';
   }
+
+  @override
+  String get timerColorsTitle => 'Colores del Timer';
+
+  @override
+  String get timerColorsHint =>
+      'Se aplican a todos los temporizadores, el cronómetro y el descanso, también al que corre durante el entrenamiento.';
+
+  @override
+  String get timerColorsNormal => 'Normales';
+
+  @override
+  String get timerColorsNormalHint => 'Cambian con el modo claro u oscuro.';
+
+  @override
+  String get timerColorsHigh => 'Máxima visibilidad';
+
+  @override
+  String get timerColorsHighHint =>
+      'Contraste muy alto, para verlo de lejos o a pleno sol. Se ven igual en modo claro y oscuro.';
+
+  @override
+  String get timerSchemeClassic => 'AvanzarFIT';
+
+  @override
+  String get timerSchemeOcean => 'Océano';
+
+  @override
+  String get timerSchemeSunset => 'Atardecer';
+
+  @override
+  String get timerSchemeForest => 'Bosque';
+
+  @override
+  String get timerSchemeLavender => 'Lavanda';
+
+  @override
+  String get timerSchemeTraffic => 'Semáforo';
+
+  @override
+  String get timerSchemeNeon => 'Neón sobre negro';
+
+  @override
+  String get timerSchemeBlackWhite => 'Blanco y negro';
+
+  @override
+  String get timerSchemeYellowBlack => 'Amarillo y negro';
+
+  @override
+  String get timerSchemeColorBlind => 'Azul y naranja (daltonismo)';
+
+  @override
+  String get settingsTimers => 'Temporizadores';
+
+  @override
+  String get settingsTimerVoice => 'Voz';
+
+  @override
+  String get settingsTimerVoiceHint =>
+      'Además de los pitidos, una voz avisa los cambios y la cuenta regresiva en el idioma de la app. Desactivada, solo suenan los pitidos.';
+
+  @override
+  String get creatineTitle => 'Creatina';
+
+  @override
+  String get creatineHint => 'Cuánta tomar al día según tu peso';
+
+  @override
+  String get creatineIntro =>
+      'Dosis de creatina monohidratada para adultos sanos, según la evidencia científica.';
+
+  @override
+  String creatineWeight(String unit) {
+    return 'Tu peso ($unit)';
+  }
+
+  @override
+  String get creatineHow => 'Cómo empezar';
+
+  @override
+  String get creatineNoLoading => 'Sin carga';
+
+  @override
+  String get creatineLoading => 'Con carga';
+
+  @override
+  String get creatineNoLoadingHint =>
+      'La misma dosis todos los días. Es lo más sencillo y llega al mismo punto, solo que más despacio.';
+
+  @override
+  String get creatineLoadingHint =>
+      'Una dosis alta los primeros días para llegar antes. Puede caer pesada al estómago; por eso se reparte en 4 tomas.';
+
+  @override
+  String get creatineLarge => 'Soy deportista de mucho peso y entreno intenso';
+
+  @override
+  String get creatineLargeHint =>
+      'Algunos estudios indican que pueden necesitar de 5 a 10 g al día.';
+
+  @override
+  String get creatineCautions => 'Marca lo que se aplique a ti';
+
+  @override
+  String get creatineMinor => 'Tengo menos de 18 años';
+
+  @override
+  String get creatinePregnancy => 'Estoy en embarazo o lactancia';
+
+  @override
+  String get creatineKidney =>
+      'Tengo una enfermedad de los riñones o tomo medicinas que los afectan';
+
+  @override
+  String get creatineAskFirst =>
+      'Consulta primero con un profesional de la salud';
+
+  @override
+  String get creatineMinorWhy =>
+      'En menores hay menos estudios. La ISSN solo la considera para jóvenes que compiten, con supervisión y buena alimentación.';
+
+  @override
+  String get creatinePregnancyWhy =>
+      'No hay ensayos clínicos de calidad que confirmen que sea segura en el embarazo.';
+
+  @override
+  String get creatineKidneyWhy =>
+      'Los estudios de seguridad se hicieron sobre todo en personas sanas. Tu médico debe decidirlo.';
+
+  @override
+  String creatineWeightError(String min, String max, String unit) {
+    return 'Escribe un peso entre $min y $max $unit.';
+  }
+
+  @override
+  String get creatineEveryDay => 'Todos los días';
+
+  @override
+  String get creatineStep1 => 'Primero: carga, de 5 a 7 días';
+
+  @override
+  String get creatineStep2 => 'Después: todos los días';
+
+  @override
+  String creatinePerDay(String amount) {
+    return '$amount al día';
+  }
+
+  @override
+  String creatineSplit(int count, String amount) {
+    return '$count tomas de $amount, con las comidas';
+  }
+
+  @override
+  String creatineRange(String min, String max) {
+    return 'Rango respaldado: de $min a $max g al día';
+  }
+
+  @override
+  String get creatineReadyDaily =>
+      'Tus músculos se llenan de creatina en unas 4 semanas.';
+
+  @override
+  String get creatineReadyLoading =>
+      'Tus músculos se llenan de creatina en cerca de una semana.';
+
+  @override
+  String creatineMonth(String amount) {
+    return 'Para 30 días a dosis diaria necesitas $amount.';
+  }
+
+  @override
+  String get creatineTips => 'Lo que conviene saber';
+
+  @override
+  String get creatineTipForm =>
+      'Elige monohidrato: es la forma más estudiada y efectiva.';
+
+  @override
+  String get creatineTipTime =>
+      'La hora no importa mucho. Lo importante es tomarla todos los días, también los de descanso.';
+
+  @override
+  String get creatineTipTraining =>
+      'Ayuda sobre todo en esfuerzos cortos e intensos y a ganar fuerza y músculo si entrenas.';
+
+  @override
+  String get creatineTipWater =>
+      'Con la carga puedes subir de 1 a 3 kg. Es sobre todo agua, no grasa.';
+
+  @override
+  String get creatineTipBlood =>
+      'Puede subir un poco la creatinina en un examen de sangre sin que los riñones estén mal. Avisa a tu médico que la tomas.';
+
+  @override
+  String get creatineSources => 'En qué se basa';
+
+  @override
+  String get creatineSource1 =>
+      'Dosis de carga y diaria, deportistas grandes, seguridad y menores de edad.';
+
+  @override
+  String get creatineSource2 =>
+      'Dosis de 0,1 g por kg, carga opcional y aumento de peso.';
+
+  @override
+  String get creatineSource3 =>
+      '3 g al día durante 28 días llenan el músculo casi igual que 20 g durante 6 días.';
+
+  @override
+  String get creatineSource4 =>
+      'Hora de la toma, embarazo y personas vegetarianas.';
+
+  @override
+  String get creatineSource5 =>
+      'Creatinina y función de los riñones: revisión con metaanálisis.';
+
+  @override
+  String get creatineDisclaimer =>
+      'Información general; no reemplaza el consejo de un profesional de la salud.';
 }

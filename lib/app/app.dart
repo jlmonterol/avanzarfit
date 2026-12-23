@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/feedback.dart';
 import '../core/units.dart';
 import '../data/db/database_provider.dart';
 import '../data/db/enums.dart';
@@ -70,7 +71,10 @@ class _AvanzarFitAppState extends ConsumerState<AvanzarFitApp> {
       // Al abrir, el intro cubre toda la pantalla unos segundos.
       builder: (context, child) {
         // Coma decimal en español, punto en inglés.
-        Units.decimalSeparator = Localizations.localeOf(context).languageCode == 'es' ? ',' : '.';
+        final code = Localizations.localeOf(context).languageCode;
+        Units.decimalSeparator = code == 'es' ? ',' : '.';
+        // Voz de los temporizadores, en el idioma de la app.
+        ref.read(feedbackProvider).voiceLanguage = (settings?.timerVoice ?? false) ? code : null;
         return ActiveWorkoutNotification(
           // Tocar la notificación abre el entrenamiento en pantalla completa.
           onOpen: (id) => _router.push(Routes.session(id)),

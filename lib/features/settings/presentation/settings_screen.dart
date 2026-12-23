@@ -9,6 +9,8 @@ import '../../../data/db/database.dart';
 import '../../../data/db/database_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../backup/presentation/file_flows.dart';
+import '../../timer/presentation/timer_colors.dart';
+import '../../timer/presentation/timer_colors_screen.dart';
 
 const _systemLanguage = 'system';
 
@@ -58,6 +60,23 @@ class SettingsScreen extends ConsumerWidget {
             },
             onChanged: (v) =>
                 db.updateSettings(AppSettingsCompanion(themeMode: Value(v))),
+          ),
+          _SectionHeader(l.settingsTimers),
+          SwitchListTile(
+            key: const Key('settings.timerVoice'),
+            secondary: const Icon(Icons.record_voice_over_outlined),
+            title: Text(l.settingsTimerVoice),
+            subtitle: Text(l.settingsTimerVoiceHint),
+            value: settings.timerVoice,
+            onChanged: (v) => db.updateSettings(AppSettingsCompanion(timerVoice: Value(v))),
+          ),
+          ListTile(
+            key: const Key('settings.timerColors'),
+            leading: const Icon(Icons.palette_outlined),
+            title: Text(l.timerColorsTitle),
+            subtitle: Text(timerSchemeName(l, ref.watch(timerSchemeProvider).id)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.timerColors),
           ),
           _SectionHeader(l.settingsUnits),
           _SegmentedTile<WeightUnit>(
