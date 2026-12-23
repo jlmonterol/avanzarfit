@@ -31,7 +31,7 @@ rsync -a --delete \
   "$SRC/" "$DEST/"
 
 cd "$DEST"
-flutter --version | head -1
+flutter --version | sed -n 1p
 flutter pub get
 
 if [ "$MODE" = "release" ]; then
