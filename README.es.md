@@ -4,7 +4,7 @@
 
 Versión actual: **1.1.0** · [Descargas](https://github.com/jlmonterol/avanzarfit/releases)
 
-AvanzarFIT es una app personal para registrar entrenamientos, hecha con Flutter para **Windows, Linux y Android**. Funciona sin internet: todos los datos quedan en el dispositivo, en una base de datos SQLite local.
+AvanzarFIT es una app personal para registrar entrenamientos, hecha con Flutter para **Windows, Linux y Android**. Funciona sin internet: todos los datos quedan en el dispositivo, en una base de datos SQLite local. [Política de privacidad](docs/privacidad.html).
 
 ## Funciones
 

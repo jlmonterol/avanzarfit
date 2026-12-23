@@ -446,6 +446,7 @@
   "aboutVersion": "Version",
   "aboutVersionDate": "Version date",
   "aboutCopy": "Copy",
+  "aboutPrivacy": "Privacy policy",
   "aboutLicenses": "Open source licenses",
   "aboutCopied": "Copied: {text}",
   "@aboutCopied": {

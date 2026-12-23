@@ -4,7 +4,7 @@
 
 Current version: **1.1.0** · [Downloads](https://github.com/jlmonterol/avanzarfit/releases)
 
-AvanzarFIT is a personal training log built with Flutter for **Windows, Linux and Android**. It works fully offline: all data stays on the device in a local SQLite database.
+AvanzarFIT is a personal training log built with Flutter for **Windows, Linux and Android**. It works fully offline: all data stays on the device in a local SQLite database. [Privacy policy](docs/privacidad.html#en).
 
 ## Features
 

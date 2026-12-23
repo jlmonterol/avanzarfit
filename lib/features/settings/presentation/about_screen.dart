@@ -1,7 +1,9 @@
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router.dart';
 import '../../../core/app_info.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -106,6 +108,12 @@ class AboutScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
+                  TextButton.icon(
+                    key: const Key('about.privacy'),
+                    icon: const Icon(Icons.privacy_tip_outlined),
+                    label: Text(l.aboutPrivacy),
+                    onPressed: () => context.push(Routes.privacy),
+                  ),
                   TextButton.icon(
                     key: const Key('about.licenses'),
                     icon: const Icon(Icons.description_outlined),

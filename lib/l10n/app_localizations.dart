@@ -2627,6 +2627,12 @@ abstract class AppLocalizations {
   /// **'Copiar'**
   String get aboutCopy;
 
+  /// No description provided for @aboutPrivacy.
+  ///
+  /// In es, this message translates to:
+  /// **'Política de privacidad'**
+  String get aboutPrivacy;
+
   /// No description provided for @aboutLicenses.
   ///
   /// In es, this message translates to:

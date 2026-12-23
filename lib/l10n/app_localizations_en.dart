@@ -1489,6 +1489,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutCopy => 'Copy';
 
   @override
+  String get aboutPrivacy => 'Privacy policy';
+
+  @override
   String get aboutLicenses => 'Open source licenses';
 
   @override

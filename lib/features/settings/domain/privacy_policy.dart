@@ -1,0 +1,81 @@
+/// Política de privacidad que se muestra en Acerca de, sin necesidad de
+/// internet. Es el mismo texto de `docs/privacidad.html` (lo comprueba una
+/// prueba): si cambia uno, hay que cambiar el otro.
+///
+/// Cada línea es un bloque: `## ` subtítulo, `> ` resumen, `- ` viñeta y el
+/// resto, párrafos. Lo que va entre `**` se muestra en negrita.
+String privacyPolicy(String languageCode) => languageCode == 'en' ? _en : _es;
+
+const _es = r'''
+Vigente desde el 22 de diciembre de 2026
+> **En resumen:** el desarrollador no recibe ni guarda tus datos. AvanzarFIT no pide cuenta ni correo, y no tiene anuncios ni herramientas de seguimiento. Lo que anotas se guarda en tu dispositivo.
+## Quién es el responsable
+AvanzarFIT, para Android, Windows y Linux, es una app de Jose Luis Montero Laguado (Colombia). Para cualquier pregunta sobre privacidad escribe a jlmonterol@outlook.com.
+## Qué datos guarda la app en tu dispositivo
+Solo los que tú escribes o eliges, y todos se usan para mostrarte tus registros, cálculos y progreso:
+- **Perfil:** nombre, fecha de nacimiento, estatura, sexo, objetivo, disciplinas y foto.
+- **Cuerpo:** peso, composición corporal, medidas y fotos de progreso.
+- **Entrenamiento:** rutinas, sesiones, series, notas, metas y temporizadores.
+- **Alimentación:** los platos que guardas.
+- **Ajustes** de la app.
+Lo que marcas en la calculadora de creatina, como embarazo o enfermedad de los riñones, se usa solo para el cálculo y no se guarda.
+## Qué datos recibe el desarrollador
+La app no envía ninguno. La versión de Android ni siquiera tiene permiso para usar internet. Tus datos no se venden ni se comparten con terceros. Si escribes un correo, tu dirección y tu mensaje se usan solo para responderte.
+La tienda donde descargas la app, como Google Play o GitHub, trata sus propios datos según su política y puede mostrar al desarrollador estadísticas de descargas o informes de fallos.
+## Cuándo pueden salir tus datos del dispositivo
+- **Cuando tú los exportas o compartes:** copias de seguridad, informes, archivos de Excel o rutinas. Tú eliges el destino. Estos archivos no están cifrados y la copia de seguridad incluye tus fotos, así que guárdalos en un lugar seguro.
+- **Con la copia de seguridad de Android:** si la tienes activada en tu teléfono, Android puede incluir los datos de AvanzarFIT en tu cuenta de Google o al pasar a un teléfono nuevo. Lo hace el sistema, no la app, y el desarrollador no tiene acceso. Puedes apagarla en los ajustes de tu teléfono.
+## Permisos
+- **Notificaciones:** para avisarte de que tienes un entrenamiento en curso. Es opcional.
+- **Vibración:** para los avisos.
+- **Cámara y fotos:** solo cuando eliges tomar una foto o seleccionar una imagen. La app recibe únicamente esa imagen y guarda una copia sin los datos de ubicación.
+## Seguridad
+En Android, los datos quedan en el espacio privado de la app, al que otras apps no pueden entrar. En Windows y Linux quedan en tu carpeta de usuario, sin cifrado propio: protégelos con la contraseña de tu equipo.
+## Cuánto tiempo se guardan y cómo borrarlos
+Se guardan hasta que tú los borras. Puedes eliminar registros dentro de la app. Para borrarlo todo:
+- **Android:** borra los datos de AvanzarFIT en los ajustes del teléfono o desinstala la app.
+- **Windows:** borra la carpeta %APPDATA%\AvanzarFIT\AvanzarFIT.
+- **Linux:** borra la carpeta ~/.local/share/com.jlavanzarfit.app.
+Los archivos que hayas exportado y las copias de tu cuenta de Google se borran por separado.
+## Menores de edad
+AvanzarFIT no está dirigida a menores de 13 años.
+## Cambios
+Si esta política cambia, la nueva versión se publicará en la página web de la política y en la app, con su fecha.
+''';
+
+const _en = r'''
+Effective December 22, 2026
+> **In short:** the developer does not receive or store your data. AvanzarFIT asks for no account or email, and has no ads or tracking tools. What you log is stored on your device.
+## Who is responsible
+AvanzarFIT, for Android, Windows and Linux, is an app by Jose Luis Montero Laguado (Colombia). For any privacy question, write to jlmonterol@outlook.com.
+## What data the app stores on your device
+Only what you type or choose, all of it used to show you your logs, calculations and progress:
+- **Profile:** name, birth date, height, sex, goal, disciplines and photo.
+- **Body:** weight, body composition, measurements and progress photos.
+- **Training:** routines, sessions, sets, notes, goals and timers.
+- **Food:** the plates you save.
+- **App settings.**
+What you check in the creatine calculator, such as pregnancy or kidney disease, is used only for the calculation and is not stored.
+## What data the developer receives
+The app sends none. The Android version does not even have permission to use the internet. Your data is not sold or shared with third parties. If you send an email, your address and message are used only to reply to you.
+The store where you download the app, such as Google Play or GitHub, handles its own data under its own policy and may show the developer download statistics or crash reports.
+## When your data can leave the device
+- **When you export or share it:** backups, reports, Excel files or routines. You choose where they go. These files are not encrypted and the backup includes your photos, so keep them somewhere safe.
+- **Through Android backup:** if it is turned on in your phone, Android may include AvanzarFIT data in your Google account or when you move to a new phone. The system does this, not the app, and the developer has no access. You can turn it off in your phone settings.
+## Permissions
+- **Notifications:** to show that you have a workout in progress. Optional.
+- **Vibration:** for alerts.
+- **Camera and photos:** only when you choose to take a photo or pick an image. The app receives only that image and stores a copy without location data.
+## Security
+On Android, data stays in the app's private storage, which other apps cannot access. On Windows and Linux it stays in your user folder, with no encryption of its own: protect it with your computer password.
+## How long data is kept and how to delete it
+It is kept until you delete it. You can delete records inside the app. To delete everything:
+- **Android:** clear AvanzarFIT's data in your phone settings or uninstall the app.
+- **Windows:** delete the %APPDATA%\AvanzarFIT\AvanzarFIT folder.
+- **Linux:** delete the ~/.local/share/com.jlavanzarfit.app folder.
+Files you exported and copies in your Google account are deleted separately.
+## Children
+AvanzarFIT is not directed to children under 13.
+## Changes
+If this policy changes, the new version will be posted on the policy web page and in the app, with its date.
+''';

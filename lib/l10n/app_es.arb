@@ -778,6 +778,7 @@
   "aboutVersion": "Versión",
   "aboutVersionDate": "Fecha de versión",
   "aboutCopy": "Copiar",
+  "aboutPrivacy": "Política de privacidad",
   "aboutLicenses": "Licencias de código abierto",
   "aboutCopied": "Copiado: {text}",
   "@aboutCopied": {

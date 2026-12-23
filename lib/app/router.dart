@@ -21,6 +21,7 @@ import '../features/timer/presentation/timer_setup_screen.dart';
 import '../features/workout/presentation/history_screen.dart';
 import '../features/workout/presentation/workout_screen.dart';
 import '../features/settings/presentation/about_screen.dart';
+import '../features/settings/presentation/privacy_screen.dart';
 import '../features/settings/presentation/archived_screen.dart';
 import '../features/timer/presentation/quick_timers.dart';
 import '../features/report/presentation/report_screen.dart';
@@ -64,6 +65,7 @@ abstract final class Routes {
   static const profile = '/perfil';
   static const archived = '/ajustes/archivados';
   static const about = '/ajustes/acerca';
+  static const privacy = '/ajustes/acerca/privacidad';
   static const tools = '/herramientas';
   static const toolEnergy = '/herramientas/calorias';
   static const toolOneRm = '/herramientas/1rm';
@@ -148,6 +150,7 @@ GoRouter buildRouter() => GoRouter(
         GoRoute(path: Routes.guide, builder: (_, _) => const WelcomeScreen(replay: true)),
         GoRoute(path: Routes.archived, builder: (_, _) => const ArchivedScreen()),
         GoRoute(path: Routes.about, builder: (_, _) => const AboutScreen()),
+        GoRoute(path: Routes.privacy, builder: (_, _) => const PrivacyScreen()),
         GoRoute(path: Routes.tools, builder: (_, _) => const ToolsScreen()),
         GoRoute(path: Routes.toolEnergy, builder: (_, _) => const EnergyScreen()),
         GoRoute(path: Routes.toolOneRm, builder: (_, _) => const OneRmScreen()),
