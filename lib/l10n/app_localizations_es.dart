@@ -4384,4 +4384,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get creatineDisclaimer =>
       'Información general; no reemplaza el consejo de un profesional de la salud.';
+
+  @override
+  String get aboutMessageTitle => 'Mensaje del desarrollador';
+
+  @override
+  String get aboutMessage =>
+      'AvanzarFIT nace para quienes amamos el deporte, la disciplina y, seamos honestos, la excusa perfecta para desconectarnos de los pendientes del día. Aquí no hay anuncios molestos ni precios escondidos, y mucho menos te pediré tu correo electrónico (ni yo soporto llenar esos formularios). **Lo único que te va a costar aquí es terminar la última serie.** Ojalá sea una herramienta útil para tu progreso. ¡Excelente día!';
 }

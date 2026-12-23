@@ -12,13 +12,13 @@ AvanzarFIT es una app personal para registrar entrenamientos, hecha con Flutter 
 - Registro de entrenamientos de gimnasio, calistenia, running, ciclismo y natación (series, peso, repeticiones, tiempo sostenido, tramos de distancia y series de natación), con esfuerzo por serie opcional (repeticiones en reserva, RIR).
 - Sugerencia de progresión: cada ejercicio propone qué intentar hoy según tus últimas sesiones. Tú decides si la aplicas.
 - Superseries, con un solo descanso al completar cada ronda.
-- Fichas de técnica de 55 ejercicios: músculos, pasos, errores comunes y un consejo de seguridad.
+- Fichas de técnica de 134 ejercicios: pasos, errores comunes, un consejo de seguridad y figuras con el músculo principal y los secundarios.
 - Rutinas y divisiones (Torso-Pierna, Full Body, PPL…) con programación semanal, días de descanso y calendario de entrenamientos.
-- Temporizador de descanso y temporizador de intervalos (HIIT, EMOM, AMRAP, cadenas) con sonidos.
+- Cronómetro, temporizador de descanso y temporizador de intervalos (HIIT, EMOM, AMRAP, cadenas y repeticiones de la secuencia), con pitidos, voz opcional en español o inglés y 10 esquemas de colores, 5 de máxima visibilidad.
 - Metas de fuerza, repeticiones o tiempo, distancia, cuerpo y constancia, calculadas con lo que registras.
 - Progreso: gráficas por ejercicio, comparación de sesiones, series semanales por grupo muscular, peso y composición corporal, y medidas corporales sobre una silueta.
 - Informe de progreso (informe completo, tarjeta para compartir y detalle serie por serie), exportable como imagen PNG o Excel (.xlsx).
-- Herramientas: 1RM, calculadoras de calorías y nutrición (armado de platos y platos guardados) y consejos de entrenamiento.
+- Herramientas: 1RM, calorías, nutrición (armado de platos y platos guardados), dosis de creatina con sus fuentes, método Bilbo y ritmos de natación (CSS). Consejos de entrenamiento en Inicio.
 - Copias de seguridad (exportar e importar), compartir rutinas, archivados que puedes restaurar e interfaz en español e inglés.
 
 ## Manual de uso
@@ -162,6 +162,7 @@ Solo hace falta después de cambiar estos archivos:
 |---|---|
 | Tablas de la base (`lib/data/db/tables.dart`) | `dart run build_runner build -d` |
 | Textos (`lib/l10n/app_es.arb`, `lib/l10n/app_en.arb`) | `flutter gen-l10n` |
+| Voces del Timer (grabaciones WAV de 16 bits en `assets/Audio/es` y `assets/Audio/en`, no incluidas) | `python tool/prepare_voices.py` |
 | Ícono de la app (`assets/images/AvanzarFIT_1024x1024.jpeg`) | `dart run tool/make_icons.dart` |
 
 Si cambias el esquema de la base, sube `schemaVersion` en `lib/data/db/database.dart` y agrega allí el paso de migración.
@@ -175,7 +176,7 @@ lib/
   data/         base de datos (drift), catálogo inicial y copias de seguridad
   features/     una carpeta por área (entrenamiento, rutinas, metas, progreso, informe, herramientas…)
   l10n/         traducciones (español e inglés)
-assets/         catálogo, fichas de técnica, datos de alimentos, imágenes y sonidos
+assets/         catálogo, fichas de técnica, datos de alimentos, imágenes, sonidos y voces
 android/ linux/ windows/   proyectos de cada plataforma
 test/           pruebas automáticas
 tool/           scripts de compilación y empaquetado

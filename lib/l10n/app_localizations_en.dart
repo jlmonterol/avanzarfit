@@ -4374,4 +4374,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get creatineDisclaimer =>
       'General information; it doesn\'t replace advice from a health professional.';
+
+  @override
+  String get aboutMessageTitle => 'A message from the developer';
+
+  @override
+  String get aboutMessage =>
+      'AvanzarFIT was made for those of us who love sports, discipline and, let\'s be honest, the perfect excuse to switch off from the day\'s to-do list. There are no annoying ads or hidden prices here, and I certainly won\'t ask for your email (I can\'t stand filling out those forms either). **The only thing that will cost you here is finishing the last set.** I hope it\'s a useful tool for your progress. Have a great day!';
 }

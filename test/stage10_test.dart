@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:avanzarfit/core/app_info.dart';
 import 'package:avanzarfit/features/timer/domain/timer_config.dart';
 import 'package:avanzarfit/data/db/enums.dart';
 import 'package:avanzarfit/features/timer/presentation/timer_run_screen.dart';
@@ -64,14 +67,25 @@ void main() {
     expect(find.text('jlmonterol@outlook.com'), findsOneWidget);
     expect(find.text('Montelíbano (Córdoba) - Colombia'), findsOneWidget);
     expect(find.text('https://github.com/jlmonterol/avanzarfit'), findsOneWidget);
-    expect(find.text('Versión 1.0 · 21 de diciembre de 2026'), findsOneWidget);
-    expect(find.text('21 de diciembre de 2026'), findsOneWidget);
+    expect(find.text('Versión 1.1.0 · 22 de diciembre de 2026'), findsOneWidget);
+    expect(find.text('22 de diciembre de 2026'), findsOneWidget);
+    // La versión que se muestra es la del paquete.
+    expect(File('pubspec.yaml').readAsStringSync(), contains('\nversion: ${AppInfo.version}+'));
+    expect(find.textContaining('AvanzarFIT nace para quienes amamos el deporte'), findsOneWidget);
+    final message = tester.widget<Text>(find.textContaining('AvanzarFIT nace')).textSpan! as TextSpan;
+    expect(message.toPlainText(), isNot(contains('*')));
+    expect(
+      [for (final s in message.children!.cast<TextSpan>()) if (s.style?.fontWeight == FontWeight.bold) s.text],
+      ['Lo único que te va a costar aquí es terminar la última serie.'],
+    );
 
     String? copied;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
       if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String;
       return null;
     });
+    await tester.ensureVisible(find.byKey(const Key('about.email.copy')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('about.email.copy')));
     await tester.pump();
     expect(copied, 'jlmonterol@outlook.com');

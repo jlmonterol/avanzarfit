@@ -7264,6 +7264,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Información general; no reemplaza el consejo de un profesional de la salud.'**
   String get creatineDisclaimer;
+
+  /// No description provided for @aboutMessageTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Mensaje del desarrollador'**
+  String get aboutMessageTitle;
+
+  /// No description provided for @aboutMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'AvanzarFIT nace para quienes amamos el deporte, la disciplina y, seamos honestos, la excusa perfecta para desconectarnos de los pendientes del día. Aquí no hay anuncios molestos ni precios escondidos, y mucho menos te pediré tu correo electrónico (ni yo soporto llenar esos formularios). **Lo único que te va a costar aquí es terminar la última serie.** Ojalá sea una herramienta útil para tu progreso. ¡Excelente día!'**
+  String get aboutMessage;
 }
 
 class _AppLocalizationsDelegate

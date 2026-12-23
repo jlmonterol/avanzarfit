@@ -56,6 +56,42 @@ class AboutScreen extends StatelessWidget {
                       key: const Key('about.version'), style: theme.textTheme.titleMedium),
                   const SizedBox(height: 16),
                   Card(
+                    key: const Key('about.message'),
+                    margin: const EdgeInsets.symmetric(horizontal: 16),
+                    color: theme.colorScheme.primaryContainer,
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.format_quote, color: theme.colorScheme.onPrimaryContainer),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(l.aboutMessageTitle,
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(color: theme.colorScheme.onPrimaryContainer)),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Text.rich(
+                              TextSpan(children: [
+                                // Lo que va entre ** se muestra en negrita.
+                                for (final (i, part) in l.aboutMessage.split('**').indexed)
+                                  TextSpan(
+                                      text: part,
+                                      style: i.isOdd ? const TextStyle(fontWeight: FontWeight.bold) : null),
+                              ]),
+                              style: theme.textTheme.bodyLarge
+                                  ?.copyWith(color: theme.colorScheme.onPrimaryContainer, height: 1.5)),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Card(
                     margin: const EdgeInsets.symmetric(horizontal: 16),
                     child: Column(
                       children: [

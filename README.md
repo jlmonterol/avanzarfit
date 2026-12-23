@@ -12,13 +12,13 @@ AvanzarFIT is a personal training log built with Flutter for **Windows, Linux an
 - Workout logging for gym, calisthenics, running, cycling and swimming (sets, weight, reps, hold time, distance segments, swim sets), with optional effort per set (reps in reserve, RIR).
 - Progression hints: each exercise suggests what to try today based on your last sessions. You decide whether to apply it.
 - Supersets, with a single rest after each round.
-- Technique cards for 55 exercises: muscles, steps, common mistakes and a safety tip.
+- Technique cards for 134 exercises: steps, common mistakes, a safety tip and figures showing the main and secondary muscles.
 - Routines, training splits (upper/lower, full body, PPL…) with a weekly schedule, rest days and a training calendar.
-- Rest timer, interval timer (HIIT, EMOM, AMRAP, chains) with sounds.
+- Stopwatch, rest timer and interval timer (HIIT, EMOM, AMRAP, chains and sequence repeats), with beeps, an optional voice in Spanish or English and 10 color schemes, 5 of them high visibility.
 - Goals for strength, reps or time, distance, body and consistency, tracked from what you log.
 - Progress: per-exercise charts, session comparison, weekly sets per muscle group, body weight and composition, and body measurements on a silhouette.
 - Progress report (full sheet, shareable card and per-set detail) exported as PNG image or Excel (.xlsx).
-- Tools: 1RM, calorie and nutrition calculators (plate builder with saved plates), training tips.
+- Tools: 1RM, calories, nutrition (plate builder with saved plates), creatine dose with its sources, Bilbo method and swim paces (CSS). Training tips on the Home screen.
 - Backups (export/import), routine sharing, archived items you can restore, Spanish and English interface.
 
 ## User manual
@@ -162,6 +162,7 @@ Only needed after changing these files:
 |---|---|
 | Database tables (`lib/data/db/tables.dart`) | `dart run build_runner build -d` |
 | Texts (`lib/l10n/app_es.arb`, `lib/l10n/app_en.arb`) | `flutter gen-l10n` |
+| Timer voices (16-bit WAV recordings in `assets/Audio/es` and `assets/Audio/en`, not included) | `python tool/prepare_voices.py` |
 | App icon (`assets/images/AvanzarFIT_1024x1024.jpeg`) | `dart run tool/make_icons.dart` |
 
 When the database schema changes, raise `schemaVersion` in `lib/data/db/database.dart` and add the migration step there.
@@ -175,7 +176,7 @@ lib/
   data/         database (drift), seed catalog and backups
   features/     one folder per area (workout, routines, goals, progress, report, tools…)
   l10n/         translations (Spanish and English)
-assets/         catalog, technique cards, food data, images and sounds
+assets/         catalog, technique cards, food data, images, sounds and voices
 android/ linux/ windows/   platform projects
 test/           automated tests
 tool/           build and packaging scripts
