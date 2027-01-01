@@ -1,0 +1,4 @@
+*.sh text eol=lf
+# La app los lee al compilar y necesita LF.
+LICENSE text eol=lf
+THIRD_PARTY_NOTICES.txt text eol=lf

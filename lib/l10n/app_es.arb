@@ -1,0 +1,2911 @@
+{
+  "@@locale": "es",
+  "appTitle": "AvanzarFIT",
+  "navHome": "Inicio",
+  "navRoutines": "Rutinas",
+  "navTimer": "Timer",
+  "navProgress": "Progreso",
+  "navSettings": "Ajustes",
+  "comingSoon": "Próximamente",
+  "homeGreeting": "Hola",
+  "homeTodayTitle": "Rutina de hoy",
+  "homeFree": "Libre",
+  "homeStartedAt": "Empezó a las {time}.",
+  "@homeStartedAt": {"placeholders": {"time": {"type": "String"}}},
+  "homeSetsDone": "Llevas {done} de {total, plural, =1{1 serie} other{{total} series}}.",
+  "@homeSetsDone": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "homeLastTook": "La última vez: {time}.",
+  "@homeLastTook": {"placeholders": {"time": {"type": "String"}}},
+  "homeFirstRoutine": "Crea tu primera rutina",
+  "homeFirstRoutineHint": "Así sabrás qué entrenar cada día.",
+  "homeRestTitle": "A recuperarte",
+  "homeBackTomorrow": "Vuelves mañana",
+  "homeBackOn": "Vuelves el {day}",
+  "@homeBackOn": {"placeholders": {"day": {"type": "String"}}},
+  "homeNextIs": "Te toca {name}.",
+  "@homeNextIs": {"placeholders": {"name": {"type": "String"}}},
+  "homeRestWhy": "El músculo crece mientras descansas.",
+  "homeTrainAnyway": "Entrenar igual",
+  "homeNothingPlanned": "No tienes una rutina programada para hoy.",
+  "homeChooseButton": "Elegir rutina",
+  "homeLastWorkout": "Último entrenamiento",
+  "homeFreeWorkout": "Entrenamiento libre",
+  "routinesDescription": "Aquí verás tus rutinas. Podrás crearlas, copiarlas, asignarlas a días de la semana, importarlas y compartirlas.",
+  "workoutTitle": "Entrenar",
+  "settingsLanguage": "Idioma",
+  "languageSystem": "Sistema",
+  "languageEs": "Español",
+  "languageEn": "English",
+  "settingsTheme": "Tema",
+  "themeSystem": "Sistema",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "settingsUnits": "Unidades",
+  "settingsWeightUnit": "Peso",
+  "settingsDistanceUnit": "Distancia",
+  "unitKg": "Kilogramos",
+  "unitLb": "Libras",
+  "unitKm": "Kilómetros",
+  "unitMi": "Millas",
+  "settingsProfile": "Perfil",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "delete": "Eliminar",
+  "edit": "Editar",
+  "copy": "Copiar",
+  "archive": "Archivar",
+  "discard": "Descartar",
+  "discardChanges": "¿Descartar los cambios?",
+  "saved": "Guardado",
+  "requiredField": "Campo obligatorio",
+  "invalidNumber": "Número no válido",
+  "notes": "Notas",
+  "date": "Fecha",
+  "profileTitle": "Perfil",
+  "profileFirstName": "Nombre",
+  "profileLastName": "Apellido",
+  "profileBirthDate": "Fecha de nacimiento",
+  "profileAge": "{age} años",
+  "@profileAge": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "profileHeight": "Estatura ({unit})",
+  "@profileHeight": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "profileGoal": "Propósito",
+  "goalMuscleGain": "Ganancia de masa muscular",
+  "goalFatLoss": "Pérdida de grasa",
+  "goalDefinition": "Definición muscular",
+  "profileDisciplines": "Disciplinas",
+  "profileHealthNote": "Fecha de nacimiento, estatura y peso solo se guardan en este equipo. Solo salen de él si exportas un respaldo.",
+  "profileSetUp": "Completa tu perfil",
+  "disciplineGym": "Gimnasio",
+  "disciplineCalisthenics": "Calistenia",
+  "disciplineBands": "Bandas",
+  "disciplineRunning": "Running",
+  "disciplineCycling": "Ciclismo",
+  "bodyWeightTitle": "Peso corporal",
+  "bodyWeightAdd": "Registrar peso",
+  "bodyWeightField": "Peso ({unit})",
+  "@bodyWeightField": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyWeightEmpty": "Aún no registras tu peso.",
+  "tabRoutines": "Rutinas",
+  "tabExercises": "Ejercicios",
+  "catalogSearch": "Buscar ejercicio (nombre u otro nombre)",
+  "catalogAll": "Todas",
+  "catalogEmpty": "No hay ejercicios con ese filtro.",
+  "catalogCustom": "Propio",
+  "catalogNoGroup": "Sin grupo muscular",
+  "exerciseNew": "Nuevo ejercicio",
+  "exerciseEdit": "Editar ejercicio",
+  "exerciseBuiltin": "Ejercicio del catálogo base. Su nombre y datos no se pueden cambiar, pero puedes archivarlo para ocultarlo.",
+  "exerciseName": "Nombre",
+  "exerciseDiscipline": "Disciplina",
+  "exerciseMeasure": "Cómo se mide",
+  "measureWeightReps": "Peso y repeticiones",
+  "measureBodyweightReps": "Repeticiones con peso corporal",
+  "measureHoldTime": "Tiempo sostenido",
+  "measureDistanceTime": "Distancia y tiempo",
+  "exercisePrimaryGroup": "Grupo muscular principal",
+  "exerciseNewGroup": "Nuevo grupo muscular",
+  "exerciseGroupName": "Nombre del grupo",
+  "exerciseUsesBodyweight": "Sumar peso corporal al volumen",
+  "exerciseArchived": "Ejercicio archivado. Puedes recuperarlo en Ajustes → Archivados.",
+  "routineNew": "Nueva rutina",
+  "routineEdit": "Editar rutina",
+  "routineName": "Nombre de la rutina",
+  "routinesEmpty": "Aún no tienes rutinas. Crea la primera con el botón +.",
+  "routineExerciseCount": "{count, plural, =0{Sin ejercicios} =1{1 ejercicio} other{{count} ejercicios}}",
+  "@routineExerciseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routineCopyName": "{name} (copia)",
+  "@routineCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routineArchiveConfirm": "¿Archivar «{name}»? Sale de la lista y del plan semanal; el historial se conserva. Puedes recuperarla en Ajustes → Archivados.",
+  "@routineArchiveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routineItemsEmpty": "Agrega ejercicios con el botón de abajo.",
+  "routineAddExercise": "Agregar ejercicio",
+  "routinePickExercise": "Elegir ejercicio",
+  "targetSets": "Series",
+  "targetRepsMin": "Reps mín.",
+  "targetRepsMax": "Reps máx.",
+  "targetWeight": "Peso ({unit})",
+  "@targetWeight": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "targetExtraWeight": "Lastre ({unit})",
+  "@targetExtraWeight": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "targetHold": "Tiempo (s)",
+  "targetDistance": "Distancia ({unit})",
+  "@targetDistance": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "targetDuration": "Duración (min)",
+  "targetRest": "Descanso (s)",
+  "restShort": "desc. {seconds} s",
+  "@restShort": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "weekdayShort1": "L",
+  "weekdayShort2": "M",
+  "weekdayShort3": "X",
+  "weekdayShort4": "J",
+  "weekdayShort5": "V",
+  "weekdayShort6": "S",
+  "weekdayShort7": "D",
+  "weekday1": "lunes",
+  "weekday2": "martes",
+  "weekday3": "miércoles",
+  "weekday4": "jueves",
+  "weekday5": "viernes",
+  "weekday6": "sábado",
+  "weekday7": "domingo",
+  "homeGreetingName": "Hola, {name}",
+  "@homeGreetingName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStart": "Empezar entrenamiento",
+  "homeCreateRoutine": "Crear rutina",
+  "timerTitle": "Temporizador",
+  "tabSchedule": "Programación",
+  "splitNew": "Nueva división",
+  "splitEdit": "Editar división",
+  "splitName": "Nombre de la división",
+  "splitType": "Tipo de división",
+  "splitTypePpl": "Empuje-Jalón-Pierna (PPL)",
+  "splitTypeUpperLower": "Torso-Pierna",
+  "splitTypeFullBody": "Cuerpo completo (Full Body)",
+  "splitTypeBroSplit": "Por grupo muscular (Weider)",
+  "splitTypeHybrid": "Híbrida",
+  "splitRoutines": "Rutinas de la división (en orden de rotación)",
+  "splitRoutinesEmpty": "Esta división aún no tiene rutinas.",
+  "splitSuggestTitle": "Rutinas sugeridas para este tipo",
+  "splitSuggestCreate": "Crear estas rutinas vacías",
+  "splitAddRoutine": "Agregar rutina existente",
+  "splitNewRoutine": "Crear rutina nueva",
+  "splitArchiveConfirm": "¿Archivar la división «{name}»? Sus rutinas se conservan y quedan sin división. Puedes recuperarla en Ajustes → Archivados.",
+  "@splitArchiveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "splitNone": "Sin división",
+  "routineSplit": "División",
+  "routinesNewWhat": "¿Qué quieres crear?",
+  "routineNewHint": "Una sesión de entrenamiento, ej. Torso A.",
+  "splitNewHint": "Un grupo de rutinas que rotan, ej. Torso-Pierna.",
+  "scheduleActiveSplit": "División activa",
+  "scheduleActiveSplitHint": "Si un día no tiene rutina programada, Inicio sugiere la siguiente rutina de esta división.",
+  "scheduleDays": "Días (opcional)",
+  "scheduleDaysHint": "Asigna una rutina a los días que quieras. Los días sin rutina usan la rotación de la división activa.",
+  "scheduleNoRoutine": "Sin programar",
+  "scheduleNeedsRoutines": "Primero crea rutinas en la pestaña Rutinas.",
+  "homeSuggested": "Sugerida: siguiente de {split}",
+  "@homeSuggested": {
+    "placeholders": {
+      "split": {
+        "type": "String"
+      }
+    }
+  },
+  "homeScheduled": "Programada para hoy",
+  "homeChooseRoutine": "Elegir otra rutina",
+  "homeChooseTitle": "¿Qué vas a entrenar?",
+  "workoutFree": "Entrenamiento libre",
+  "workoutFinish": "Terminar",
+  "workoutFinishTitle": "Terminar entrenamiento",
+  "workoutSaved": "Entrenamiento guardado",
+  "workoutDiscard": "Cancelar entrenamiento",
+  "workoutDiscardConfirm": "No contará en tu historial ni en tu progreso. No se puede deshacer.",
+  "workoutDelete": "Eliminar sesión",
+  "workoutDeleteConfirm": "¿Eliminar esta sesión del historial? No se puede deshacer.",
+  "workoutEmpty": "Agrega el primer ejercicio con el botón de abajo.",
+  "workoutAddExercise": "Agregar ejercicio",
+  "workoutAddSet": "Agregar serie",
+  "workoutAddSegment": "Agregar tramo",
+  "workoutSet": "Serie",
+  "workoutPrevious": "Anterior",
+  "workoutReps": "Reps",
+  "workoutSeconds": "Seg.",
+  "workoutWarmupShort": "C",
+  "workoutWarmup": "Serie de calentamiento",
+  "workoutDeleteSet": "Borrar serie",
+  "workoutTarget": "Objetivo: {summary}",
+  "@workoutTarget": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutRemoveExercise": "Quitar ejercicio",
+  "workoutMoveUp": "Subir",
+  "workoutMoveDown": "Bajar",
+  "workoutRest": "Descanso",
+  "workoutRestSkip": "Saltar",
+  "workoutRestDone": "¡A la siguiente serie!",
+  "workoutDateTime": "Fecha y hora",
+  "workoutStart": "Inicio",
+  "workoutDurationMin": "Duración (min)",
+  "workoutSegment": "Tramo",
+  "workoutDistance": "Distancia ({unit})",
+  "@workoutDistance": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutTime": "Tiempo (mm:ss)",
+  "workoutPace": "Ritmo",
+  "workoutInvalidTime": "Usa minutos:segundos, ej. 5:30",
+  "workoutActiveTitle": "Entrenamiento en curso",
+  "workoutContinue": "Continuar",
+  "workoutActiveExists": "Tienes un entrenamiento en curso. ¿Qué quieres hacer?",
+  "workoutDiscardAndStart": "Descartarlo y empezar",
+  "workoutLogPast": "Registrar entrenamiento pasado",
+  "workoutLogPastRoutine": "¿Con qué rutina?",
+  "historyTitle": "Historial",
+  "historyEmpty": "Aún no registras entrenamientos.",
+  "summaryExercises": "{count, plural, =1{1 ejercicio} other{{count} ejercicios}}",
+  "@summaryExercises": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summarySets": "{count, plural, =1{1 serie} other{{count} series}}",
+  "@summarySets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "summaryVolume": "Volumen {value}",
+  "@summaryVolume": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryMinutes": "{count} min",
+  "@summaryMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "methodTabata": "Tabata",
+  "methodHiit": "Tabata HIIT",
+  "methodEmom": "EMOM",
+  "methodEtot": "ETOT",
+  "methodAmrap": "AMRAP",
+  "methodAfap": "AFAP / For Time",
+  "methodChipper": "Chipper",
+  "methodDeathBy": "Death By",
+  "methodCircuit": "Circuito",
+  "methodTabataHint": "20 s de trabajo y 10 s de descanso, 8 rondas.",
+  "methodHiitHint": "Trabajo y descanso por rondas. Empieza con el Tabata clásico: 20 s de trabajo, 10 s de descanso, 8 rondas; cámbialo a tu medida.",
+  "methodEmomHint": "Cada minuto haces el bloque y descansas lo que sobra.",
+  "methodEtotHint": "Como EMOM, en ventanas de 30 segundos.",
+  "methodAmrapHint": "Tantas rondas como puedas en un tiempo fijo.",
+  "methodAfapHint": "Lo más rápido posible; el cronómetro sube.",
+  "methodChipperHint": "Una lista de ejercicios en orden, por tiempo.",
+  "methodDeathByHint": "Cada minuto una repetición más, hasta no completar.",
+  "methodCircuitHint": "Estaciones con trabajo y descanso, por vueltas.",
+  "timerMethodologies": "Metodologías",
+  "timerSaved": "Guardados",
+  "timerSetup": "Configurar",
+  "timerPrepare": "Preparación",
+  "timerWork": "Trabajo",
+  "timerRest": "Descanso",
+  "timerRestStations": "Descanso entre estaciones",
+  "timerRounds": "Rondas",
+  "timerLaps": "Vueltas",
+  "timerCycles": "Bloques",
+  "timerCycleRest": "Descanso entre bloques",
+  "timerLapRest": "Descanso entre vueltas",
+  "timerInterval": "Trabajo / Ventana",
+  "timerMinutes": "Minutos",
+  "timerMaxMinutes": "Máximo de minutos",
+  "timerStartReps": "Repeticiones del primer minuto",
+  "timerRepsIncrement": "Repeticiones que se suman cada minuto",
+  "timerDurationMin": "Duración",
+  "timerCapMin": "Límite de tiempo (vacío = sin límite)",
+  "timerTotal": "Duración total: {time}",
+  "@timerTotal": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerOpenEnded": "Termina cuando lo marques",
+  "timerExercises": "Ejercicios (opcional)",
+  "timerExercisesHint": "Se registran como series al guardar el entrenamiento.",
+  "timerAddExercise": "Agregar ejercicio",
+  "timerExerciseReps": "Repeticiones",
+  "timerExerciseWeight": "Peso o lastre ({unit})",
+  "@timerExerciseWeight": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "timerStart": "Empezar",
+  "timerSavePreset": "Guardar configuración",
+  "timerPresetName": "Nombre",
+  "timerPresetSaved": "Configuración guardada",
+  "timerPresetDeleteConfirm": "¿Borrar la configuración «{name}»?",
+  "@timerPresetDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "phasePrepare": "Preparación",
+  "phaseWork": "Trabajo",
+  "phaseRest": "Descanso",
+  "phaseCycleRest": "Descanso largo",
+  "phaseDone": "¡Terminado!",
+  "phasePaused": "En pausa",
+  "timerRoundOf": "Ronda {round} / {total}",
+  "@timerRoundOf": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "timerMinuteOf": "Minuto {round} / {total}",
+  "@timerMinuteOf": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "timerBlockOf": "Bloque {cycle} / {total}",
+  "@timerBlockOf": {
+    "placeholders": {
+      "cycle": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "timerNext": "Siguiente: {what}",
+  "@timerNext": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "timerRepsCount": "{count} reps",
+  "@timerRepsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timerPause": "Pausar",
+  "timerResume": "Seguir",
+  "timerSkip": "Saltar fase",
+  "timerStop": "Detener",
+  "timerStopConfirm": "¿Detener el temporizador? Lo hecho hasta ahora se puede guardar.",
+  "timerAddRound": "+1 ronda",
+  "timerRoundsDone": "{count, plural, =1{1 ronda} other{{count} rondas}}",
+  "@timerRoundsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timerFinished": "Terminé",
+  "timerNextExercise": "Siguiente ejercicio",
+  "timerFailed": "No completé",
+  "timerResultTime": "Tiempo: {time}",
+  "@timerResultTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "timerResultMinutes": "{count, plural, =1{1 minuto completado} other{{count} minutos completados}}",
+  "@timerResultMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timerSaveSession": "Guardar entrenamiento",
+  "timerDiscard": "Descartar",
+  "progressTabExercises": "Ejercicios",
+  "progressTabSessions": "Sesiones",
+  "progressTabBody": "Cuerpo",
+  "progressEmpty": "Cuando termines entrenamientos, aquí verás tu progreso.",
+  "progressSessionsCount": "{count, plural, =1{1 sesión} other{{count} sesiones}} · última: {date}",
+  "@progressSessionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "progressPickExercise": "Elige un ejercicio para ver su progreso.",
+  "metricWeight": "Carga",
+  "metricExtraWeight": "Lastre",
+  "metricReps": "Reps",
+  "metricVolume": "Volumen",
+  "metricOneRm": "1RM",
+  "metricHold": "Tiempo",
+  "metricDistance": "Distancia",
+  "metricPace": "Ritmo",
+  "metricDuration": "Duración",
+  "metricSets": "Series",
+  "metricBodyWeight": "Peso",
+  "range1m": "1 mes",
+  "range3m": "3 meses",
+  "range6m": "6 meses",
+  "range1y": "1 año",
+  "rangeAll": "Todo",
+  "chartNoData": "Sin datos en este período.",
+  "compareTitle": "Comparación con tu última sesión",
+  "compareTitleBody": "Comparación con tu último registro",
+  "compareLatest": "Última: {date}",
+  "@compareLatest": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compareWeek": "vs 1 semana",
+  "compareFortnight": "vs 15 días",
+  "compareMonth": "vs 1 mes",
+  "compareQuarter": "vs 3 meses",
+  "compareHalf": "vs 6 meses",
+  "compareYear": "vs 1 año",
+  "compareNone": "Sin sesión",
+  "compareNeedTwo": "Necesitas al menos dos sesiones para comparar.",
+  "recordsTitle": "Récords",
+  "recordHint": "El 1RM es estimado con la fórmula de Epley.",
+  "progressRecentSessions": "Sesiones",
+  "progressAllRoutines": "Todas las sesiones",
+  "progressFreeOnly": "Entrenamientos libres",
+  "bodyAdd": "Registrar peso",
+  "bodyEmpty": "Aún no registras tu peso corporal.",
+  "bodyLatest": "Actual: {value}",
+  "@bodyLatest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "backupExport": "Exportar copia de seguridad",
+  "backupExportHint": "Todos tus datos y fotos en un archivo ZIP.",
+  "backupImport": "Importar copia de seguridad",
+  "backupImportHint": "Desde otro equipo o una copia anterior.",
+  "backupSaved": "Copia de seguridad guardada.",
+  "fileSavedAt": "Guardado en {path}",
+  "@fileSavedAt": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "backupImportTitle": "Importar copia de seguridad",
+  "backupContents": "Copia del {date}",
+  "@backupContents": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupContentsUnknownDate": "Copia de seguridad",
+  "backupCounts": "{sessions, plural, =1{1 sesión} other{{sessions} sesiones}} · {routines, plural, =1{1 rutina} other{{routines} rutinas}} · {exercises, plural, =1{1 ejercicio propio} other{{exercises} ejercicios propios}} · {weights, plural, =1{1 registro} other{{weights} registros}} de peso",
+  "@backupCounts": {
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      },
+      "routines": {
+        "type": "int"
+      },
+      "exercises": {
+        "type": "int"
+      },
+      "weights": {
+        "type": "int"
+      }
+    }
+  },
+  "backupHowTitle": "¿Cómo quieres importarla?",
+  "backupMerge": "Combinar",
+  "backupMergeHint": "Agrega lo que no tienes. Si algo está en ambos lados, queda la versión modificada más recientemente.",
+  "backupReplace": "Reemplazar",
+  "backupReplaceHint": "Borra los datos de este equipo y deja solo los de la copia.",
+  "backupReplaceConfirm": "Se borrarán todos tus entrenamientos, rutinas, ejercicios propios y registros de peso de este equipo, y se cambiarán por los de la copia. No se puede deshacer. ¿Continuar?",
+  "backupReplaceTip": "Si no estás seguro, exporta primero una copia de lo que tienes.",
+  "backupImported": "Copia importada.",
+  "fileErrorNotJson": "El archivo no es un JSON válido.",
+  "fileErrorWrongFormatBackup": "El archivo no es una copia de seguridad de AvanzarFIT.",
+  "fileErrorWrongFormatRoutines": "El archivo no es una rutina compartida de AvanzarFIT.",
+  "fileErrorNewer": "El archivo viene de una versión más nueva de AvanzarFIT. Actualiza la app para importarlo.",
+  "fileErrorCorrupt": "El archivo está dañado o incompleto. No se cambió nada.",
+  "fileErrorOpen": "No se pudo abrir el selector de archivos.",
+  "fileErrorSave": "No se pudo guardar el archivo.",
+  "share": "Compartir",
+  "routineShared": "Rutina lista para compartir.",
+  "splitShare": "Compartir división",
+  "routinesImport": "Importar rutinas",
+  "routinesImportTitle": "Importar rutinas",
+  "routinesImportSplit": "División: {name} ({type})",
+  "@routinesImportSplit": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "routinesImportRoutines": "Rutinas: {names}",
+  "@routinesImportRoutines": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "routinesImportNewExercises": "Ejercicios nuevos que se agregarán a tu catálogo: {names}",
+  "@routinesImportNewExercises": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "routinesImportNote": "Se crean como copias nuevas; no cambian tus rutinas ni tu programación.",
+  "routinesImportAction": "Importar",
+  "routinesImported": "{count, plural, =1{Se importó 1 rutina.} other{Se importaron {count} rutinas.}}",
+  "@routinesImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "profileSaved": "Perfil guardado",
+  "photoTake": "Tomar foto",
+  "photoChoose": "Elegir imagen",
+  "photoRemove": "Quitar foto",
+  "photoChange": "Cambiar foto",
+  "photoSwitchCamera": "Cambiar de cámara",
+  "photoCapture": "Capturar",
+  "photoCameraError": "No se pudo usar la cámara de este equipo.",
+  "photoError": "No se pudo abrir la imagen.",
+  "photoProcessing": "Procesando foto…",
+  "progressPhotosTitle": "Fotos de progreso",
+  "progressPhotosHint": "Una foto frontal y una lateral de cuerpo completo, con fecha, para ver tus avances.",
+  "progressPhotosAdd": "Agregar",
+  "progressPhotosEmpty": "Aún no tienes fotos de progreso.",
+  "progressPhotosSeeAll": "Ver todas",
+  "progressPhotoNew": "Nuevas fotos",
+  "progressPhotoEdit": "Editar fotos",
+  "photoFront": "Frontal",
+  "photoSide": "Lateral",
+  "progressPhotoNeedOne": "Agrega al menos una foto.",
+  "progressPhotoDeleteConfirm": "¿Eliminar las fotos de este día? No se puede deshacer.",
+  "progressPhotosCompare": "Comparar",
+  "progressPhotosCompareHint": "Toca dos fechas para compararlas.",
+  "progressPhotosCompareTitle": "Comparar fotos",
+  "progressPhotoTip": "Consejo: usa el mismo lugar, luz, distancia y postura en cada foto.",
+  "progressPhotoNoPhoto": "Sin foto",
+  "progressPhotoDaysApart": "{days, plural, =0{Mismo día} =1{1 día de diferencia} other{{days} días de diferencia}}",
+  "@progressPhotoDaysApart": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPhotoCount": "{count, plural, =0{Sin fotos} =1{1 foto} other{{count} fotos}}",
+  "@backupPhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routineSplitTitle": "División (opcional)",
+  "splitVariant": "¿Cómo la organizas?",
+  "splitVariantFree": "Libre (tú defines las rutinas)",
+  "routineSplitSlot": "¿Qué rutina de la división es esta?",
+  "routineSplitNewHint": "La división se crea al guardar. Cuando crees las demás rutinas, te aparecerán aquí como sugerencia.",
+  "exerciseAliases": "Otros nombres (opcional)",
+  "exerciseAliasesHint": "Separados por comas, ej. Dips, Fondos",
+  "exerciseAlsoKnownAs": "También conocido como: {names}",
+  "@exerciseAlsoKnownAs": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "timerFinalRest": "Descanso final",
+  "timerFinalRestHint": "Se hace al terminar, antes de la siguiente parte.",
+  "phaseFinalRest": "Descanso final",
+  "timerPartOf": "Parte {n} / {total}",
+  "@timerPartOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "timerChainTitle": "Encadenar",
+  "timerChainHint": "Al terminar esta parte y su descanso final, sigue la siguiente sola. Cada parte tiene su metodología, sus ejercicios o rutina y su descanso final.",
+  "timerChainAdd": "Agregar otra parte",
+  "timerChainChoose": "¿Qué metodología sigue?",
+  "timerPartDone": "Listo",
+  "timerUseRoutine": "Usar una rutina",
+  "timerRoutineLoaded": "Rutina: {name}",
+  "@timerRoutineLoaded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "timerNoRoutines": "Todavía no tienes rutinas.",
+  "timerReviewTitle": "¿Cuánto hiciste?",
+  "timerReviewHint": "Revisa las repeticiones y el peso de cada ejercicio antes de guardar.",
+  "timerChainSummary": "Cadena: {names}",
+  "@timerChainSummary": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "timerNewConfig": "Nueva configuración",
+  "settingsAbout": "Acerca de",
+  "aboutDeveloper": "Desarrollador",
+  "aboutEmail": "Correo electrónico",
+  "aboutLocation": "Ubicación",
+  "aboutVersion": "Versión",
+  "aboutVersionDate": "Fecha de versión",
+  "aboutCopy": "Copiar",
+  "aboutPrivacy": "Política de privacidad",
+  "aboutLicenses": "Licencias de código abierto",
+  "aboutCopied": "Copiado: {text}",
+  "@aboutCopied": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersionLine": "Versión {version} · {date}",
+  "@aboutVersionLine": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restPickTitle": "Descanso entre series",
+  "restCustom": "Otro tiempo",
+  "unitSeconds": "seg",
+  "unitMinutes": "min",
+  "restNone": "Sin descanso",
+  "ok": "Aceptar",
+  "restConfigure": "Configurar descanso",
+  "restOf": "Descanso: {time}",
+  "@restOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutRestNow": "Descansar",
+  "workoutRestStart": "Descansar {time}",
+  "@workoutRestStart": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "routineStartQuestion": "¿Quieres comenzar el entrenamiento?",
+  "routineStart": "Empezar",
+  "workoutLastTime": "Última vez ({date}): {sets}",
+  "@workoutLastTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "sets": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutExerciseHistory": "Historial del ejercicio",
+  "workoutFirstTime": "Primera vez con este ejercicio",
+  "timerStopwatch": "Cronómetro",
+  "timerStopwatchHint": "Cuenta hacia arriba, con vueltas.",
+  "timerRestQuick": "Descanso",
+  "timerRestQuickHint": "Cuenta atrás para descansar; suena al terminar.",
+  "swStart": "Iniciar",
+  "swLap": "Vuelta",
+  "swReset": "Reiniciar",
+  "swLapN": "Vuelta {n}",
+  "@swLapN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "restqChoose": "¿Cuánto vas a descansar?",
+  "restqStart": "Empezar",
+  "restqDone": "¡A entrenar!",
+  "restqRepeat": "Repetir {time}",
+  "@restqRepeat": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "restqOther": "Otro tiempo",
+  "restqAdd30": "+30 s",
+  "profileSex": "Sexo",
+  "profileSexHint": "Opcional. Lo usa la calculadora de calorías.",
+  "sexMale": "Hombre",
+  "sexFemale": "Mujer",
+  "toolsTitle": "Herramientas",
+  "toolEnergy": "Calorías y proteína",
+  "toolEnergyHint": "Cuánto comer según tu objetivo y cuánta proteína necesitas.",
+  "energyYourData": "Tus datos",
+  "energyUseProfile": "Usar datos del perfil",
+  "energyAge": "Edad (años)",
+  "energyHeight": "Estatura (cm)",
+  "energyWeight": "Peso (kg)",
+  "energyFat": "% de grasa corporal (opcional)",
+  "energyActivity": "Actividad",
+  "energyFormula": "Fórmula",
+  "energyGoal": "Objetivo",
+  "energyProtein": "Proteína según la actividad",
+  "energyVegetarian": "Dieta vegetariana",
+  "energyMeals": "Comidas al día",
+  "energyActivity0": "Sedentario",
+  "energyActivity1": "Actividad ligera",
+  "energyActivity2": "Actividad moderada",
+  "energyActivity3": "Actividad intensa",
+  "energyActivity4": "Actividad muy intensa",
+  "energyActivityHint0": "poco o ningún ejercicio, trabajo sentado",
+  "energyActivityHint1": "ejercicio ligero 1 a 3 días por semana",
+  "energyActivityHint2": "ejercicio moderado 3 a 5 días por semana",
+  "energyActivityHint3": "ejercicio intenso 6 o 7 días por semana",
+  "energyActivityHint4": "ejercicio muy intenso o trabajo físico y entrenamiento diario",
+  "energyFormula0": "Mifflin-St Jeor (1990)",
+  "energyFormula1": "Harris-Benedict revisada (1984)",
+  "energyFormula2": "Harris-Benedict original (1918)",
+  "energyFormula3": "Katch-McArdle (usa el % de grasa)",
+  "energyGoal0": "Mantener el peso",
+  "energyGoal1": "Bajar 0,25 kg por semana",
+  "energyGoal2": "Bajar 0,5 kg por semana",
+  "energyGoal3": "Bajar 1 kg por semana",
+  "energyGoal4": "Ganar músculo (superávit de 5 %)",
+  "energyGoal5": "Ganar músculo (superávit de 10 %)",
+  "energyProtein0": "Poca actividad física",
+  "energyProtein1": "Ejercicio aeróbico o de resistencia",
+  "energyProtein2": "Fuerza, para ganar músculo",
+  "energyProtein3": "Bajar grasa entrenando fuerza",
+  "energyProtein4": "Adulto mayor (65 años o más)",
+  "energyErrorAge": "La edad debe estar entre 15 y 100 años: las fórmulas son para adultos y adolescentes mayores.",
+  "energyErrorHeight": "La estatura debe estar entre 120 y 230 cm.",
+  "energyErrorWeight": "El peso debe estar entre 30 y 300 kg.",
+  "energyErrorFat": "La fórmula de Katch-McArdle necesita el % de grasa corporal (entre 3 y 70).",
+  "energyKcalDay": "kcal al día",
+  "energyProteinDay": "g de proteína al día",
+  "energyBmr": "Metabolismo basal: {bmr} kcal/día",
+  "@energyBmr": {
+    "placeholders": {
+      "bmr": {
+        "type": "String"
+      }
+    }
+  },
+  "energyTdee": "Gasto diario: {tdee} kcal/día (× {factor})",
+  "@energyTdee": {
+    "placeholders": {
+      "tdee": {
+        "type": "String"
+      },
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "energyBmi": "Índice de masa corporal: {bmi} kg/m²",
+  "@energyBmi": {
+    "placeholders": {
+      "bmi": {
+        "type": "String"
+      }
+    }
+  },
+  "energyFor": "Para «{goal}»",
+  "@energyFor": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "energyRaised": "Se usa el mínimo de {kcal} kcal: no conviene comer menos sin supervisión profesional.",
+  "@energyRaised": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "energyProteinLine": "Proteína: {low} a {high} g al día ({gLow} a {gHigh} g/kg), unos {perMeal} g en cada una de {meals} comidas",
+  "@energyProteinLine": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      },
+      "gLow": {
+        "type": "String"
+      },
+      "gHigh": {
+        "type": "String"
+      },
+      "perMeal": {
+        "type": "String"
+      },
+      "meals": {
+        "type": "int"
+      }
+    }
+  },
+  "energyReference": "Con IMC de 30 o más se calcula con el peso de referencia: {kg} kg.",
+  "@energyReference": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "energySplit": "Reparto",
+  "energyProteinMacro": "Proteína",
+  "energyFatMacro": "Grasa",
+  "energyCarbMacro": "Carbohidratos",
+  "energyGoalsTable": "Todos los objetivos",
+  "energyColKcal": "kcal/día",
+  "energyColDiff": "Diferencia",
+  "energyColRate": "kg/semana",
+  "energyNoteBelowMin": "bajo el mínimo",
+  "energyNoteOver1": "más del 1 % del peso",
+  "energyDisclaimer": "Son estimaciones para adultos sanos: el gasto real puede diferir un 10 % o más. Revisa tu peso de 2 a 4 semanas y ajusta. No sustituye la indicación de un médico o nutricionista (embarazo, lactancia, diabetes, enfermedad renal...).",
+  "timeUnitSwitch": "Cambiar entre segundos y minutos",
+  "splitVariantCustom": "Personalizada",
+  "splitVariantCustomHint": "Escribe los nombres de tus rutinas",
+  "splitVariantCustomNames": "Nombres de las rutinas, separados por comas",
+  "splitVariantCustomExample": "Ej.: Pecho-Espalda, Pierna, Hombro-Brazo",
+  "splitVariantCount": "{count, plural, =1{1 rutina} other{{count} rutinas}}",
+  "@splitVariantCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressTabMuscles": "Series",
+  "musclesThisWeek": "Esta semana",
+  "musclesWeek": "Semana",
+  "musclesPrevWeek": "Semana anterior",
+  "musclesNextWeek": "Semana siguiente",
+  "musclesRange": "Referencia: {min} a {max} series por semana",
+  "@musclesRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesHowCounted": "Cada serie suma 1 al músculo principal y 0,5 a los secundarios. No cuentan los calentamientos.",
+  "musclesEmpty": "No hay series registradas esta semana.",
+  "musclesSummary": "{optimal} de {total} grupos en el rango",
+  "@musclesSummary": {
+    "placeholders": {
+      "optimal": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "musclesMissing": "Sin series esta semana",
+  "musclesOptimal": "Óptimo",
+  "musclesLow": "Bajo",
+  "musclesHigh": "Alto",
+  "musclesPrevious": "Semana anterior: {sets}",
+  "@musclesPrevious": {
+    "placeholders": {
+      "sets": {
+        "type": "String"
+      }
+    }
+  },
+  "musclesRangeTitle": "Rango de referencia",
+  "musclesRangeHint": "Series por grupo muscular a la semana. 12 a 20 es la referencia más común; si estás empezando, con menos también progresas.",
+  "musclesRangeMin": "Mínimo",
+  "musclesRangeMax": "Máximo",
+  "musclesRangeReset": "12 a 20",
+  "musclesRangeError": "El mínimo debe ser al menos 1 y no mayor que el máximo (hasta 60).",
+  "range1w": "1 semana",
+  "range15d": "15 días",
+  "rangeCustom": "Personalizado",
+  "toolOneRm": "Calculadora de 1RM",
+  "toolOneRmHint": "Estima tu máximo a una repetición con Epley, Brzycki y Lander.",
+  "oneRmYourSet": "Tu serie",
+  "oneRmWeight": "Peso levantado",
+  "oneRmReps": "Repeticiones",
+  "oneRmUseBest": "Usar mi mejor serie",
+  "oneRmFrom": "Mejor serie de {exercise} ({date})",
+  "@oneRmFrom": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "oneRmNoSets": "No hay series con peso de 1 a 12 repeticiones registradas en {exercise}.",
+  "@oneRmNoSets": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "oneRmErrorWeight": "Escribe el peso que levantaste.",
+  "oneRmErrorReps": "Las repeticiones deben estar entre 1 y {max}: con más, la estimación no es confiable.",
+  "@oneRmErrorReps": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "oneRmEstimated": "1RM estimado",
+  "oneRmAverageHint": "Promedio de las tres fórmulas",
+  "oneRmLessPrecise": "Con más de {reps} repeticiones la estimación es menos precisa.",
+  "@oneRmLessPrecise": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "oneRmTable": "Porcentajes de tu 1RM",
+  "oneRmTableHint": "Peso redondeado a {step} {unit} y repeticiones aproximadas.",
+  "@oneRmTableHint": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "oneRmColWeight": "Peso",
+  "oneRmColReps": "Reps",
+  "oneRmDisclaimer": "Es una estimación: las fórmulas pierden precisión con muchas repeticiones y varían según la persona y el ejercicio. Para probar un 1RM real, calienta bien y entrena con un compañero o con los seguros puestos.",
+  "introTagline": "Entrena · Registra · Avanza",
+  "introCopyright": "© 2027 Jose Luis Montero · Todos los derechos reservados.",
+  "toolBilbo": "Método Bilbo",
+  "toolBilboHint": "Creado por Jesús María Varela: una serie explosiva por sesión que sube de peso. Lleva tus ciclos y tu progresión.",
+  "bilboWhatIs": "¿Qué es el método Bilbo?",
+  "bilboWhatIsHint": "Creado por Jesús María Varela · Cómo funciona, cómo progresar y precauciones.",
+  "bilboPlans": "Tus planes",
+  "bilboNoPlans": "Aún no tienes planes. Crea uno para el ejercicio que quieras progresar, por ejemplo el press de banca.",
+  "bilboNewPlan": "Nuevo plan",
+  "bilboCycleN": "Ciclo {n}",
+  "@bilboCycleN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboNext": "Próxima serie: {weight}",
+  "@bilboNext": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "bilboCycleEnded": "Ciclo terminado",
+  "bilboExercise": "Ejercicio",
+  "bilboChooseExercise": "Elegir ejercicio",
+  "bilboStartWeight": "Peso inicial",
+  "bilboIncrement": "Aumento por sesión",
+  "bilboMinReps": "Mínimo de repeticiones",
+  "bilboSuggested": "Sugerido: {weight} (50 % de tu 1RM estimado de {oneRm})",
+  "@bilboSuggested": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "oneRm": {
+        "type": "String"
+      }
+    }
+  },
+  "bilboNoOneRm": "Sin series registradas de este ejercicio: escribe un peso con el que logres unas 25 a 35 repeticiones rápidas.",
+  "bilboCreate": "Crear plan",
+  "bilboErrorExercise": "Elige un ejercicio.",
+  "bilboErrorWeight": "Escribe un peso mayor que 0.",
+  "bilboErrorReps": "El mínimo debe estar entre 5 y 50.",
+  "bilboToday": "Hoy toca",
+  "bilboTodayHint": "Una sola serie, lo más rápido posible. No llegues al fallo: deja de 1 a 3 repeticiones en reserva.",
+  "bilboRegister": "Registrar serie",
+  "bilboRepsDone": "Repeticiones logradas",
+  "bilboWeightUsed": "Peso usado",
+  "bilboTooSoon": "Entrenaste este ejercicio hace {hours} h. El método pide al menos 48 h de descanso para el mismo músculo.",
+  "@bilboTooSoon": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboEndedTitle": "Terminó el ciclo {n}",
+  "@bilboEndedTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboEndedBody": "Lograste {reps, plural, =1{1 repetición} other{{reps} repeticiones}}, menos del mínimo de {min}. En este ciclo hiciste {sessions, plural, =1{1 sesión} other{{sessions} sesiones}} y llegaste a {best} con el mínimo.",
+  "@bilboEndedBody": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      },
+      "sessions": {
+        "type": "int"
+      },
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "bilboEndedNoBest": "Lograste {reps, plural, =1{1 repetición} other{{reps} repeticiones}}, menos del mínimo de {min}.",
+  "@bilboEndedNoBest": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboStartNext": "Empezar el ciclo {n}",
+  "@bilboStartNext": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboStartNextHint": "Jesús María Varela propone empezar el ciclo siguiente con el mismo peso inicial. Puedes cambiarlo.",
+  "bilboChart": "Peso de cada serie",
+  "bilboChartHint": "Cada ciclo va en un color.",
+  "bilboCycles": "Ciclos",
+  "bilboCycleSummary": "{sessions, plural, =1{1 sesión} other{{sessions} sesiones}} · de {start} a {last} · empezó con {reps} reps",
+  "@bilboCycleSummary": {
+    "placeholders": {
+      "sessions": {
+        "type": "int"
+      },
+      "start": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboCycleBest": "Mejor peso con el mínimo: {weight}",
+  "@bilboCycleBest": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "bilboSets": "Series registradas",
+  "bilboSetLine": "{weight} × {reps} reps",
+  "@bilboSetLine": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "bilboDeleteSet": "Borrar serie",
+  "bilboDeleteSetConfirm": "¿Borrar esta serie? El plan se recalcula sin ella.",
+  "bilboSettings": "Ajustes del plan",
+  "bilboArchive": "Archivar plan",
+  "bilboArchiveConfirm": "¿Archivar este plan? Ya no aparecerá en la lista. Puedes recuperarlo en Ajustes → Archivados.",
+  "bilboSuggestedRoutine": "Crear rutina sugerida",
+  "bilboRoutineName": "Bilbo · {exercise}",
+  "@bilboRoutineName": {
+    "placeholders": {
+      "exercise": {
+        "type": "String"
+      }
+    }
+  },
+  "bilboRoutineBilboNote": "Serie Bilbo: una sola, explosiva, sin llegar al fallo (1 a 3 en reserva). El peso lo indica Herramientas → Método Bilbo.",
+  "bilboRoutineWorkNote": "Trabajo de hipertrofia después de la serie Bilbo: 8 a 12 repeticiones con tu peso habitual.",
+  "bilboRoutineCreated": "Rutina creada en Rutinas.",
+  "bilboInfo1Title": "En qué consiste",
+  "bilboInfo1Body": "El método Bilbo fue creado por Jesús María Varela, campeón de press de banca. Al empezar el ejercicio haces una sola serie con un peso liviano, cerca del 50 % de tu máximo (1RM), y la haces lo más rápido posible: entre 15 y 50 repeticiones, en unos 30 a 45 segundos. En cada sesión subes un poco el peso. Con el tiempo esa misma serie te da fuerza y músculo con menos carga en las articulaciones.",
+  "bilboInfo2Title": "Cómo progresar",
+  "bilboInfo2Body": "1. Empieza con cerca del 50 % de tu 1RM: casi siempre salen de 25 a 35 repeticiones.\n2. En cada sesión sube el peso (2,5 kg es lo habitual) y repite la serie explosiva.\n3. Las repeticiones irán bajando. Mientras logres 15 o más, sigue subiendo.\n4. Cuando no llegues a 15, termina el ciclo.",
+  "bilboInfo3Title": "Ciclos",
+  "bilboInfo3Body": "Al terminar un ciclo empieza otro. Jesús María Varela propone volver al mismo peso inicial del primer ciclo: como ya eres más fuerte, harás más repeticiones y llegarás más lejos. Después de un par de ciclos puedes hacer una fase de fuerza o intentar tu 1RM.",
+  "bilboInfo4Title": "El resto de la sesión",
+  "bilboInfo4Body": "Después de la serie Bilbo sigue tu entrenamiento normal: de 5 a 10 series por músculo de 8 a 12 repeticiones. Haz la serie Bilbo unas 2 veces por semana y deja al menos 48 horas antes de volver a entrenar el mismo músculo. Funciona mejor si comes un poco por encima de tu gasto.",
+  "bilboInfo5Title": "Ejercicios",
+  "bilboInfo5Body": "Nació en el press de banca, pero sirve en ejercicios que puedas hacer de forma explosiva y segura: sentadilla, press militar, fondos, dominadas y máquinas.",
+  "bilboInfo6Title": "Precauciones",
+  "bilboInfo6Body": "• Calienta bien antes de la serie.\n• No llegues al fallo: deja de 1 a 3 repeticiones en reserva.\n• La técnica va antes que la velocidad.\n• Si tienes una lesión o dolor, consulta a un profesional.",
+  "bilboInfo7Title": "Qué dice la ciencia",
+  "bilboInfo7Body": "Un estudio de 2025 en la revista Applied Sciences (MDPI) comparó en powerlifters series iniciales livianas de muchas repeticiones con el entrenamiento pesado tradicional en press de banca y encontró mejoras parecidas de fuerza y tamaño muscular. No prueba exactamente el protocolo Bilbo, pero respalda la idea.",
+  "bilboInfoApp": "Cómo usarlo en AvanzarFIT",
+  "bilboInfoAppBody": "Crea un plan para un ejercicio: la app te sugiere el peso inicial con tu 1RM estimado. Cada vez que entrenes, registra las repeticiones de tu serie Bilbo y la app te dice el peso de la próxima. Cuando termine el ciclo verás su resumen y podrás empezar el siguiente. Con \"Crear rutina sugerida\" armas una rutina con la serie Bilbo y el trabajo de 8 a 12 repeticiones.",
+  "bilboSources": "Método creado por Jesús María Varela. Fuentes: BilboTeam (web oficial de Jesús María Varela), entrevista en Mundo Entrenamiento y el estudio de MDPI Applied Sciences (2025).",
+  "progressGroupByMuscle": "Grupo muscular",
+  "progressGroupByRoutine": "Rutina",
+  "progressGroupOther": "Otros",
+  "progressGroupNoRoutine": "Sin rutina",
+  "progressInRoutines": "Rutinas: {names}",
+  "@progressInRoutines": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutDuration": "Duración {time}",
+  "@workoutDuration": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "toolReport": "Informe de progreso",
+  "toolReportHint": "Tu resumen por semana, mes, año o fechas a tu gusto. Expórtalo como imagen o Excel.",
+  "reportFull": "Informe",
+  "reportCard": "Tarjeta",
+  "reportExportImage": "Exportar imagen",
+  "reportExportExcel": "Exportar Excel",
+  "reportSaved": "Informe guardado.",
+  "reportEmpty": "No hay entrenamientos terminados en este período.",
+  "reportOf": "Informe · {period}",
+  "@reportOf": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAge": "{years} años",
+  "@reportAge": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "reportGoal": "Objetivo: {goal}",
+  "@reportGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reportSummary": "Resumen",
+  "reportSessions": "sesiones",
+  "reportDuration": "duración total",
+  "reportSets": "series",
+  "reportVolume": "volumen ({unit})",
+  "@reportVolume": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTraining": "entrenando",
+  "reportVsPrevious": "{change} vs período anterior",
+  "@reportVsPrevious": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reportMuscles": "Series por grupo muscular (promedio semanal · meta {min}–{max})",
+  "@reportMuscles": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reportNoMuscles": "Sin series registradas por grupo muscular.",
+  "reportImproved": "Mejoraste",
+  "reportWorsened": "Bajaste",
+  "reportStable": "Sin cambios",
+  "reportExercise": "Ejercicio",
+  "reportBefore": "Antes",
+  "reportNow": "Ahora",
+  "reportChange": "Cambio",
+  "reportNoChanges": "Sin ejercicios para comparar con el período anterior.",
+  "reportCompareHint": "Mejor marca de cada ejercicio frente al período anterior de igual duración (1RM estimado, repeticiones, tiempo o ritmo).",
+  "reportGenerated": "Generado el {date}",
+  "@reportGenerated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportTopGains": "Top avances",
+  "reportMuscleGroups": "Grupos musculares",
+  "reportMuscleCount": "{ok} en la meta · {low} bajo · {high} alto",
+  "@reportMuscleCount": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "low": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      }
+    }
+  },
+  "xlsSummary": "Resumen",
+  "xlsMuscles": "Series por grupo",
+  "xlsExercises": "Ejercicios",
+  "xlsSessions": "Sesiones",
+  "xlsBodyWeight": "Peso corporal",
+  "xlsField": "Dato",
+  "xlsValue": "Valor",
+  "xlsName": "Nombre",
+  "xlsAge": "Edad",
+  "xlsHeight": "Estatura (cm)",
+  "xlsGoal": "Objetivo",
+  "xlsFrom": "Desde",
+  "xlsTo": "Hasta",
+  "xlsGenerated": "Generado",
+  "xlsPeriod": "Período",
+  "xlsDurationMin": "Duración total (min)",
+  "xlsVolume": "Volumen total ({unit})",
+  "@xlsVolume": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "xlsPrevVolume": "Volumen período anterior ({unit})",
+  "@xlsPrevVolume": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "xlsPrevSessions": "Sesiones período anterior",
+  "xlsMuscle": "Grupo muscular",
+  "xlsWeeklySets": "Series por semana",
+  "xlsStatus": "Estado",
+  "xlsMetric": "Medida",
+  "xlsChangePct": "Cambio %",
+  "xlsResult": "Resultado",
+  "xlsDate": "Fecha",
+  "xlsRoutine": "Rutina",
+  "xlsMinutes": "Minutos",
+  "xlsExerciseCount": "Ejercicios",
+  "xlsSets": "Series",
+  "xlsWeight": "Peso ({unit})",
+  "@xlsWeight": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "workoutFailure": "Serie al fallo",
+  "workoutFailureShort": "F",
+  "workoutTotals": "{sets, plural, =1{1 serie} other{{sets} series}} · {volume}",
+  "@workoutTotals": {
+    "placeholders": {
+      "sets": {
+        "type": "int"
+      },
+      "volume": {
+        "type": "String"
+      }
+    }
+  },
+  "presetsTitle": "Rutinas preestablecidas",
+  "presetsMenuHint": "20 programas listos: gimnasio, calistenia, bandas, running, ciclismo y natación.",
+  "presetsHint": "Incluyen los ejercicios con sus series o tiempos base. Las repeticiones, el peso y el descanso los ajustas tú en cada rutina.",
+  "presetsSets": "{count, plural, =1{1 serie} other{{count} series}}",
+  "@presetsSets": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "presetsAdd": "Agregar a mis rutinas",
+  "presetsAdded": "«{name}» quedó en tus rutinas.",
+  "@presetsAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "presetsEmptyButton": "Ver rutinas preestablecidas",
+  "areaBack": "Espalda",
+  "areaChest": "Pecho",
+  "areaCore": "Core",
+  "areaShoulders": "Hombros",
+  "areaArms": "Brazos",
+  "areaLegs": "Piernas",
+  "periodLastWeek": "Última semana",
+  "periodLast15": "Últimos 15 días",
+  "periodLastMonth": "Último mes",
+  "periodLast3m": "Últimos 3 meses",
+  "periodLast6m": "Últimos 6 meses",
+  "periodLastYear": "Último año",
+  "periodCurrent": "Actual",
+  "periodPrevious": "Anterior",
+  "periodWorkouts": "Entrenamientos",
+  "periodDuration": "Duración",
+  "periodSets": "Series",
+  "periodBest": "Mejor {metric}",
+  "@periodBest": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      }
+    }
+  },
+  "periodTitle": "Este período frente al anterior",
+  "workoutInProgress": "Entrenamiento en curso",
+  "workoutOpen": "Abrir",
+  "workoutClear": "Limpiar",
+  "workoutCleared": "Repeticiones borradas",
+  "undo": "Deshacer",
+  "routineEmptyCannotStart": "Esta rutina no tiene ejercicios. Agrega al menos uno para poder empezarla.",
+  "routineAddExercises": "Agregar ejercicios",
+  "homeTipTitle": "Consejo",
+  "homeTipNext": "Otro consejo",
+  "disciplineSwimming": "Natación",
+  "measureSwim": "Natación (repeticiones × distancia)",
+  "swimBlockWarmup": "Calentamiento",
+  "swimBlockDrill": "Técnica",
+  "swimBlockKick": "Patada",
+  "swimBlockPull": "Tracción",
+  "swimBlockMain": "Principal",
+  "swimBlockCooldown": "Vuelta a la calma",
+  "swimBlock": "Bloque",
+  "swimReps": "Repeticiones",
+  "swimDistance": "Distancia de cada una",
+  "swimSendOff": "Salida cada",
+  "swimRest": "Descanso",
+  "swimTime": "Tiempo promedio por repetición",
+  "swimTimeHint": "m:ss",
+  "swimSetTitle": "{reps} × {distance}",
+  "@swimSetTitle": {
+    "placeholders": {
+      "reps": {
+        "type": "int"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "swimSendOffShort": "Salida {time}",
+  "@swimSendOffShort": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "swimRestShort": "Descanso {time}",
+  "@swimRestShort": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "swimTimeShort": "Tiempo {time}",
+  "@swimTimeShort": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "swimTotals": "Total {distance} · {lengths} largos",
+  "@swimTotals": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "lengths": {
+        "type": "String"
+      }
+    }
+  },
+  "swimPaceAvg": "Ritmo medio {pace}",
+  "@swimPaceAvg": {
+    "placeholders": {
+      "pace": {
+        "type": "String"
+      }
+    }
+  },
+  "swimEditTitle": "Serie de natación",
+  "swimAddSet": "Agregar serie",
+  "swimSendOffOrRest": "Usa salida cada (intervalo fijo) o descanso entre repeticiones.",
+  "settingsPool": "Piscina",
+  "settingsPoolHint": "Para natación: distancias y ritmo por 100.",
+  "poolUnitM": "Metros",
+  "poolUnitYd": "Yardas",
+  "poolLength": "Largo de la piscina",
+  "metricSwimDistance": "Distancia",
+  "metricSwimPace": "Ritmo /100",
+  "cssTitle": "Velocidad crítica de nado (CSS)",
+  "cssSubtitle": "Tu ritmo umbral por 100 a partir de un test de 400 y 200",
+  "cssIntro": "Calienta bien y nada 400 al máximo; descansa de 5 a 10 minutos y nada 200 al máximo. Escribe los dos tiempos.",
+  "css400": "Tiempo en 400",
+  "css200": "Tiempo en 200",
+  "cssResult": "Tu CSS",
+  "cssZones": "Ritmos de entrenamiento por 100",
+  "cssZoneEasy": "Suave / técnica",
+  "cssZoneEndurance": "Resistencia",
+  "cssZoneThreshold": "Umbral (CSS)",
+  "cssZoneVo2": "VO₂ máx / velocidad",
+  "cssSendOff": "Salida sugerida para 100 a ritmo CSS: {time}",
+  "@cssSendOff": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cssInvalid": "El tiempo de 400 debe ser mayor que el de 200.",
+  "cssShortTitle": "Natación · CSS",
+  "workoutCountMenu": "Opciones de repeticiones",
+  "workoutResetCounts": "Restablecer",
+  "workoutCountsReset": "Repeticiones restablecidas",
+  "routineDeleteTitle": "¿Eliminar «{name}»?",
+  "@routineDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "routineDeleteWarning": "La rutina se borra para siempre, con sus ejercicios y su día en el plan semanal. No se puede deshacer.",
+  "routineDeleteHistory": "Tiene {count, plural, =1{1 entrenamiento} other{{count} entrenamientos}} en el historial. Si no los borras, quedan como entrenamiento libre.",
+  "@routineDeleteHistory": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routineDeleteHistoryToo": "Borrar también {count, plural, =1{ese entrenamiento} other{esos {count} entrenamientos}} (se pierde ese historial)",
+  "@routineDeleteHistoryToo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routineDeleteArchiveHint": "Si solo quieres quitarla de la lista sin perder nada, usa Archivar.",
+  "bodyCompositionTitle": "Composición corporal (opcional)",
+  "bodyCompositionHint": "El peso solo no dice si subiste músculo o grasa. Si tu báscula o tu examen te dan estos datos, regístralos con el mismo pesaje.",
+  "bodyMuscleField": "Masa muscular ({unit})",
+  "@bodyMuscleField": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyFatField": "Grasa corporal (%)",
+  "bodySkeletalField": "Masa esquelética ({unit})",
+  "@bodySkeletalField": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyMassTooHigh": "No puede ser mayor que el peso total",
+  "bodyMuscle": "Masa muscular",
+  "bodyFat": "Grasa corporal",
+  "bodySkeletal": "Masa esquelética",
+  "weightUnitMenu": "Unidad de peso de este ejercicio",
+  "weightUnitUse": "Anotar en {unit}",
+  "@weightUnitUse": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "weightUnitFix": "Lo escrito estaba en {unit}",
+  "@weightUnitFix": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "weightUnitFixed": "Pesos corregidos: ahora en {unit}",
+  "@weightUnitFixed": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "restStartButton": "Empezar descanso",
+  "bodyAssessmentTitle": "Evaluación",
+  "bodyBmi": "Índice de masa corporal (IMC)",
+  "bodyFfmi": "Índice de masa libre de grasa",
+  "bodyBmiLevel": "{level, select, low{Bajo} normal{Normal} high{Sobrepeso} other{Obesidad}}",
+  "@bodyBmiLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyLevel": "{level, select, low{Bajo} normal{Normal} high{Alto} veryHigh{Muy alto} other{Excelente}}",
+  "@bodyLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyChangeSince": "Desde el {date}: masa sin grasa {lean} · grasa {fat}",
+  "@bodyChangeSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "lean": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      }
+    }
+  },
+  "bodyAssessmentNeedsFat": "Registra la grasa corporal para saber si lo que cambia es músculo o grasa.",
+  "bodyAssessmentNeedsProfile": "Completa tu fecha de nacimiento, sexo y estatura en el perfil para ver la evaluación completa.",
+  "bodyAssessmentOpenProfile": "Abrir perfil",
+  "bodyAssessmentNote": "El IMC no distingue músculo de grasa. El índice de masa libre de grasa (peso sin grasa ÷ estatura²) muestra cuánto músculo tienes para tu estatura. Rangos: IMC de la OMS, grasa por sexo y edad (Gallagher, 2000) y masa libre de grasa normal según Kyle y Schutz (2003). Es una guía, no un diagnóstico.",
+  "nutriTitle": "Calculadora nutricional",
+  "nutriHint": "592 alimentos: porciones, plato, vitaminas y plato saludable",
+  "nutriSearch": "Buscar alimento",
+  "nutriGroup": "Grupo",
+  "nutriAllGroups": "Todos",
+  "nutriResults": "{count, plural, =1{1 alimento} other{{count} alimentos}}",
+  "@nutriResults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nutriNoResults": "Ningún alimento coincide con la búsqueda.",
+  "nutriPer100": "{kcal} kcal/100 g",
+  "@nutriPer100": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriChoose": "Elige un alimento de la lista.",
+  "nutriQty": "Cantidad",
+  "nutriMeasure": "Medida",
+  "nutriTypeNumber": "Escribe un número.",
+  "nutriGramsMl": "= {grams} g · {ml} ml",
+  "@nutriGramsMl": {"placeholders": {"grams": {"type": "String"}, "ml": {"type": "String"}}},
+  "nutriGrams": "= {grams} g",
+  "@nutriGrams": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriMacros": "{kcal} kcal · Proteína {protein} g · Grasa {fat} g · Carbohidratos {carbs} g · Fibra {fiber} g",
+  "@nutriMacros": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      },
+      "carbs": {
+        "type": "String"
+      },
+      "fiber": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriTotal": "Total: {line}",
+  "@nutriTotal": {
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriSplit": "Calorías de: proteína {protein} % · grasa {fat} % · carbohidratos {carbs} %",
+  "@nutriSplit": {
+    "placeholders": {
+      "protein": {
+        "type": "String"
+      },
+      "fat": {
+        "type": "String"
+      },
+      "carbs": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriAdd": "Agregar al plato",
+  "nutriAdded": "{food}: agregado al plato",
+  "@nutriAdded": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriSource": "Fuente: USDA FoodData Central",
+  "nutriSourceRecord": "USDA FoodData Central · registro {id}",
+  "@nutriSourceRecord": {
+    "placeholders": {
+      "id": {
+        "type": "int"
+      }
+    }
+  },
+  "nutriSourceCopied": "Enlace al registro del USDA copiado",
+  "nutriPlate": "Plato",
+  "nutriClear": "Vaciar",
+  "nutriEmpty": "El plato está vacío: elige un alimento y pulsa Agregar al plato.",
+  "nutriItem": "{qty} × {measure} · {grams} g · {kcal} kcal",
+  "@nutriItem": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "measure": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriGoal": "Este plato cubre el {kcalPct} % de tu meta de {kcal} kcal y el {proteinPct} % de tus {protein} g de proteína.",
+  "@nutriGoal": {
+    "placeholders": {
+      "kcalPct": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      },
+      "proteinPct": {
+        "type": "String"
+      },
+      "protein": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriGoalMissing": "Completa Calorías y proteína para ver cuánto de tu meta del día cubre este plato.",
+  "nutriMicros": "Vitaminas y minerales",
+  "nutriMinerals": "Minerales",
+  "nutriVitamins": "Vitaminas",
+  "nutriAmount": "Cantidad",
+  "nutriDaily": "% del día",
+  "nutriMicroNote": "«—»: el USDA no tiene el dato (no significa cero). «≥»: a algún alimento del plato le falta el dato, así que la suma es un mínimo. % del día: valor diario de las etiquetas de la FDA para adultos; el del sodio es un límite que no conviene pasar. Fuente: USDA FoodData Central. No sustituye la indicación de un médico o nutricionista.",
+  "nutriHealthyPlate": "Plato saludable",
+  "nutriModelMinsa": "Minsa (Perú)",
+  "nutriModelHarvard": "Harvard y Canadá",
+  "nutriModelMinsaHint": "La mitad de verduras, un cuarto de proteínas y un cuarto de carbohidratos. La fruta y los frutos secos van fuera del plato; las legumbres cuentan como carbohidrato.",
+  "nutriModelHarvardHint": "La mitad de verduras, un cuarto de proteínas y un cuarto de carbohidratos. La fruta va con las verduras; las legumbres y los frutos secos, con las proteínas.",
+  "nutriPlateCheckEmpty": "Agrega alimentos al plato para compararlo con el plato saludable: la mitad de verduras, un cuarto de proteínas y un cuarto de carbohidratos.",
+  "nutriPartVegetables": "Verduras",
+  "nutriPartProteins": "Proteínas",
+  "nutriPartCarbs": "Carbohidratos",
+  "nutriChartHint": "Anillo: la meta · Centro: tu plato",
+  "unitM": "Metros",
+  "restAfterSet": "Comenzar al finalizar la serie",
+  "restAfterSetHint": "El descanso empieza solo cada vez que marcas una serie como hecha, en este entrenamiento.",
+  "restApply": "Aplicar",
+  "restAutoSet": "Descanso automático: {time} al marcar cada serie",
+  "@restAutoSet": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryTitle": "Resumen",
+  "summaryDone": "¡Entrenamiento terminado!",
+  "summaryDuration": "Tiempo total",
+  "summarySetsLabel": "Series",
+  "summaryVolumeLabel": "Volumen total",
+  "summaryImprovements": "Mejoras frente a la vez anterior",
+  "summaryNoImprovements": "Esta vez no superaste tu marca anterior en ningún ejercicio. ¡La constancia también cuenta!",
+  "summaryImprovementLine": "{metric}: {before} → {after}",
+  "@summaryImprovementLine": {
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryRecord": "Récord",
+  "summaryClose": "Listo",
+  "scheduleRestDay": "Descanso",
+  "homeRestDay": "Hoy es día de descanso",
+  "calendarTitle": "Calendario de entrenamientos",
+  "calendarPrev": "Mes anterior",
+  "calendarNext": "Mes siguiente",
+  "calendarMonthCount": "{count, plural, =0{Sin entrenamientos este mes} =1{1 entrenamiento este mes} other{{count} entrenamientos este mes}}",
+  "@calendarMonthCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarMonthList": "Entrenamientos del mes",
+  "calendarNothing": "No hay entrenamientos.",
+  "calendarRestDay": "Día de descanso.",
+  "workoutNoTime": "Sin tiempo",
+  "workoutTimeOptional": "Tiempo (mm:ss, opcional)",
+  "workoutTimeOptionalHint": "Si no lo sabes, déjalo vacío: al terminar lo confirmas.",
+  "routeConfirmTitle": "Confirma tu recorrido",
+  "routeConfirmHint": "Ajusta el tiempo real si terminaste antes de pulsar Terminar.",
+  "summaryCardioTime": "Tiempo del recorrido",
+  "summaryDistance": "Distancia",
+  "summarySpeed": "Velocidad promedio",
+  "summarySwimTime": "Tiempo nadando",
+  "reportByMuscle": "Ejercicios por grupo muscular",
+  "reportTotalReps": "Reps totales",
+  "reportMaxWeight": "Peso máx.",
+  "reportMaxReps": "Rep. máx.",
+  "reportOtherMuscles": "Otros",
+  "reportDistances": "Recorridos",
+  "reportDetailTitle": "Detalle del entrenamiento",
+  "reportSet": "Serie",
+  "reportWeight": "Peso",
+  "reportRest": "Descanso",
+  "reportWarmup": "calent.",
+  "reportFailure": "fallo",
+  "reportSegment": "Tramo",
+  "reportDetail": "Detalle",
+  "reportRoutine": "Rutina",
+  "reportAllRoutines": "Todas las rutinas",
+  "reportCustomize": "Personalizar informe",
+  "reportCustomizeTitle": "¿Qué incluir en el informe?",
+  "reportOptByMuscle": "Ejercicios por grupo muscular",
+  "reportOptTotalReps": "Total de repeticiones por ejercicio",
+  "reportOptMaxWeight": "Peso máximo por ejercicio",
+  "reportOptMaxReps": "Repetición máxima por ejercicio",
+  "reportOptDistances": "Recorridos (running, ciclismo, natación)",
+  "reportOptRest": "Descanso real entre series (en el detalle)",
+  "reportOptRestHint": "Tiempo entre una serie marcada y la siguiente.",
+  "reportDay": "Elegir día",
+  "reportCycle": "Ciclo de división",
+  "reportCycleOf": "Ciclo {split}",
+  "@reportCycleOf": {
+    "placeholders": {
+      "split": {
+        "type": "String"
+      }
+    }
+  },
+  "reportCycleNone": "Aún no hay entrenamientos de esa división.",
+  "reportCycleChoose": "Elige una división",
+  "nutriSaveTitle": "Guardar plato",
+  "nutriSaveName": "Nombre del plato",
+  "nutriSaveNameMissing": "Escribe un nombre.",
+  "nutriMealTime": "Tiempo de comida",
+  "nutriSaved": "Plato «{name}» guardado",
+  "@nutriSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "nutriMyPlates": "Mis platos",
+  "nutriNoSaved": "Aún no tienes platos guardados. Arma un plato y toca Guardar plato.",
+  "nutriProteinShort": "proteína",
+  "mealBreakfast": "Desayuno",
+  "mealMidMorning": "Media mañana",
+  "mealBrunch": "Brunch",
+  "mealLunch": "Almuerzo",
+  "mealAfternoon": "Media tarde",
+  "mealDinner": "Cena",
+  "reportDayName": "Día",
+  "reportPeriod": "Período",
+  "reportDetailedOf": "Informe detallado · {period}",
+  "@reportDetailedOf": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "reportNoRoute": "Sin recorrido registrado",
+  "reportSwimDistance": "Distancia nadada",
+  "reportSplit": "División: {split}",
+  "@reportSplit": {
+    "placeholders": {
+      "split": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeToday": "Hoy",
+  "reportOptGeneralSummary": "Resumen inicial general",
+  "reportOptGeneralSummaryHint": "Sesiones, tiempo, volumen y series de todas las disciplinas",
+  "reportOptDistanceSummary": "Resumen inicial de recorridos",
+  "reportOptDistanceSummaryHint": "Distancia, tiempo y velocidad promedio de running, ciclismo y natación",
+  "archivedTitle": "Archivados",
+  "archivedRestore": "Restaurar",
+  "archivedRestored": "«{name}» volvió a su lista.",
+  "@archivedRestored": {"placeholders": {"name": {"type": "String"}}},
+  "archivedEmpty": "No tienes nada archivado.",
+  "archivedSplits": "Divisiones",
+  "archivedSplitHint": "Vuelve sin rutinas: agrégalas al editarla.",
+  "welcomeSkip": "Saltar",
+  "welcomeNext": "Siguiente",
+  "welcomeDone": "Listo",
+  "settingsGuide": "Ver la guía de inicio",
+  "manualTitle": "Manual de uso",
+  "manualSearch": "Buscar en el manual",
+  "manualNoResults": "Nada coincide con la búsqueda.",
+  "manualZoom": "Ampliar",
+  "welcomeLogTitle": "Registra",
+  "welcomeLogBody": "Anota cada serie en segundos.",
+  "welcomeLogArt": "Una persona levanta una barra y su serie queda marcada.",
+  "welcomeImproveTitle": "Supérate",
+  "welcomeImproveBody": "Ves lo que hiciste la última vez y vas por más.",
+  "welcomeImproveArt": "La misma persona levantó 40 kg la última vez y 42,5 kg hoy.",
+  "welcomeDisciplinesTitle": "A tu manera",
+  "welcomeDisciplinesBody": "Cada disciplina mide tu progreso a su modo.",
+  "welcomeDisciplinesArt": "Gimnasio, calistenia, running, ciclismo y natación, cada una con su medida.",
+  "welcomeProgressTitle": "Mira tu avance",
+  "welcomeProgressBody": "Récords, gráficas e informes de tu esfuerzo.",
+  "welcomeProgressArt": "Una gráfica sube hasta un récord y una persona levanta un trofeo.",
+  "welcomeLastTime": "Última vez",
+  "welcomeToday": "Hoy",
+  "welcomeRecord": "Récord",
+  "welcomeMeasureWeight": "Peso",
+  "welcomeMeasureReps": "Repeticiones",
+  "welcomeMeasurePace": "Ritmo",
+  "welcomeMeasureDistance": "Distancia",
+  "welcomeMeasureTime": "Tiempo",
+  "welcomeStartTitle": "¿Cómo quieres empezar?",
+  "welcomeStartBody": "Puedes cambiarlo todo después en Ajustes.",
+  "welcomeStartProfile": "Crear mi perfil",
+  "welcomeStartSkip": "Empezar sin perfil",
+  "welcomeStartImport": "Ya tengo una copia de seguridad",
+  "welcomeProfileTitle": "Tu perfil",
+  "welcomeProfileBody": "Lo justo para empezar. El resto lo completas cuando quieras.",
+  "welcomeProfileDisciplines": "¿Qué entrenas?",
+  "welcomeProfileWeight": "Peso corporal ({unit}, opcional)",
+  "@welcomeProfileWeight": {"placeholders": {"unit": {"type": "String"}}},
+  "welcomeProfileSave": "Empezar",
+  "settingsTraining": "Entrenamiento",
+  "settingsProgression": "Sugerir progresión",
+  "settingsProgressionHint": "En cada ejercicio, qué intentar hoy según tus últimas veces. Tú decides si lo aplicas.",
+  "settingsRir": "Anotar el esfuerzo (RIR)",
+  "settingsRirHint": "Al marcar una serie, te pregunta cuántas repeticiones más habrías podido hacer.",
+  "rirQuestion": "¿Cuántas más podías hacer?",
+  "rirValue": "RIR {n}",
+  "@rirValue": {"placeholders": {"n": {"type": "String"}}},
+  "rirMenu": "Esfuerzo (RIR)",
+  "hintApply": "Aplicar",
+  "hintApplied": "Sugerencia aplicada a las series sin marcar.",
+  "hintGoal": "Hoy: {goal}",
+  "@hintGoal": {"placeholders": {"goal": {"type": "String"}}},
+  "hintUp": "Hoy: sube a {goal}",
+  "@hintUp": {"placeholders": {"goal": {"type": "String"}}},
+  "hintUpBand": "Hoy: banda más fuerte × {reps}",
+  "@hintUpBand": {"placeholders": {"reps": {"type": "int"}}},
+  "hintUpEach": "Hoy: sube {weight} en cada serie",
+  "@hintUpEach": {"placeholders": {"weight": {"type": "String"}}},
+  "hintDown": "Hoy: baja a {goal}",
+  "@hintDown": {"placeholders": {"goal": {"type": "String"}}},
+  "hintDownEach": "Hoy: baja un 10 % en cada serie",
+  "hintRepEach": "Hoy: busca 1 repetición más por serie",
+  "hintHoldEach": "Hoy: busca 5 s más por serie",
+  "hintCompleteSets": "Hoy: completa las {n} series",
+  "@hintCompleteSets": {"placeholders": {"n": {"type": "int"}}},
+  "hintRepeat": "Hoy: repite lo de la última vez",
+  "hintTime": "{distance} en {time} o menos",
+  "@hintTime": {"placeholders": {"distance": {"type": "String"}, "time": {"type": "String"}}},
+  "hintWhyTop": "Llegaste a {n} repeticiones en todas las series.",
+  "@hintWhyTop": {"placeholders": {"n": {"type": "int"}}},
+  "hintWhyTopBody": "Ya dominas {n} repeticiones: agrega lastre o pasa a una variante más difícil.",
+  "@hintWhyTopBody": {"placeholders": {"n": {"type": "int"}}},
+  "hintWhyTopBand": "Ya dominas {n} repeticiones: pasa a una banda con más resistencia.",
+  "@hintWhyTopBand": {"placeholders": {"n": {"type": "int"}}},
+  "toolConcepts": "Conceptos de entrenamiento",
+  "toolConceptsHint": "RIR, fallo, 1RM, sobrecarga, descarga y más, explicados claro",
+  "conceptsSearch": "Buscar concepto, sigla o tema (ej. RIR, deload, creatina)",
+  "conceptsEmpty": "No hay conceptos que coincidan con tu búsqueda.",
+  "conceptsCount": "{count, plural, =1{1 concepto} other{{count} conceptos}}",
+  "@conceptsCount": {"placeholders": {"count": {"type": "int"}}},
+  "conceptsTopicAll": "Todos",
+  "conceptsTopicStrength": "Fuerza y series",
+  "conceptsTopicProgression": "Progresión y descanso",
+  "conceptsTopicTimer": "Timer y cardio",
+  "conceptsTopicNutrition": "Cuerpo y nutrición",
+  "conceptSummaryTitle": "En pocas palabras",
+  "conceptDetailTitle": "Cómo funciona y puntos clave",
+  "conceptExampleTitle": "Ejemplo práctico",
+  "conceptInAppTitle": "En AvanzarFIT",
+  "conceptRelatedTitle": "Conceptos relacionados",
+  "conceptDisclaimer": "Guía educativa general: no reemplaza la valoración individual de un entrenador, nutricionista, fisioterapeuta o médico.",
+  "conceptOpenTool": "{target, select, oneRm{Abrir calculadora 1RM} creatine{Abrir calculadora de creatina} energy{Abrir calorías y proteína} nutrition{Abrir calculadora nutricional} bilbo{Abrir método Bilbo} css{Abrir ritmos de natación (CSS)} timer{Ir al Timer} body{Ir a Progreso → Cuerpo} measurements{Ir a Medidas corporales} goals{Ir a Metas} routines{Ir a Rutinas} other{Ir a Ajustes}}",
+  "@conceptOpenTool": {"placeholders": {"target": {"type": "String"}}},
+  "hintWhyReserve": "Te sobraron 3 o más repeticiones en cada serie.",
+  "hintWhyBelow": "Cuando llegues a {n} en todas, subes de peso.",
+  "@hintWhyBelow": {"placeholders": {"n": {"type": "int"}}},
+  "hintWhyBelowBody": "Tu próxima meta es {n} en todas las series.",
+  "@hintWhyBelowBody": {"placeholders": {"n": {"type": "int"}}},
+  "hintRepBelow": "Hoy: 1 repetición más en las series por debajo de {n}",
+  "@hintRepBelow": {"placeholders": {"n": {"type": "int"}}},
+  "hintRange": "Rango: {min} a {max}.",
+  "@hintRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "hintWhyStalled": "Llevas 3 sesiones sin mejorar: baja un poco y vuelve a subir.",
+  "hintWhyFailure": "La última vez llegaste al fallo: afianza este peso antes de subir.",
+  "hintWhyLayoff": "Llevas {n} días sin hacerlo: retoma con calma.",
+  "@hintWhyLayoff": {"placeholders": {"n": {"type": "int"}}},
+  "hintWhyMissing": "La última vez te faltaron series.",
+  "hintWhyHold": "Un poco más que la última vez.",
+  "hintWhyDistance": "Un poco más lejos que la última vez.",
+  "hintWhyPace": "Ya cubres la distancia de tu rutina: ahora mejora el tiempo.",
+  "hintWhyWeekly": "Ya subiste esta semana: deja que el cuerpo se adapte.",
+  "hintWhySwimPace": "Un poco más rápido en cada repetición.",
+  "hintWhySwimReps": "Una repetición más que la última vez.",
+  "stepMenu": "Sugerencia de progresión…",
+  "stepEnabled": "Sugerir en este ejercicio",
+  "stepField": "Subir de a ({unit})",
+  "@stepField": {"placeholders": {"unit": {"type": "String"}}},
+  "stepHint": "Vacío: {step}, el paso normal.",
+  "@stepHint": {"placeholders": {"step": {"type": "String"}}},
+  "supersetTitle": "Superserie {letter}",
+  "@supersetTitle": {"placeholders": {"letter": {"type": "String"}}},
+  "supersetRound": "Ronda {n} de {total}",
+  "@supersetRound": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "supersetNext": "sigue {label}",
+  "@supersetNext": {"placeholders": {"label": {"type": "String"}}},
+  "supersetDone": "completa",
+  "supersetLink": "Unir con el siguiente",
+  "supersetUnlink": "Separar del siguiente",
+  "supersetUnlinkPrevious": "Separar del anterior",
+  "supersetNoRest": "Sin descanso: sigue {label}",
+  "@supersetNoRest": {"placeholders": {"label": {"type": "String"}}},
+  "supersetRest": "Tras la ronda: {rest}",
+  "@supersetRest": {"placeholders": {"rest": {"type": "String"}}},
+  "measureSite": "{site, select, neck {Cuello} chest {Pecho} waist {Cintura} hip {Cadera} armLeft {Brazo izquierdo} armRight {Brazo derecho} thighLeft {Muslo izquierdo} thighRight {Muslo derecho} calfLeft {Pantorrilla izquierda} calfRight {Pantorrilla derecha} other {}}",
+  "@measureSite": {"placeholders": {"site": {"type": "String"}}},
+  "measureHow": "{site, select, neck {Debajo de la nuez.} chest {A la altura de los pezones, al soltar el aire.} waist {A la altura del ombligo, sin meter el abdomen.} hip {En la parte más ancha de los glúteos.} armLeft {En la parte más gruesa, siempre igual: relajado o contraído.} armRight {Igual que el izquierdo.} thighLeft {En la parte más gruesa, de pie.} thighRight {Igual que el izquierdo.} calfLeft {En la parte más gruesa, de pie.} calfRight {Igual que la izquierda.} other {}}",
+  "@measureHow": {"placeholders": {"site": {"type": "String"}}},
+  "measuresTitle": "Medidas corporales",
+  "measuresHint": "Cuello, pecho, cintura, cadera, brazos y piernas.",
+  "measuresLast": "Última: {date}",
+  "@measuresLast": {"placeholders": {"date": {"type": "String"}}},
+  "measuresAdd": "Registrar medidas",
+  "measuresTip": "Mide solo lo que quieras, sin apretar la cinta y a la misma hora del día.",
+  "measuresPick": "Toca una parte del cuerpo para ver su avance.",
+  "measuresNone": "Aún no has registrado esta medida.",
+  "measuresNeedOne": "Escribe al menos una medida.",
+  "measuresField": "{site} ({unit})",
+  "@measuresField": {"placeholders": {"site": {"type": "String"}, "unit": {"type": "String"}}},
+  "measuresPrevious": "Última vez: {value}",
+  "@measuresPrevious": {"placeholders": {"value": {"type": "String"}}},
+  "measuresChange": "{change} desde el {date}",
+  "@measuresChange": {"placeholders": {"change": {"type": "String"}, "date": {"type": "String"}}},
+  "measuresNoChange": "Sin cambio desde el {date}",
+  "@measuresNoChange": {"placeholders": {"date": {"type": "String"}}},
+  "measuresSides": "Diferencia entre lados: {value}",
+  "@measuresSides": {"placeholders": {"value": {"type": "String"}}},
+  "measuresHistory": "Historial",
+  "measuresDeleted": "Medida borrada.",
+  "measuresFront": "Vista de frente: tu lado derecho está a la izquierda del dibujo.",
+  "whtrTitle": "Cintura y estatura",
+  "whtrBelow": "Tu cintura mide menos de la mitad de tu estatura.",
+  "whtrAbove": "Tu cintura mide la mitad de tu estatura o más.",
+  "whtrNote": "Como referencia general para adultos, se sugiere mantenerla por debajo de la mitad (0,5). No es un diagnóstico: consulta a un profesional de la salud si tienes dudas.",
+  "whtrNeeds": "Agrega tu estatura en el perfil para compararla con tu cintura.",
+  "goalBodyWeight": "Peso corporal",
+  "goalsTitle": "Metas",
+  "goalsEmpty": "Aún no tienes metas. Crea una y su avance se calculará solo con lo que registras.",
+  "goalsNew": "Nueva meta",
+  "goalsEdit": "Editar meta",
+  "goalsActive": "En curso",
+  "goalsAchieved": "Logradas",
+  "goalsAchievedOn": "Lograda: {date}",
+  "@goalsAchievedOn": {"placeholders": {"date": {"type": "String"}}},
+  "goalsDone": "¡Meta cumplida!",
+  "goalsDoneNamed": "¡Meta cumplida! {name}",
+  "@goalsDoneNamed": {"placeholders": {"name": {"type": "String"}}},
+  "goalsDeleted": "Meta eliminada.",
+  "goalsSeeAll": "Ver metas",
+  "goalsPin": "Mostrar en Inicio",
+  "goalsUnpin": "Quitar de Inicio",
+  "goalsPinFull": "En Inicio caben dos metas. Quita una para mostrar esta.",
+  "goalsNow": "Ahora: {value}",
+  "@goalsNow": {"placeholders": {"value": {"type": "String"}}},
+  "goalsNoData": "Sin registros todavía",
+  "goalsDaysLeft": "{days, plural, =0{Vence hoy} =1{Queda 1 día} other{Quedan {days} días}}",
+  "@goalsDaysLeft": {"placeholders": {"days": {"type": "int"}}},
+  "goalsOverdue": "Venció: {date}",
+  "@goalsOverdue": {"placeholders": {"date": {"type": "String"}}},
+  "goalType": "{type, select, strength{Fuerza} reps{Repeticiones o tiempo} distance{Distancia} body{Cuerpo} other{Constancia}}",
+  "@goalType": {"placeholders": {"type": {"type": "String"}}},
+  "goalTypeHint": "{type, select, strength{Levantar un peso en un ejercicio.} reps{Más repeticiones o más tiempo en una serie.} distance{Correr, pedalear o nadar una distancia en una sesión.} body{Peso, grasa corporal o una medida.} other{Entrenar varios días por semana, varias semanas seguidas.}}",
+  "@goalTypeHint": {"placeholders": {"type": {"type": "String"}}},
+  "goalWrongExercise": "{type, select, strength{Elige un ejercicio con peso.} reps{Elige un ejercicio de repeticiones o de tiempo sostenido.} other{Elige un ejercicio de running, ciclismo o natación.}}",
+  "@goalWrongExercise": {"placeholders": {"type": {"type": "String"}}},
+  "goalPickExercise": "Elige un ejercicio",
+  "goalWeight": "Peso ({unit})",
+  "@goalWeight": {"placeholders": {"unit": {"type": "String"}}},
+  "goalMinReps": "Repeticiones con ese peso",
+  "goalReps": "Repeticiones en una serie",
+  "goalHold": "Tiempo en una serie",
+  "goalDistance": "Distancia ({unit})",
+  "@goalDistance": {"placeholders": {"unit": {"type": "String"}}},
+  "goalTime": "Tiempo máximo (opcional)",
+  "goalTimeHint": "Ej.: 25:00 o 1:05:00",
+  "goalWhat": "Qué quieres cambiar",
+  "goalTarget": "Valor que quieres alcanzar ({unit})",
+  "@goalTarget": {"placeholders": {"unit": {"type": "String"}}},
+  "goalDaysPerWeek": "Días por semana",
+  "goalWeeks": "Semanas seguidas",
+  "goalDeadline": "Fecha límite (opcional)",
+  "goalNoDeadline": "Sin fecha",
+  "goalClearDeadline": "Quitar fecha",
+  "goalBaselineBest": "Tu mejor registro de los últimos 3 meses: {value}",
+  "@goalBaselineBest": {"placeholders": {"value": {"type": "String"}}},
+  "goalBaselineLast": "Tu último registro: {value}",
+  "@goalBaselineLast": {"placeholders": {"value": {"type": "String"}}},
+  "goalAlready": "Ya lo tienes. Escribe un valor mejor.",
+  "goalLowBmi": "Ese peso queda por debajo del rango de referencia para tu estatura. Consulta a un profesional de la salud antes de buscarlo.",
+  "goalWeightReps": "{weight} × {reps}",
+  "@goalWeightReps": {"placeholders": {"weight": {"type": "String"}, "reps": {"type": "int"}}},
+  "goalRepsValue": "{n, plural, =1{1 repetición} other{{n} repeticiones}}",
+  "@goalRepsValue": {"placeholders": {"n": {"type": "int"}}},
+  "goalDistanceIn": "{distance} en {time}",
+  "@goalDistanceIn": {"placeholders": {"distance": {"type": "String"}, "time": {"type": "String"}}},
+  "goalConsistencyName": "Entrenar con constancia",
+  "goalConsistencyTarget": "{days, plural, =1{1 día} other{{days} días}} por semana, {weeks, plural, =1{1 semana} other{{weeks} semanas seguidas}}",
+  "@goalConsistencyTarget": {"placeholders": {"days": {"type": "int"}, "weeks": {"type": "int"}}},
+  "goalConsistencyNow": "Semanas: {done} de {weeks} · Esta semana: {days} de {target}",
+  "@goalConsistencyNow": {"placeholders": {"done": {"type": "int"}, "weeks": {"type": "int"}, "days": {"type": "int"}, "target": {"type": "int"}}},
+  "techniqueTitle": "Técnica",
+  "techniqueSee": "Ver técnica",
+  "techniqueMain": "Trabaja: {muscles}",
+  "@techniqueMain": {"placeholders": {"muscles": {"type": "String"}}},
+  "techniqueAlso": "También: {muscles}",
+  "@techniqueAlso": {"placeholders": {"muscles": {"type": "String"}}},
+  "techniqueSteps": "Cómo se hace",
+  "techniqueErrors": "Errores comunes",
+  "techniqueTip": "Consejo de seguridad",
+  "techniqueNote": "Es una guía general y no reemplaza a un entrenador. Si sientes dolor, detente y consulta a un profesional.",
+  "timerRepeat": "Repetir la secuencia",
+  "timerRepeatTimes": "Veces",
+  "timerRepeatHint": "Repite todo en orden: preparación, rondas, descansos y partes encadenadas.",
+  "timerRepeatNoRest": "Sin descanso final, la siguiente repetición empieza enseguida. Agrega uno si quieres descansar.",
+  "timerRepetitions": "{count, plural, =1{1 repetición} other{{count} repeticiones}}",
+  "@timerRepetitions": {"placeholders": {"count": {"type": "int"}}},
+  "timerRepetitionOf": "Repetición {n} / {total}",
+  "@timerRepetitionOf": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "timerRepetitionResult": "Repetición {n}: {result}",
+  "@timerRepetitionResult": {"placeholders": {"n": {"type": "int"}, "result": {"type": "String"}}},
+  "timerReviewHintRepeat": "Revisa las repeticiones y el peso antes de guardar. Valen para todas las veces que hiciste la secuencia.",
+  "timerTapPause": "Toca para pausar",
+  "timerTapResume": "Toca para seguir",
+  "timerLeft": "Quedan {time} en total",
+  "@timerLeft": {"placeholders": {"time": {"type": "String"}}},
+  "timerColorsTitle": "Colores del Timer",
+  "timerColorsHint": "Se aplican a todos los temporizadores, el cronómetro y el descanso, también al que corre durante el entrenamiento.",
+  "timerColorsNormal": "Normales",
+  "timerColorsNormalHint": "Cambian con el modo claro u oscuro.",
+  "timerColorsHigh": "Máxima visibilidad",
+  "timerColorsHighHint": "Contraste muy alto, para verlo de lejos o a pleno sol. Se ven igual en modo claro y oscuro.",
+  "timerSchemeClassic": "AvanzarFIT",
+  "timerSchemeOcean": "Océano",
+  "timerSchemeSunset": "Atardecer",
+  "timerSchemeForest": "Bosque",
+  "timerSchemeLavender": "Lavanda",
+  "timerSchemeTraffic": "Semáforo",
+  "timerSchemeNeon": "Neón sobre negro",
+  "timerSchemeBlackWhite": "Blanco y negro",
+  "timerSchemeYellowBlack": "Amarillo y negro",
+  "timerSchemeColorBlind": "Azul y naranja (daltonismo)",
+  "settingsTimerVoice": "Voz",
+  "settingsTimerVoiceHint": "Además de los pitidos, una voz avisa los cambios y la cuenta regresiva en el idioma de la app. Desactivada, solo suenan los pitidos.",
+  "creatineTitle": "Creatina",
+  "creatineHint": "Cuánta tomar al día según tu peso",
+  "creatineIntro": "Dosis de creatina monohidratada para adultos sanos, según la evidencia científica.",
+  "creatineWeight": "Tu peso ({unit})",
+  "@creatineWeight": {"placeholders": {"unit": {"type": "String"}}},
+  "creatineHow": "Cómo empezar",
+  "creatineNoLoading": "Sin carga",
+  "creatineLoading": "Con carga",
+  "creatineNoLoadingHint": "La misma dosis todos los días. Es lo más sencillo y llega al mismo punto, solo que más despacio.",
+  "creatineLoadingHint": "Una dosis alta los primeros días para llegar antes. Puede caer pesada al estómago; por eso se reparte en 4 tomas.",
+  "creatineLarge": "Soy deportista de mucho peso y entreno intenso",
+  "creatineLargeHint": "Algunos estudios indican que pueden necesitar de 5 a 10 g al día.",
+  "creatineCautions": "Marca lo que se aplique a ti",
+  "creatineMinor": "Tengo menos de 18 años",
+  "creatinePregnancy": "Estoy en embarazo o lactancia",
+  "creatineKidney": "Tengo una enfermedad de los riñones o tomo medicinas que los afectan",
+  "creatineAskFirst": "Consulta primero con un profesional de la salud",
+  "creatineMinorWhy": "En menores hay menos estudios. La ISSN solo la considera para jóvenes que compiten, con supervisión y buena alimentación.",
+  "creatinePregnancyWhy": "No hay ensayos clínicos de calidad que confirmen que sea segura en el embarazo.",
+  "creatineKidneyWhy": "Los estudios de seguridad se hicieron sobre todo en personas sanas. Tu médico debe decidirlo.",
+  "creatineWeightError": "Escribe un peso entre {min} y {max} {unit}.",
+  "@creatineWeightError": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}, "unit": {"type": "String"}}},
+  "creatineEveryDay": "Todos los días",
+  "creatineStep1": "Primero: carga, de 5 a 7 días",
+  "creatineStep2": "Después: todos los días",
+  "creatinePerDay": "{amount} al día",
+  "@creatinePerDay": {"placeholders": {"amount": {"type": "String"}}},
+  "creatineSplit": "{count} tomas de {amount}, con las comidas",
+  "@creatineSplit": {"placeholders": {"count": {"type": "int"}, "amount": {"type": "String"}}},
+  "creatineRange": "Rango respaldado: de {min} a {max} g al día",
+  "@creatineRange": {"placeholders": {"min": {"type": "String"}, "max": {"type": "String"}}},
+  "creatineReadyDaily": "Tus músculos se llenan de creatina en unas 4 semanas.",
+  "creatineReadyLoading": "Tus músculos se llenan de creatina en cerca de una semana.",
+  "creatineMonth": "Para 30 días a dosis diaria necesitas {amount}.",
+  "@creatineMonth": {"placeholders": {"amount": {"type": "String"}}},
+  "creatineTips": "Lo que conviene saber",
+  "creatineTipForm": "Elige monohidrato: es la forma más estudiada y efectiva.",
+  "creatineTipTime": "La hora no importa mucho. Lo importante es tomarla todos los días, también los de descanso.",
+  "creatineTipTraining": "Ayuda sobre todo en esfuerzos cortos e intensos y a ganar fuerza y músculo si entrenas.",
+  "creatineTipWater": "Con la carga puedes subir de 1 a 3 kg. Es sobre todo agua, no grasa.",
+  "creatineTipBlood": "Puede subir un poco la creatinina en un examen de sangre sin que los riñones estén mal. Avisa a tu médico que la tomas.",
+  "creatineSources": "En qué se basa",
+  "creatineSource1": "Dosis de carga y diaria, deportistas grandes, seguridad y menores de edad.",
+  "creatineSource2": "Dosis de 0,1 g por kg, carga opcional y aumento de peso.",
+  "creatineSource3": "3 g al día durante 28 días llenan el músculo casi igual que 20 g durante 6 días.",
+  "creatineSource4": "Hora de la toma, embarazo y personas vegetarianas.",
+  "creatineSource5": "Creatinina y función de los riñones: revisión con metaanálisis.",
+  "creatineDisclaimer": "Información general; no reemplaza el consejo de un profesional de la salud.",
+  "aboutMessageTitle": "Mensaje del desarrollador",
+  "aboutMessage": "**AvanzarFIT** nace para quienes amamos el deporte, la disciplina y, seamos honestos, la excusa perfecta para desconectarnos de los pendientes del día. Aquí no hay anuncios molestos ni precios escondidos, y mucho menos te pediré tu correo electrónico (ni yo soporto llenar esos benditos formularios). **Lo único que te va a costar aquí es terminar la última serie.** Ojalá sea una herramienta útil para tu progreso. ¡Excelente día!",
+  "workoutDiscardTitle": "¿Cancelar este entrenamiento?",
+  "workoutDiscardSets": "{count, plural, =1{Se borran la serie que marcaste} other{Se borran las {count} series que marcaste}} y {time} de entrenamiento.",
+  "@workoutDiscardSets": {"placeholders": {"count": {"type": "int"}, "time": {"type": "String"}}},
+  "workoutDiscardNoSets": "Se borra todo lo registrado en {time} de entrenamiento.",
+  "@workoutDiscardNoSets": {"placeholders": {"time": {"type": "String"}}},
+  "workoutDiscardYes": "Sí, cancelarlo",
+  "workoutDiscardNo": "No, volver",
+  "finishAllDone": "¡Completaste todo!",
+  "finishNoneDone": "No marcaste ninguna serie",
+  "finishSomeDone": "Hiciste {done} de {total} series",
+  "@finishSomeDone": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "finishUnmarked": "{count} sin marcar",
+  "@finishUnmarked": {"placeholders": {"count": {"type": "int"}}},
+  "finishPending": "Pendientes: {names}",
+  "@finishPending": {"placeholders": {"names": {"type": "String"}}},
+  "finishNotes": "Notas (opcional)",
+  "finishSave": "Guardar entrenamiento",
+  "finishOnlyDone": "Guardar solo lo que hice",
+  "finishOnlyDoneHint": "{done, plural, =1{Se guarda 1 serie} other{Se guardan {done} series}}. {pending, plural, =1{La pendiente no cuenta} other{Las {pending} pendientes no cuentan}}.",
+  "@finishOnlyDoneHint": {"placeholders": {"done": {"type": "int"}, "pending": {"type": "int"}}},
+  "finishOnlyRouteHint": "Se guarda el recorrido. {pending, plural, =1{La serie pendiente no cuenta} other{Las {pending} series pendientes no cuentan}}.",
+  "@finishOnlyRouteHint": {"placeholders": {"pending": {"type": "int"}}},
+  "finishAllForgot": "Las hice todas, olvidé marcarlas",
+  "finishNoneForgot": "Sí entrené, olvidé marcarlas",
+  "finishForgotHint": "{total, plural, =1{Se guarda la serie con el peso y las repeticiones escritos} other{Se guardan las {total} series con los pesos y repeticiones escritos}}.",
+  "@finishForgotHint": {"placeholders": {"total": {"type": "int"}}},
+  "finishContinue": "Seguir entrenando",
+  "finishContinueHint": "Vuelve al entrenamiento.",
+  "appColorsTitle": "Colores de la app",
+  "appColorGreen": "Verde Avanzar",
+  "appColorOcean": "Océano",
+  "appColorTurquoise": "Turquesa",
+  "appColorLavender": "Lavanda",
+  "appColorRaspberry": "Frambuesa",
+  "appColorRed": "Rojo fuerza",
+  "appColorSunset": "Atardecer",
+  "appColorAmber": "Ámbar",
+  "appColorGraphite": "Grafito",
+  "achTitle": "Logros",
+  "achCount": "{earned} de {total} medallas",
+  "@achCount": {"placeholders": {"earned": {"type": "int"}, "total": {"type": "int"}}},
+  "achGroupConstancy": "Constancia",
+  "achGroupStrength": "Fuerza",
+  "achGroupImprovement": "Superación",
+  "achGroupCalisthenics": "Calistenia",
+  "achGroupDistance": "Distancia",
+  "achFamilyStreak": "Racha",
+  "achFamilyCalendar": "Calendario cumplido",
+  "achFamilyDays": "Días entrenados",
+  "achFamilyBench": "Press de banca",
+  "achFamilySquat": "Sentadilla libre",
+  "achFamilyDeadlift": "Peso muerto",
+  "achFamilyHipThrust": "Hip thrust",
+  "achFamilyVolume": "Volumen total",
+  "achFamilyRecords": "Récords personales",
+  "achFamilyGoals": "Metas cumplidas",
+  "achFamilyPullUps": "Dominadas",
+  "achFamilyPushUps": "Flexiones",
+  "achFamilyPlank": "Plancha abdominal",
+  "achFamilyMuscleUps": "Muscle-up",
+  "achFamilyOneArmPullUps": "Dominada a una mano",
+  "achFamilyHandstand": "Pino libre",
+  "achFamilyFrontLever": "Front lever",
+  "achFamilyPlanche": "Planche",
+  "achFamilyRun": "Correr",
+  "achFamilyRide": "Ciclismo",
+  "achFamilySwim": "Natación",
+  "achNameStreak": "{n} semanas seguidas",
+  "@achNameStreak": {"placeholders": {"n": {"type": "int"}}},
+  "achNameCalendar": "{n, plural, =1{Semana cumplida} other{{n} semanas cumplidas}}",
+  "@achNameCalendar": {"placeholders": {"n": {"type": "int"}}},
+  "achNameDays": "{n, plural, =1{Primer día} other{{n} días entrenados}}",
+  "@achNameDays": {"placeholders": {"n": {"type": "int"}}},
+  "achNameVolume": "{n} toneladas",
+  "@achNameVolume": {"placeholders": {"n": {"type": "int"}}},
+  "achNameRecords": "{n, plural, =1{Primer récord} other{{n} récords}}",
+  "@achNameRecords": {"placeholders": {"n": {"type": "int"}}},
+  "achNameGoals": "{n, plural, =1{Primera meta} other{{n} metas cumplidas}}",
+  "@achNameGoals": {"placeholders": {"n": {"type": "int"}}},
+  "achNamePullUps": "{n, plural, =1{Primera dominada} other{{n} dominadas seguidas}}",
+  "@achNamePullUps": {"placeholders": {"n": {"type": "int"}}},
+  "achNamePushUps": "{n} flexiones seguidas",
+  "@achNamePushUps": {"placeholders": {"n": {"type": "int"}}},
+  "achNamePlank": "Plancha abdominal de {n} min",
+  "@achNamePlank": {"placeholders": {"n": {"type": "int"}}},
+  "achNameMuscleUps": "{n, plural, =1{Primer muscle-up} other{{n} muscle-ups seguidos}}",
+  "@achNameMuscleUps": {"placeholders": {"n": {"type": "int"}}},
+  "achNameOneArmPullUps": "{n, plural, =1{Primera dominada a una mano} other{{n} dominadas a una mano seguidas}}",
+  "@achNameOneArmPullUps": {"placeholders": {"n": {"type": "int"}}},
+  "achNameRun": "Correr {n} km",
+  "@achNameRun": {"placeholders": {"n": {"type": "String"}}},
+  "achNameRide": "{n} km en bici",
+  "@achNameRide": {"placeholders": {"n": {"type": "String"}}},
+  "achNameSwim": "Nadar {n} m",
+  "@achNameSwim": {"placeholders": {"n": {"type": "String"}}},
+  "achHowStreak": "Entrena {days} días o más por semana durante {n} semanas seguidas.",
+  "@achHowStreak": {"placeholders": {"n": {"type": "int"}, "days": {"type": "int"}}},
+  "achHowCalendar": "{n, plural, =1{En una semana, entrena tantos días como programaste en Rutinas. Puedes cambiar un día por otro} other{Entrena tantos días como programaste, en {n} semanas. No tienen que ser seguidas}}. Cuentan las semanas desde que la app tiene logros.",
+  "@achHowCalendar": {"placeholders": {"n": {"type": "int"}}},
+  "achHowDays": "{n, plural, =1{Termina tu primer entrenamiento} other{Entrena {n} días en total, a tu ritmo}}.",
+  "@achHowDays": {"placeholders": {"n": {"type": "int"}}},
+  "achHowBench": "Haz una serie de press de banca con barra con {weight} o más y márcala. El calentamiento no cuenta.",
+  "@achHowBench": {"placeholders": {"weight": {"type": "String"}}},
+  "achHowSquat": "Haz una serie de sentadilla con barra con {weight} o más y márcala. El calentamiento no cuenta.",
+  "@achHowSquat": {"placeholders": {"weight": {"type": "String"}}},
+  "achHowDeadlift": "Haz una serie de peso muerto, convencional o sumo, con {weight} o más y márcala. El calentamiento no cuenta.",
+  "@achHowDeadlift": {"placeholders": {"weight": {"type": "String"}}},
+  "achHowHipThrust": "Haz una serie de hip thrust con barra con {weight} o más y márcala. El calentamiento no cuenta.",
+  "@achHowHipThrust": {"placeholders": {"weight": {"type": "String"}}},
+  "achHowVolume": "Suma {n} toneladas (peso por repeticiones) entre todas tus series.",
+  "@achHowVolume": {"placeholders": {"n": {"type": "int"}}},
+  "achHowRecords": "{n, plural, =1{Supera tu mejor marca en un ejercicio} other{Supera tu mejor marca {n} veces}}. Cuentan todos: curl, máquinas, poleas, calistenia y cardio.",
+  "@achHowRecords": {"placeholders": {"n": {"type": "int"}}},
+  "achHowGoals": "{n, plural, =1{Cumple una de las metas que creas en Progreso} other{Cumple {n} de las metas que creas en Progreso}}.",
+  "@achHowGoals": {"placeholders": {"n": {"type": "int"}}},
+  "achHowPullUps": "{n, plural, =1{Haz una dominada completa} other{Haz {n} dominadas en una serie}}, sin banda ni máquina de ayuda.",
+  "@achHowPullUps": {"placeholders": {"n": {"type": "int"}}},
+  "achHowPushUps": "Haz {n} flexiones completas en una serie, sin apoyar las rodillas.",
+  "@achHowPushUps": {"placeholders": {"n": {"type": "int"}}},
+  "achHowPlank": "{n, plural, =1{Aguanta la plancha abdominal 1 minuto} other{Aguanta la plancha abdominal {n} minutos}} en una serie.",
+  "@achHowPlank": {"placeholders": {"n": {"type": "int"}}},
+  "achHowMuscleUps": "{n, plural, =1{Haz un muscle-up completo} other{Haz {n} muscle-ups en una serie}}, en barra o en anillas.",
+  "@achHowMuscleUps": {"placeholders": {"n": {"type": "int"}}},
+  "achHowOneArmPullUps": "{n, plural, =1{Haz una dominada completa con un solo brazo} other{Haz {n} dominadas con un solo brazo en una serie}}, sin banda ni ayuda.",
+  "@achHowOneArmPullUps": {"placeholders": {"n": {"type": "int"}}},
+  "achHowHandstand": "Aguanta el pino libre, sin apoyarte en la pared, y marca la serie. Vale cualquier tiempo.",
+  "achHowFrontLever": "Aguanta el front lever completo, con las piernas estiradas y juntas, y marca la serie. Vale cualquier tiempo.",
+  "achHowPlanche": "Aguanta la planche completa, con las piernas estiradas y juntas, y marca la serie. Vale cualquier tiempo.",
+  "achHowRunRace": "Corre {n} km en una competencia o entrenamiento.",
+  "@achHowRunRace": {"placeholders": {"n": {"type": "String"}}},
+  "achHowRideRace": "Recorre {n} km en bicicleta en una competencia o entrenamiento.",
+  "@achHowRideRace": {"placeholders": {"n": {"type": "String"}}},
+  "achHowRun": "Corre {n} km en un entrenamiento.",
+  "@achHowRun": {"placeholders": {"n": {"type": "String"}}},
+  "achHowRide": "Recorre {n} km en bicicleta en un entrenamiento.",
+  "@achHowRide": {"placeholders": {"n": {"type": "String"}}},
+  "achHowSwim": "Nada {n} m en un entrenamiento.",
+  "@achHowSwim": {"placeholders": {"n": {"type": "String"}}},
+  "achDoneStreak": "La constancia es lo que más resultados da. ¡Sigue así!",
+  "achDoneCalendar": "Hiciste lo que te propusiste. ¡Bien hecho!",
+  "achDoneFirstDay": "El primer paso es el más difícil, y ya lo diste.",
+  "achDoneDays": "Cada día suma. ¡Mira todo lo que has avanzado!",
+  "achDoneLift": "Un peso que no se levanta por casualidad. ¡Felicitaciones!",
+  "achDoneVolume": "Todo ese peso lo moviste tú, serie a serie.",
+  "achDoneRecords": "Hoy eres más fuerte que ayer. ¡Felicitaciones!",
+  "achDoneGoals": "Te pusiste una meta y la cumpliste. ¡A por la siguiente!",
+  "achDoneCalisthenics": "Dominar tu propio peso es un gran logro.",
+  "achDoneDistance": "¡Qué gran distancia! Disfruta el descanso.",
+  "achProgress": "Llevas {current} de {target}",
+  "@achProgress": {"placeholders": {"current": {"type": "String"}, "target": {"type": "String"}}},
+  "achPending": "Por conseguir",
+  "achEarned": "Conseguida",
+  "achEarnedOn": "Conseguida: {date}",
+  "@achEarnedOn": {"placeholders": {"date": {"type": "String"}}},
+  "achNewTitle": "{count, plural, =1{¡Nuevo logro!} other{¡{count} logros nuevos!}}",
+  "@achNewTitle": {"placeholders": {"count": {"type": "int"}}},
+  "achOlderTitle": "{count, plural, =1{¡Ya ganaste 1 logro!} other{¡Ya ganaste {count} logros!}}",
+  "@achOlderTitle": {"placeholders": {"count": {"type": "int"}}},
+  "achOlderHint": "Los conseguiste con los entrenamientos que ya tenías guardados.",
+  "achAlso": "También ganaste",
+  "achKeepGoing": "¡Vamos por más!",
+  "achSeeMine": "Ver mis logros",
+  "achMedals": "Medallas",
+  "achLevel": "Nivel {n}",
+  "@achLevel": {"placeholders": {"n": {"type": "int"}}},
+  "achLevels": "Niveles",
+  "achLevel1": "{sex, select, male{Novato} female{Novata} other{Promesa}} de los hierros",
+  "@achLevel1": {"placeholders": {"sex": {"type": "String"}}},
+  "achLevel2": "{sex, select, male{Aficionado al sudor} female{Aficionada al sudor} other{Fan del sudor}}",
+  "@achLevel2": {"placeholders": {"sex": {"type": "String"}}},
+  "achLevel3": "Gymrat de corazón",
+  "achLevel4": "{sex, select, male{Domador de barras} female{Domadora de barras} other{Alma de acero}}",
+  "@achLevel4": {"placeholders": {"sex": {"type": "String"}}},
+  "achLevel5": "Titán de la fuerza",
+  "achLevel6": "{sex, select, male{Guerrero Legendario} female{Guerrera Legendaria} other{Leyenda de los hierros}}",
+  "@achLevel6": {"placeholders": {"sex": {"type": "String"}}},
+  "achLevelHint1": "Ya sabes dónde se guardan las mancuernas. ¡Vas muy bien!",
+  "achLevelHint2": "El sofá empieza a extrañarte.",
+  "achLevelHint3": "Ya tienes una máquina favorita, y todos lo saben.",
+  "achLevelHint4": "Las barras te saludan por tu nombre.",
+  "achLevelHint5": "Tus amigos ya te llaman para todas las mudanzas.",
+  "achLevelHint6": "Las conseguiste todas. Los hierros cuentan tu historia.",
+  "achLevelMissing": "{n, plural, =1{Te falta 1 medalla} other{Te faltan {n} medallas}} para «{name}»",
+  "@achLevelMissing": {"placeholders": {"n": {"type": "int"}, "name": {"type": "String"}}},
+  "achLevelNeeds": "Con {n} medallas",
+  "@achLevelNeeds": {"placeholders": {"n": {"type": "int"}}},
+  "achLevelStart": "Donde todos empezamos",
+  "achLevelYours": "Tu nivel actual",
+  "achLevelUp": "¡Subiste al nivel {n}!\n{name}",
+  "@achLevelUp": {"placeholders": {"n": {"type": "int"}, "name": {"type": "String"}}},
+  "achExtras": "{n, plural, =1{1 extra} other{{n} extras}}",
+  "@achExtras": {"placeholders": {"n": {"type": "int"}}},
+  "achExtraHint": "Las medallas extra (muscle-up, dominada a una mano, pino, front lever, planche y maratón) no hacen falta para subir de nivel.",
+  "achLiftSafety": "Sube el peso poco a poco y con buena técnica. No tienes que llegar a todas: tu cuerpo marca el ritmo.",
+  "achNoSexHint": "Elige tu sexo en el perfil para ver los pesos y nombres que te corresponden.",
+  "achHistoryEmpty": "Aquí verás tus medallas en el orden en que las ganes.",
+  "achCrownBench": "{sex, select, male{Conquistador del press de banca} female{Reina del press de banca} other{Leyenda del press de banca}}",
+  "@achCrownBench": {"placeholders": {"sex": {"type": "String"}}},
+  "achCrownSquat": "{sex, select, male{Rey de la sentadilla} female{Reina de la sentadilla} other{Leyenda de la sentadilla}}",
+  "@achCrownSquat": {"placeholders": {"sex": {"type": "String"}}},
+  "achCrownDeadlift": "{sex, select, male{Rey del peso muerto} female{Reina del peso muerto} other{Leyenda del peso muerto}}",
+  "@achCrownDeadlift": {"placeholders": {"sex": {"type": "String"}}},
+  "achCrownHipThrust": "{sex, select, male{Rey del hip thrust} female{Reina del hip thrust} other{Leyenda del hip thrust}}",
+  "@achCrownHipThrust": {"placeholders": {"sex": {"type": "String"}}},
+  "achNext": "Próximo logro: {name}",
+  "@achNext": {"placeholders": {"name": {"type": "String"}}},
+  "achStreakNow": "{n, plural, =1{Racha: 1 semana.} other{Racha: {n} semanas seguidas.}}",
+  "@achStreakNow": {"placeholders": {"n": {"type": "int"}}},
+  "achWeekPlan": "Esta semana: {done} de {planned, plural, =1{1 día} other{{planned} días}}",
+  "@achWeekPlan": {"placeholders": {"done": {"type": "int"}, "planned": {"type": "int"}}},
+  "achWeekDays": "{n, plural, =1{Esta semana: 1 día} other{Esta semana: {n} días}}",
+  "@achWeekDays": {"placeholders": {"n": {"type": "int"}}},
+  "achWeekDone": "¡Semana cumplida!",
+  "settingsCelebrations": "Celebrar los logros",
+  "settingsCelebrationsHint": "Una ventana con tu medalla al ganar un logro. Desactivada, solo quedan en la lista.",
+  "settingsProfileHint": "Tus datos, foto y disciplinas",
+  "settingsTrainingTile": "Sugerencias, logros y RIR",
+  "settingsTimerTile": "Timer",
+  "settingsVoiceOn": "Voz activada",
+  "settingsVoiceOff": "Sin voz",
+  "settingsBackupTile": "Copia de seguridad",
+  "settingsBackupTileHint": "Exportar o importar",
+  "settingsArchivedTileHint": "Rutinas, ejercicios y más",
+  "settingsManualTileHint": "Con buscador y sin internet",
+  "settingsAboutTileHint": "Versión, contacto y privacidad",
+  "restAlertTitle": "Descanso terminado",
+  "restAlertChannel": "Fin del descanso",
+  "restAlertHint": "¿Avisarte con la pantalla apagada?",
+  "restAlertAllow": "Permitir",
+  "settingsRestAlert": "Aviso con la pantalla apagada",
+  "settingsRestAlertReady": "Activo: Android te avisará al terminar el descanso.",
+  "settingsRestAlertBlocked": "Falta permitir las notificaciones o las alarmas; sin eso, el aviso puede llegar tarde o no llegar.",
+  "settingsHelpTile": "Manual y primeros pasos",
+  "settingsHelpTileHint": "Todo, paso a paso",
+  "musclesWeekly": "Series por semana",
+  "musclesWeeklyMuscle": "Músculo",
+  "musclesWeeklySummary": "{count} de {total} semanas en tu rango de {min} a {max} series.",
+  "@musclesWeeklySummary": {"placeholders": {"count": {"type": "int"}, "total": {"type": "int"}, "min": {"type": "int"}, "max": {"type": "int"}}},
+  "foodTitle": "Registro de comida",
+  "foodHint": "Anota lo que comes y compártelo con tu entrenador o nutricionista",
+  "foodViewDetail": "Detalle",
+  "foodViewSummary": "Resumen",
+  "foodToday": "Hoy · {date}",
+  "@foodToday": {"placeholders": {"date": {"type": "String"}}},
+  "foodYesterday": "Ayer · {date}",
+  "@foodYesterday": {"placeholders": {"date": {"type": "String"}}},
+  "foodPrevDay": "Día anterior",
+  "foodNextDay": "Día siguiente",
+  "foodOf": "de {goal}",
+  "@foodOf": {"placeholders": {"goal": {"type": "String"}}},
+  "foodLeft": "Faltan {kcal}",
+  "@foodLeft": {"placeholders": {"kcal": {"type": "String"}}},
+  "foodOver": "{kcal} de más",
+  "@foodOver": {"placeholders": {"kcal": {"type": "String"}}},
+  "foodRingLeft": "Faltan",
+  "foodRingOver": "De más",
+  "foodRingEaten": "Llevas",
+  "foodProtein": "Proteína",
+  "foodCarbs": "Carbohidratos",
+  "foodFat": "Grasa",
+  "foodGramsOf": "{value} de {goal} g",
+  "@foodGramsOf": {"placeholders": {"value": {"type": "String"}, "goal": {"type": "String"}}},
+  "foodMealLine": "{kcal} kcal · {protein} g prot.",
+  "@foodMealLine": {"placeholders": {"kcal": {"type": "String"}, "protein": {"type": "String"}}},
+  "foodProteinShort": "{protein} g prot.",
+  "@foodProteinShort": {"placeholders": {"protein": {"type": "String"}}},
+  "foodAdd": "Agregar",
+  "foodAddTo": "Agregar · {meal}",
+  "@foodAddTo": {"placeholders": {"meal": {"type": "String"}}},
+  "foodAddToMeal": "Agregar en {meal}",
+  "@foodAddToMeal": {"placeholders": {"meal": {"type": "String"}}},
+  "foodOtherMeal": "Otra comida",
+  "foodNothing": "Sin anotar",
+  "foodGoalMissing": "Calcula tu meta para ver cuánto te falta cada día.",
+  "foodGoalButton": "Calcular mi meta",
+  "foodQuick": "Agregar con un toque",
+  "foodAdded": "{meal}: {food}",
+  "@foodAdded": {"placeholders": {"meal": {"type": "String"}, "food": {"type": "String"}}},
+  "foodDeleted": "Eliminado: {food}",
+  "@foodDeleted": {"placeholders": {"food": {"type": "String"}}},
+  "foodWeek": "Tu semana",
+  "foodOnHome": "Mostrar en Inicio",
+  "foodOnHomeHint": "Muestra lo que llevas hoy y un botón para anotar.",
+  "foodHomeTitle": "Comida de hoy",
+  "foodHomeEmpty": "Anota lo que comes hoy",
+  "foodHomeLine": "{kcal} de {goal} kcal\n{protein} de {proteinGoal} g de proteína",
+  "@foodHomeLine": {"placeholders": {"kcal": {"type": "String"}, "goal": {"type": "String"}, "protein": {"type": "String"}, "proteinGoal": {"type": "String"}}},
+  "foodSearch": "Buscar alimento",
+  "foodRecent": "Recientes",
+  "foodPlates": "Mis platos",
+  "foodOwn": "Propios",
+  "foodNoRecent": "Aquí aparecerá lo que anotes, para repetirlo con un toque. Empieza por el buscador.",
+  "foodNoPlates": "Aún no tienes platos guardados. Ármalos en la calculadora nutricional.",
+  "foodNoOwn": "Crea los alimentos que no encuentres: marcas locales o recetas tuyas.",
+  "foodNoMatch": "Ningún alimento coincide. Puedes crearlo con los datos de la etiqueta.",
+  "foodRepeatYesterday": "Repetir lo de ayer",
+  "foodRepeatPrevious": "Repetir lo del día anterior",
+  "foodDone": "Listo",
+  "foodPer100": "{kcal} kcal y {protein} g de proteína en 100 g",
+  "@foodPer100": {"placeholders": {"kcal": {"type": "String"}, "protein": {"type": "String"}}},
+  "foodMeal": "Comida",
+  "foodCreate": "Crear alimento",
+  "foodOwnNew": "Alimento propio",
+  "foodOwnIntro": "Copia los datos de la etiqueta una sola vez.",
+  "foodOwnName": "Nombre",
+  "foodOwnPortion": "Porción (ej. 1 unidad)",
+  "foodOwnPortionDefault": "1 porción",
+  "foodOwnWeight": "Pesa (g)",
+  "foodOwnKcal": "Calorías (kcal)",
+  "foodOwnProtein": "Proteína (g)",
+  "foodOwnCarbs": "Carbohidratos (g)",
+  "foodOwnFat": "Grasa (g)",
+  "foodOwnPositive": "Debe ser mayor que 0.",
+  "foodOwnMatch": "Las calorías cuadran con los nutrientes.",
+  "foodOwnMismatch": "Con esos nutrientes serían unas {kcal} kcal. Revisa la etiqueta; igual puedes guardarlo.",
+  "@foodOwnMismatch": {"placeholders": {"kcal": {"type": "String"}}},
+  "foodOwnTooHeavy": "Los nutrientes pesan más que la porción. Revisa el peso.",
+  "foodOwnDeleteHint": "Lo que ya anotaste con este alimento no se borra.",
+  "foodWeekMean": "{kcal} kcal al día",
+  "@foodWeekMean": {"placeholders": {"kcal": {"type": "String"}}},
+  "foodWeekGoal": "Meta: {kcal} kcal",
+  "@foodWeekGoal": {"placeholders": {"kcal": {"type": "String"}}},
+  "foodWeekEmpty": "Aún no hay días completos anotados en esta semana.",
+  "foodRealTitle": "¿Funciona tu meta?",
+  "foodRealIntro": "Con 4 semanas de comida y peso se puede estimar cuánto gastas de verdad.",
+  "foodRealMissing": "En las últimas 4 semanas llevas {days} de {needDays} días anotados y {weights} de {needWeights} pesajes, repartidos en al menos 3 semanas.",
+  "@foodRealMissing": {"placeholders": {"days": {"type": "String"}, "needDays": {"type": "String"}, "weights": {"type": "String"}, "needWeights": {"type": "String"}}},
+  "foodRealValue": "Gastas unas {kcal} kcal al día",
+  "@foodRealValue": {"placeholders": {"kcal": {"type": "String"}}},
+  "foodRealDown": "Comiste {kcal} kcal al día en promedio y tu peso bajó {weight} en 4 semanas.",
+  "@foodRealDown": {"placeholders": {"kcal": {"type": "String"}, "weight": {"type": "String"}}},
+  "foodRealUp": "Comiste {kcal} kcal al día en promedio y tu peso subió {weight} en 4 semanas.",
+  "@foodRealUp": {"placeholders": {"kcal": {"type": "String"}, "weight": {"type": "String"}}},
+  "foodRealSame": "Comiste {kcal} kcal al día en promedio y tu peso se mantuvo.",
+  "@foodRealSame": {"placeholders": {"kcal": {"type": "String"}}},
+  "foodRealFormula": "Con la fórmula de Calorías y proteína habíamos calculado {kcal}.",
+  "@foodRealFormula": {"placeholders": {"kcal": {"type": "String"}}},
+  "foodRealNote": "Cuenta solo lo que anotas: si olvidas comidas, el resultado sale más bajo que tu gasto real.",
+  "foodAddWeight": "Registrar peso",
+  "foodShareTitle": "Compartir registro",
+  "foodShareDay": "Este día",
+  "foodShareWeek": "7 días",
+  "foodShareMonth": "30 días",
+  "foodShareImage": "Imagen",
+  "foodShareExcel": "Excel",
+  "foodShareEmpty": "No hay comida anotada en estos días.",
+  "foodShareMonthNote": "La imagen de 30 días lleva los totales. Cada alimento va en el Excel.",
+  "foodSharePrivacy": "Lleva tu nombre y lo que anotaste. Solo se envía a quien tú elijas.",
+  "foodDayGoal": "Meta al día: {kcal} kcal · {protein} g de proteína",
+  "@foodDayGoal": {"placeholders": {"kcal": {"type": "String"}, "protein": {"type": "String"}}},
+  "foodDayGoalShort": "Meta",
+  "foodDayMean": "Promedio al día",
+  "foodDayMeanNoToday": "Promedio, sin contar hoy",
+  "foodScreenTitle": "Comida",
+  "foodColDay": "Día",
+  "foodColFood": "Alimento",
+  "foodColQty": "Cantidad",
+  "foodColGrams": "Gramos",
+  "foodColTotal": "Total",
+  "foodSheetSummary": "Resumen",
+  "foodSheetDetail": "Detalle",
+  "ffmiTitle": "Índice de masa magra",
+  "ffmiHint": "Cuánta masa magra tienes para tu estatura (FFMI)",
+  "ffmiData": "Tus datos",
+  "ffmiChange": "Cambiar",
+  "ffmiWeight": "Peso ({unit})",
+  "@ffmiWeight": {"placeholders": {"unit": {"type": "String"}}},
+  "ffmiHeight": "Estatura ({unit})",
+  "@ffmiHeight": {"placeholders": {"unit": {"type": "String"}}},
+  "ffmiFat": "Grasa corporal (%)",
+  "ffmiDataLine": "{sex} · {weight} · {height} · {fat} % de grasa",
+  "@ffmiDataLine": {"placeholders": {"sex": {"type": "String"}, "weight": {"type": "String"}, "height": {"type": "String"}, "fat": {"type": "String"}}},
+  "ffmiMissing": "Completa tus datos para ver el resultado.",
+  "ffmiOutOfRange": "Revisa los datos: alguno está fuera de lo posible.",
+  "ffmiPopulation": "Población",
+  "ffmiRange": "{low} a {high}",
+  "@ffmiRange": {"placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}},
+  "ffmiReference": "Referencia",
+  "ffmiMargin": "La franja alrededor del punto es el margen: entre {low} y {high}, porque el % de grasa es aproximado.",
+  "@ffmiMargin": {"placeholders": {"low": {"type": "String"}, "high": {"type": "String"}}},
+  "ffmiLean": "Masa magra",
+  "ffmiToReference": "Hasta la referencia alta",
+  "ffmiAbove": "Por encima de la referencia alta",
+  "ffmiNote": "Es una referencia de grupos estudiados, no tu límite. Tampoco dice si alguien usa esteroides.",
+  "ffmiMinor": "Las referencias son de adultos: antes de los 18 años el cuerpo sigue creciendo.",
+  "ffmiEvolution": "Tu evolución",
+  "ffmiChangeSince": "{change} desde {date}",
+  "@ffmiChangeSince": {"placeholders": {"change": {"type": "String"}, "date": {"type": "String"}}},
+  "ffmiEvolutionEmpty": "Guarda al menos dos pesos con su % de grasa para ver tu evolución.",
+  "ffmiLog": "Registrar peso y grasa",
+  "ffmiSources": "En qué se basa",
+  "ffmiSource1": "Rango de la población: 5.635 adultos sanos.",
+  "ffmiSource2": "Hombres: referencia de 25 y ajuste a 1,80 m de estatura, con 157 atletas.",
+  "ffmiSource3": "Hombres: en 235 jugadores de fútbol americano hubo valores mayores.",
+  "ffmiSource4": "Mujeres: 23,9, lo que solo supera el 2,5 % de 372 deportistas.",
+  "foodWeekMeanHint": "Promedio de {days, plural, =1{1 día anotado} other{{days} días anotados}}, sin contar hoy.\nProteína: {protein} g",
+  "@foodWeekMeanHint": {"placeholders": {"days": {"type": "int"}, "protein": {"type": "String"}}},
+  "backupAuto": "Copia automática",
+  "backupAutoHint": "La app guarda tus datos y fotos sin que tengas que acordarte.",
+  "backupWhere": "Dónde se guarda",
+  "backupChosenPlace": "En el lugar que elegiste",
+  "backupHowOften": "Cada cuánto",
+  "backupDaily": "Día",
+  "backupWeekly": "Semana",
+  "backupMonthly": "Mes",
+  "backupNow": "Copiar ahora",
+  "backupSaving": "Guardando la copia…",
+  "backupNone": "Aún no tienes copias",
+  "backupLast": "Última copia: {when}",
+  "@backupLast": {"placeholders": {"when": {"type": "String"}}},
+  "backupToday": "hoy, {time}",
+  "@backupToday": {"placeholders": {"time": {"type": "String"}}},
+  "backupYesterday": "ayer, {time}",
+  "@backupYesterday": {"placeholders": {"time": {"type": "String"}}},
+  "backupOnDay": "{day}, {time}",
+  "@backupOnDay": {"placeholders": {"day": {"type": "String"}, "time": {"type": "String"}}},
+  "backupOffNote": "Tus datos solo están en este equipo.",
+  "backupCloudNote": "Se actualiza siempre el mismo archivo.",
+  "backupFolderNote": "Se conservan las últimas {count} copias.",
+  "@backupFolderNote": {"placeholders": {"count": {"type": "int"}}},
+  "backupWhereTitle": "¿Dónde quieres guardarla?",
+  "backupToCloud": "Google Drive u otra nube",
+  "backupToCloudHint": "Recomendado: te sirve aunque pierdas el celular. En la pantalla que sigue, abre el menú de arriba a la izquierda, elige Drive y toca Guardar.",
+  "backupToFolder": "Una carpeta de este celular",
+  "backupToFolderHint": "Guarda las últimas {count} copias. Te sirve si borras la app, pero no si pierdes el celular.",
+  "@backupToFolderHint": {"placeholders": {"count": {"type": "int"}}},
+  "backupPickFolder": "Carpeta para las copias",
+  "backupPickError": "No se pudo usar ese lugar. Prueba con otro.",
+  "backupNothingYet": "Listo. La primera copia se hará cuando tengas datos.",
+  "backupFailTitle": "No se pudo guardar la copia",
+  "backupFailPermission": "La app ya no tiene permiso para guardar ahí. Vuelve a elegir el lugar.",
+  "backupFailMissing": "No se encuentra la carpeta o el archivo. Vuelve a elegir el lugar.",
+  "backupFailIo": "Revisa que haya espacio y que el lugar esté disponible. La app lo intentará de nuevo.",
+  "backupFailAction": "Revisar",
+  "backupRemindTitle": "Protege tu progreso",
+  "backupRemindNever": "Aún no tienes una copia de seguridad. Si pierdes este equipo, pierdes tus datos.",
+  "backupRemindOld": "Tu última copia de seguridad es de hace {days} días.",
+  "@backupRemindOld": {"placeholders": {"days": {"type": "int"}}},
+  "backupRemindAction": "Activar copia automática",
+  "backupRemindLater": "Ahora no",
+  "settingsBackupTileOn": "Automática activada",
+  "settingsBackupTileFail": "Revisar: no se guardó",
+  "backupFolderNoteDesktop": "Se conservan las últimas {count} copias. Si la carpeta es de OneDrive o Google Drive, también quedan en la nube.",
+  "@backupFolderNoteDesktop": {"placeholders": {"count": {"type": "int"}}},
+  "reminderSetting": "Recordatorio para entrenar",
+  "reminderHint": "Una notificación los días que elijas. No llega si ya entrenaste ese día.",
+  "reminderTime": "Hora",
+  "reminderUseMine": "Usar los días de mi programación",
+  "reminderBlocked": "Notificaciones apagadas",
+  "reminderBlockedHint": "Si el botón no hace nada, actívalas en los ajustes del teléfono.",
+  "reminderTitle": "Hoy es día de entrenar",
+  "reminderTitleRoutine": "Hoy toca {routine}",
+  "@reminderTitleRoutine": {"placeholders": {"routine": {"type": "String"}}},
+  "reminderBody": "Cuando estés listo, toca aquí para empezar.",
+  "reminderLate": "Puede llegar hasta una hora después si no permites las alarmas.",
+  "poolLengthM": "{n} metros",
+  "@poolLengthM": {"placeholders": {"n": {"type": "int"}}},
+  "poolLengthYd": "{n} yardas",
+  "@poolLengthYd": {"placeholders": {"n": {"type": "int"}}},
+  "settingsHomeTile": "Pantalla de Inicio",
+  "settingsHomeTileHint": "Qué se muestra",
+  "homeCustomize": "Personalizar Inicio",
+  "homePartsHint": "Tu rutina de hoy y los accesos rápidos siempre se ven. Elige qué más quieres ver.",
+  "homePartWeek": "Tu semana y racha",
+  "homePartWeekHint": "Los días que entrenaste y tus semanas seguidas.",
+  "homePartNext": "Próximo logro",
+  "homePartNextHint": "La medalla que tienes más cerca.",
+  "homePartGoalsHint": "El avance de hasta dos metas.",
+  "homePartFood": "Comida de hoy",
+  "homePartLastHint": "Un resumen de tu última sesión.",
+  "homePartTip": "Consejo",
+  "homePartTipHint": "Una idea corta para entrenar mejor.",
+  "appColorsHint": "Se aplican a toda la app y siguen el modo claro u oscuro. Los colores del Timer se eligen aparte.",
+  "balanceTitle": "Equilibrio semanal",
+  "balanceHint": "Las series por músculo que suman tus rutinas",
+  "balanceTimes": "Veces por semana",
+  "balanceFromSchedule": "Tomadas de tu Programación. Lo que cambies aquí es una simulación: no la modifica.",
+  "balanceNoSchedule": "No tienes días programados. Indica cuántas veces por semana haces cada rutina.",
+  "balanceResetSchedule": "Volver a mi Programación",
+  "balanceResetZero": "Volver a cero",
+  "balanceLess": "Una vez menos: {name}",
+  "@balanceLess": {"placeholders": {"name": {"type": "String"}}},
+  "balanceMore": "Una vez más: {name}",
+  "@balanceMore": {"placeholders": {"name": {"type": "String"}}},
+  "balanceEmpty": "Crea primero una rutina con ejercicios de fuerza. Aquí verás cuántas series suma cada músculo en la semana.",
+  "balanceNothing": "Agrega al menos una rutina para ver las series de cada músculo.",
+  "balanceSummary": "{count} de {total} músculos llegan a {min} series",
+  "@balanceSummary": {"placeholders": {"count": {"type": "int"}, "total": {"type": "int"}, "min": {"type": "int"}}},
+  "balanceWorkouts": "{count, plural, =1{1 entrenamiento a la semana} other{{count} entrenamientos a la semana}}",
+  "@balanceWorkouts": {"placeholders": {"count": {"type": "int"}}},
+  "balanceHowCounted": "Cada serie suma 1 al músculo principal y 0,5 a los secundarios. La natación y el cardio no cuentan.",
+  "balanceInRange": "En tu rango",
+  "balanceAbove": "+{sets} sobre tu rango",
+  "@balanceAbove": {"placeholders": {"sets": {"type": "String"}}},
+  "balanceBelow": "{sets} por debajo de tu rango",
+  "@balanceBelow": {"placeholders": {"sets": {"type": "String"}}},
+  "balanceMissing": "Sin series en este plan",
+  "balanceUncounted": "Sin contar, porque no tienen músculo asignado: {names}",
+  "@balanceUncounted": {"placeholders": {"names": {"type": "String"}}},
+  "balanceNote": "El rango es una referencia. Puedes pasarlo si quieres priorizar un músculo y te recuperas bien. Son series planeadas: que sean efectivas depende de tu esfuerzo al hacerlas.",
+  "balanceTimesAWeek": "{count} veces a la semana",
+  "@balanceTimesAWeek": {"placeholders": {"count": {"type": "int"}}},
+  "balanceSecondary": "secundario, cuenta la mitad",
+  "balanceShow": "Ver ejercicios",
+  "balanceHide": "Ocultar ejercicios",
+  "exerciseDeleteWarning": "Se borra para siempre. No está en ninguna rutina ni en tu historial.",
+  "exerciseDeleted": "«{name}» eliminado.",
+  "@exerciseDeleted": {"placeholders": {"name": {"type": "String"}}},
+  "exerciseUsageRoutines": "{count, plural, =1{1 rutina} other{{count} rutinas}}",
+  "@exerciseUsageRoutines": {"placeholders": {"count": {"type": "int"}}},
+  "exerciseUsageWorkouts": "{count, plural, =1{1 entrenamiento del historial} other{{count} entrenamientos del historial}}",
+  "@exerciseUsageWorkouts": {"placeholders": {"count": {"type": "int"}}},
+  "exerciseUsageOthers": "{count, plural, =1{1 meta, plan Bilbo o temporizador} other{{count} metas, planes Bilbo o temporizadores}}",
+  "@exerciseUsageOthers": {"placeholders": {"count": {"type": "int"}}},
+  "exerciseReplaceTitle": "Reemplazar y eliminar «{name}»",
+  "@exerciseReplaceTitle": {"placeholders": {"name": {"type": "String"}}},
+  "exerciseReplaceText": "Lo estás usando. Para no perder nada, elige otro ejercicio que se mida igual y ocupará su lugar en:",
+  "exerciseReplaceChoose": "Elegir ejercicio",
+  "exerciseReplacePick": "Reemplazar por…",
+  "exerciseReplaceConfirm": "¿Reemplazar por «{name}»?",
+  "@exerciseReplaceConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "exerciseReplaceResult": "«{from}» se elimina y «{to}» queda en su lugar, con sus pesos y repeticiones. No se puede deshacer. Cambia en:",
+  "@exerciseReplaceResult": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "exerciseReplaceAction": "Reemplazar",
+  "exerciseReplaced": "«{from}» se reemplazó por «{to}».",
+  "@exerciseReplaced": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}}
+}
