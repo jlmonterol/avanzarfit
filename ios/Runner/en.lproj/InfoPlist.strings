@@ -1,0 +1,2 @@
+NSCameraUsageDescription = "To take your profile and progress photos. They stay on this device.";
+NSPhotoLibraryUsageDescription = "To choose your profile and progress photos. They stay on this device.";

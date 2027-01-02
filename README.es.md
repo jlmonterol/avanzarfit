@@ -153,6 +153,16 @@ Sin llave propia, el APK release se firma con la llave de depuración, lo cual s
 
 Nunca subas el almacén de llaves ni `key.properties` al repositorio. Usa siempre la misma llave y el mismo identificador `com.jlavanzarfit.app` en cada actualización; si no, Android no deja instalarla encima de la versión anterior.
 
+### iPhone y iPad (en desarrollo)
+
+Está en la rama `ios` y todavía no hay una versión para instalar. Compilar para iOS exige un Mac con Xcode 26, así que lo hace GitHub: cada vez que se sube esa rama, `.github/workflows/ios.yml` compila la app, la prueba en simuladores de iPhone y iPad, y guarda las capturas en la pestaña **Actions**.
+
+Con un Mac:
+
+```bash
+flutter build ios --release --no-codesign   # comprueba que compila; no se puede instalar sin firma
+```
+
 ## Pruebas y análisis
 
 ```bash

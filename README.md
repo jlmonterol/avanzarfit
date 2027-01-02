@@ -153,6 +153,16 @@ Without a key, the release APK is signed with the debug key, which is fine for p
 
 Never commit the keystore or `key.properties`. Keep the same key and the application id `com.jlavanzarfit.app` for every update, or Android will refuse to install it over the previous version.
 
+### iPhone and iPad (in development)
+
+It lives in the `ios` branch and there is no version to install yet. Building for iOS requires a Mac with Xcode 26, so GitHub does it: every time that branch is pushed, `.github/workflows/ios.yml` builds the app, tests it on iPhone and iPad simulators, and saves the screenshots in the **Actions** tab.
+
+With a Mac:
+
+```bash
+flutter build ios --release --no-codesign   # checks that it compiles; it can't be installed unsigned
+```
+
 ## Tests and analysis
 
 ```bash

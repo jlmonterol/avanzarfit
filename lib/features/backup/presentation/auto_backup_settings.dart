@@ -101,14 +101,15 @@ class _AutoBackupSettingsState extends ConsumerState<AutoBackupSettings> {
           now: ref.watch(clockProvider)(),
           desktop: !ref.read(backupTargetsProvider).supportsCloud,
         ),
-        SwitchListTile(
-          key: const Key('settings.backup.auto'),
-          secondary: const Icon(Icons.autorenew),
-          title: Text(l.backupAuto),
-          subtitle: Text(l.backupAutoHint),
-          value: plan.enabled,
-          onChanged: _busy ? null : (on) => on ? _choose() : auto.turnOff(),
-        ),
+        if (ref.read(backupTargetsProvider).supported)
+          SwitchListTile(
+            key: const Key('settings.backup.auto'),
+            secondary: const Icon(Icons.autorenew),
+            title: Text(l.backupAuto),
+            subtitle: Text(l.backupAutoHint),
+            value: plan.enabled,
+            onChanged: _busy ? null : (on) => on ? _choose() : auto.turnOff(),
+          ),
         if (plan.enabled) ...[
           ListTile(
             key: const Key('settings.backup.target'),

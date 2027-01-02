@@ -2217,7 +2217,7 @@
   "restAlertHint": "Alert you with the screen off?",
   "restAlertAllow": "Allow",
   "settingsRestAlert": "Alert with the screen off",
-  "settingsRestAlertReady": "On: Android will alert you when your rest ends.",
+  "settingsRestAlertReady": "On: your phone will alert you when your rest ends.",
   "settingsRestAlertBlocked": "Notifications or alarms are not allowed yet; without them the alert may be late or never arrive.",
   "settingsHelpTile": "Manual & first steps",
   "settingsHelpTileHint": "Everything, step by step",

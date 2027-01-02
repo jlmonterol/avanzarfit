@@ -1,0 +1,84 @@
+# Versión de iPhone y iPad (en desarrollo). Se ejecuta al subir la rama `ios`,
+# en un Mac de GitHub: nadie del proyecto tiene uno. No firma ni publica nada.
+name: iOS
+
+on:
+  push:
+    branches: [ios]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.50.3
+
+jobs:
+  # Comprueba que compila para un iPhone real. Sin firma no se puede instalar.
+  compilar:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Instalar Flutter
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter --version && xcodebuild -version
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
+      - name: Comprobar el contenido de la app
+        run: |
+          APP=build/ios/iphoneos/Runner.app
+          for f in rest_over.wav rest_over_es.wav rest_over_en.wav es.lproj/InfoPlist.strings en.lproj/InfoPlist.strings; do
+            test -f "$APP/$f" || { echo "::error::Falta $f"; exit 1; }
+          done
+          test "$(plutil -extract CFBundleIdentifier raw "$APP/Info.plist")" = com.jlavanzarfit.app
+          du -sh "$APP"
+
+  # Abre la app en simuladores, prueba lo que depende de iOS y guarda capturas.
+  simulador:
+    runs-on: macos-26
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nombre: iphone-pequeno, modelos: 'iPhone SE (3rd generation)|iPhone 17e|iPhone 16e|iPhone 17' }
+          - { nombre: iphone-grande, modelos: 'iPhone 17 Pro Max|iPhone 16 Pro Max|iPhone 17 Pro' }
+          - { nombre: ipad, modelos: 'iPad (A16)|iPad Air.*|iPad.*' }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Instalar Flutter
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get
+      - name: Encender el simulador
+        env:
+          MODELOS: ${{ matrix.modelos }}
+        run: python3 tool/ios_simulador.py
+      - name: Probar la app
+        env:
+          SHOTS: capturas/${{ matrix.nombre }}
+        run: |
+          flutter drive --driver=test_driver/integration_test.dart \
+            --target=integration_test/app_test.dart -d "$SIMULADOR" 2>&1 | tee registro.txt
+          exit "${PIPESTATUS[0]}"
+      - name: Guardar capturas y registro
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.nombre }}
+          path: |
+            capturas
+            registro.txt
+          if-no-files-found: warn

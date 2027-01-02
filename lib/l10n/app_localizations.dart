@@ -8456,7 +8456,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsRestAlertReady.
   ///
   /// In es, this message translates to:
-  /// **'Activo: Android te avisará al terminar el descanso.'**
+  /// **'Activo: tu teléfono te avisará al terminar el descanso.'**
   String get settingsRestAlertReady;
 
   /// No description provided for @settingsRestAlertBlocked.

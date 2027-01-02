@@ -130,7 +130,7 @@ class AppFeedback {
   }
 
   void _vibrate(Cue cue) {
-    if (kIsWeb || !Platform.isAndroid) return;
+    if (kIsWeb || !(Platform.isAndroid || Platform.isIOS)) return;
     switch (cue) {
       case Cue.tick:
         HapticFeedback.lightImpact();

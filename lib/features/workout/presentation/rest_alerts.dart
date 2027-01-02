@@ -6,7 +6,7 @@ import '../../../core/workout_notification.dart';
 import '../../../l10n/app_localizations.dart';
 import 'rest_timer.dart';
 
-/// Avisos de fin de descanso que da Android mientras la app no está a la
+/// Avisos de fin de descanso que da el teléfono mientras la app no está a la
 /// vista: con la pantalla apagada el sistema duerme la app y sus propios
 /// sonidos no llegarían.
 class RestAlerts {
@@ -25,7 +25,7 @@ class RestAlerts {
 
 final restAlertsProvider = Provider<RestAlerts>((ref) => RestAlerts());
 
-/// Si falta un permiso de Android para avisar a tiempo.
+/// Si falta un permiso para avisar a tiempo.
 final restAlertsBlockedProvider =
     FutureProvider<bool>((ref) => ref.watch(workoutNotifierProvider).restAlertsBlocked());
 

@@ -5343,7 +5343,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsRestAlertReady =>
-      'On: Android will alert you when your rest ends.';
+      'On: your phone will alert you when your rest ends.';
 
   @override
   String get settingsRestAlertBlocked =>

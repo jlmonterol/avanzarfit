@@ -21,10 +21,10 @@ const avatarSize = 512;
 class PhotoPicker {
   const PhotoPicker();
 
-  /// Android usa la app de cámara del teléfono; Windows, la cámara del
+  /// Android e iOS usan la cámara del teléfono; Windows, la cámara del
   /// equipo si tiene una. En Linux solo se eligen archivos.
   Future<bool> hasCamera() async {
-    if (Platform.isAndroid) return true;
+    if (Platform.isAndroid || Platform.isIOS) return true;
     if (!Platform.isWindows) return false;
     try {
       return (await CameraPlatform.instance.availableCameras()).isNotEmpty;

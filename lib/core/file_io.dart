@@ -29,6 +29,10 @@ class Cancelled extends SaveResult {
   const Cancelled();
 }
 
+/// En el celular se comparte y los archivos se eligen con el sistema; la carpeta
+/// de la app no está a la vista.
+final _phone = Platform.isAndroid || Platform.isIOS;
+
 /// Guardar, compartir y abrir archivos. En las pruebas se reemplaza.
 class FileIo {
   const FileIo();
@@ -61,7 +65,7 @@ class FileIo {
       }
       return const Saved();
     } catch (_) {
-      if (Platform.isAndroid) rethrow;
+      if (_phone) rethrow;
       final dir = await getDownloadsDirectory() ?? await getApplicationDocumentsDirectory();
       final path = p.join(dir.path, fileName);
       await File(path).writeAsBytes(bytes);
@@ -69,10 +73,10 @@ class FileIo {
     }
   }
 
-  /// En Android abre el menú de compartir (WhatsApp, correo, Drive…). En
+  /// En Android e iOS abre el menú de compartir (WhatsApp, correo, Drive…). En
   /// computador pide dónde guardar.
   Future<SaveResult> share(String fileName, String text) async {
-    if (!Platform.isAndroid) return save(fileName, text);
+    if (!_phone) return save(fileName, text);
     final result = await SharePlus.instance.share(ShareParams(
       files: [XFile.fromData(utf8.encode(text), mimeType: mimeOf(fileName))],
       fileNameOverrides: [fileName],
@@ -82,7 +86,7 @@ class FileIo {
 
   /// Como [share], con el contenido en bytes (imágenes, Excel).
   Future<SaveResult> shareBytes(String fileName, Uint8List bytes) async {
-    if (!Platform.isAndroid) return saveBytes(fileName, bytes);
+    if (!_phone) return saveBytes(fileName, bytes);
     final result = await SharePlus.instance.share(ShareParams(
       files: [XFile.fromData(bytes, mimeType: mimeOf(fileName))],
       fileNameOverrides: [fileName],

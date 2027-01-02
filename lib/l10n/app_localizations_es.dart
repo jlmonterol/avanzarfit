@@ -5375,7 +5375,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsRestAlertReady =>
-      'Activo: Android te avisará al terminar el descanso.';
+      'Activo: tu teléfono te avisará al terminar el descanso.';
 
   @override
   String get settingsRestAlertBlocked =>

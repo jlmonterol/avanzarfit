@@ -9,7 +9,7 @@ Future<Directory>? _dataDir;
 
 /// Carpeta de los datos de la app (base de datos y fotos).
 ///
-/// En Android, la privada de la app. En Windows y Linux,
+/// En Android e iOS, la privada de la app. En Windows y Linux,
 /// `JLMLSoft/AvanzarFIT`, junto a los otros programas del desarrollador;
 /// la primera vez trae los datos de la carpeta que usaban las versiones
 /// anteriores.

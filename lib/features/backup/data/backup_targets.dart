@@ -22,6 +22,9 @@ class BackupTargetException implements Exception {
 abstract class BackupTargets {
   const BackupTargets();
 
+  /// Si este sistema permite la copia automática. Sin ella queda la manual.
+  bool get supported => true;
+
   /// Se puede elegir un archivo de Google Drive u otra nube.
   bool get supportsCloud;
 
@@ -166,5 +169,30 @@ class AndroidBackupTargets extends BackupTargets {
   Future<void> release(String target) => _channel.invokeMethod('release', {'id': target});
 }
 
-final backupTargetsProvider = Provider<BackupTargets>(
-    (ref) => Platform.isAndroid ? const AndroidBackupTargets() : const FolderBackupTargets());
+/// iOS: por ahora solo la copia manual. Escribir después en la carpeta que eligió
+/// la persona necesita código propio de iOS (marcadores de seguridad).
+class NoBackupTargets extends BackupTargets {
+  const NoBackupTargets();
+
+  @override
+  bool get supported => false;
+  @override
+  bool get supportsCloud => false;
+  @override
+  Future<PickedTarget?> pickFolder(String title) async => null;
+  @override
+  Future<PickedTarget?> pickCloudFile(String fileName) async => null;
+  @override
+  Future<String> write(BackupPlan plan, String fileName, Uint8List bytes) async =>
+      throw const BackupTargetException(BackupFailure.missing);
+  @override
+  Future<void> delete(String id) async {}
+  @override
+  Future<void> release(String target) async {}
+}
+
+final backupTargetsProvider = Provider<BackupTargets>((ref) => Platform.isAndroid
+    ? const AndroidBackupTargets()
+    : Platform.isIOS
+        ? const NoBackupTargets()
+        : const FolderBackupTargets());
