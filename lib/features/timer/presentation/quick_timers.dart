@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/feedback.dart';
 import '../../../core/workout_notification.dart';
+import '../../../core/widgets/edge_color.dart';
 import '../../../core/widgets/keep_screen_on.dart';
 import '../../../core/widgets/rest_picker.dart';
 import '../../../core/widgets/shrink_column.dart';
@@ -138,7 +139,7 @@ class _StopwatchScreenState extends ConsumerState<StopwatchScreen> {
     );
 
     return KeepScreenOn(
-      child: ToneTheme(colors: colors, child: Scaffold(
+      child: EdgeColor(color: colors?.background, child: ToneTheme(colors: colors, child: Scaffold(
         backgroundColor: colors?.background,
         appBar: AppBar(title: Text(l.timerStopwatch), backgroundColor: colors?.background, foregroundColor: colors?.text),
         body: SafeArea(
@@ -176,7 +177,7 @@ class _StopwatchScreenState extends ConsumerState<StopwatchScreen> {
             );
           }),
         ),
-      )),
+      ))),
     );
   }
 }
@@ -541,7 +542,7 @@ class _RestCountdownScreenState extends ConsumerState<RestCountdownScreen> {
       );
     }
 
-    final scaffold = ToneTheme(colors: scheme.isClassic ? null : colors, child: Scaffold(
+    final scaffold = EdgeColor(color: background, child: ToneTheme(colors: scheme.isClassic ? null : colors, child: Scaffold(
       backgroundColor: background,
       appBar: AppBar(
         title: Text(l.timerRestQuick),
@@ -549,7 +550,7 @@ class _RestCountdownScreenState extends ConsumerState<RestCountdownScreen> {
         foregroundColor: scheme.isClassic ? null : colors?.text,
       ),
       body: SafeArea(child: body),
-    ));
+    )));
     return _endsAt == null || _done ? scaffold : KeepScreenOn(child: scaffold);
   }
 }

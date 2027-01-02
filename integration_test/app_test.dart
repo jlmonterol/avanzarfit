@@ -135,6 +135,8 @@ void main() {
       ('nutricion', Routes.toolNutrition),
       ('comida', Routes.food),
       ('manual', Routes.manual),
+      ('manual_copia', Routes.manualSection('ajustes', 'copia')),
+      ('politica', Routes.privacy),
       ('ajustes_entrenamiento', Routes.settingsGroup(SettingsGroup.training)),
       ('ajustes_copia', Routes.settingsGroup(SettingsGroup.backup)),
     ]) {

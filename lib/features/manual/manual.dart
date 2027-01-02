@@ -1,11 +1,13 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../catalog/domain/exercise_search.dart';
 
 /// Un bloque del manual: párrafo, título, lista, tabla, capturas, etc.
-/// `assets/manual/<idioma>.json` sale de la misma fuente que el manual en HTML.
+/// `assets/manual/<idioma>.json` sale de la misma fuente que el manual en HTML;
+/// `<idioma>_ios.json` es la versión de iPhone, que no nombra otras plataformas.
 typedef ManualBlock = Map<String, dynamic>;
 
 class ManualSection {
@@ -41,9 +43,10 @@ class Manual {
   static final _cache = <String, Manual>{};
 
   static Future<Manual> load(String lang) async {
-    if (_cache[lang] case final manual?) return manual;
-    final data = await rootBundle.load('assets/manual/$lang.json');
-    return _cache[lang] = Manual.parse(utf8.decode(Uint8List.sublistView(data)));
+    final name = defaultTargetPlatform == TargetPlatform.iOS ? '${lang}_ios' : lang;
+    if (_cache[name] case final manual?) return manual;
+    final data = await rootBundle.load('assets/manual/$name.json');
+    return _cache[name] = Manual.parse(utf8.decode(Uint8List.sublistView(data)));
   }
 
   factory Manual.parse(String source) => Manual([

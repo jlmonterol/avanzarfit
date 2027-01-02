@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/feedback.dart';
 import '../core/units.dart';
+import '../core/widgets/edge_color.dart';
 import '../data/db/database_provider.dart';
 import '../data/db/enums.dart';
 import '../features/backup/presentation/auto_backup_runner.dart';
@@ -86,10 +87,7 @@ class _AvanzarFitAppState extends ConsumerState<AvanzarFitApp> {
             child: ReminderScheduler(
               child: AutoBackupRunner(
                 child: IntroGate(
-                  child: ColoredBox(
-                    color: Theme.of(context).colorScheme.surface,
-                    child: SafeArea(top: false, child: child!),
-                  ),
+                  child: EdgeBand(child: child!),
                 ),
               ),
             ),

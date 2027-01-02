@@ -27,7 +27,7 @@ void main() {
   Manual manual(String lang) => Manual.parse(File('assets/manual/$lang.json').readAsStringSync());
 
   test('el manual tiene todas sus capturas y enlaces en los dos idiomas', () {
-    for (final lang in ['es', 'en']) {
+    for (final lang in ['es', 'en', 'es_ios', 'en_ios']) {
       final m = manual(lang);
       expect(m.sections, hasLength(15));
       final used = <String>{};
@@ -44,8 +44,11 @@ void main() {
           }
         }
       }
-      final files = {for (final f in Directory('assets/manual/$lang').listSync()) f.uri.pathSegments.last};
-      expect(files, used, reason: lang);
+      final files = {for (final f in Directory('assets/manual/${lang.substring(0, 2)}').listSync()) f.uri.pathSegments.last};
+      // En iPhone sobran las de la copia automática y la del computador.
+      final unused = lang.endsWith('_ios') ? {'copia_donde.webp', 'copia_activa.webp', 'escritorio_inicio.webp'} : <String>{};
+      expect(files.difference(used), unused, reason: lang);
+      expect(files, containsAll(used), reason: lang);
     }
   });
 

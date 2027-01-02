@@ -6,6 +6,7 @@ import '../../../app/router.dart';
 import '../../../core/feedback.dart' show clockProvider;
 import '../../../l10n/app_localizations.dart';
 import '../../backup/data/auto_backup.dart';
+import '../../backup/data/backup_targets.dart';
 import '../../backup/domain/backup_plan.dart';
 import '../../backup/presentation/auto_backup_settings.dart';
 import '../../settings/presentation/settings_screen.dart' show SettingsGroup;
@@ -27,6 +28,7 @@ class HomeBackup extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final failure = plan.failure;
+    final auto = ref.watch(backupTargetsProvider).supported;
     final latest = plan.latest;
     void open() => context.push(Routes.settingsGroup(SettingsGroup.backup));
     return HomeSection(
@@ -59,7 +61,11 @@ class HomeBackup extends ConsumerWidget {
                     FilledButton.tonal(
                       key: const Key('home.backup.open'),
                       onPressed: open,
-                      child: Text(failure == null ? l.backupRemindAction : l.backupFailAction),
+                      child: Text(failure != null
+                          ? l.backupFailAction
+                          : auto
+                              ? l.backupRemindAction
+                              : l.backupExport),
                     ),
                     if (failure == null)
                       TextButton(

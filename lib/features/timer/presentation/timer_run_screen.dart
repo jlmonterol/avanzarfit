@@ -11,6 +11,7 @@ import '../../../app/router.dart';
 import '../../../core/feedback.dart';
 import '../../../core/labels.dart';
 import '../../../core/units.dart';
+import '../../../core/widgets/edge_color.dart';
 import '../../../core/widgets/keep_screen_on.dart';
 import '../../../core/widgets/shrink_column.dart';
 import '../../../data/db/database_provider.dart';
@@ -589,19 +590,20 @@ class _TimerRunScreenState extends ConsumerState<TimerRunScreen> {
       });
     }
 
-    final page = PopScope(
+    final background = _done ? cs.surfaceContainerHighest : colors.background;
+    final page = EdgeColor(color: background, child: PopScope(
       canPop: _done,
       onPopInvokedWithResult: (didPop, _) async {
         if (!didPop) await _stop();
       },
       child: Scaffold(
-        backgroundColor: _done ? cs.surfaceContainerHighest : colors.background,
+        backgroundColor: background,
         body: ToneTheme(
           colors: _done || scheme.isClassic ? null : colors,
           child: SafeArea(child: Center(child: body)),
         ),
       ),
-    );
+    ));
     return _done ? page : KeepScreenOn(child: page);
   }
 

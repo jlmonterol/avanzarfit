@@ -1,5 +1,5 @@
 # Capturas para la App Store, en los tamaños que pide Apple: iPhone mediano con
-# Dynamic Island e iPad de 13". Solo se ejecuta al cambiar la prueba que las hace
+# Dynamic Island e iPad de 13". Se repiten al cambiar la app, la prueba que las hace
 # o este archivo.
 name: Capturas de la App Store
 
@@ -7,6 +7,7 @@ on:
   push:
     branches: [ios]
     paths:
+      - lib/**
       - integration_test/tienda_test.dart
       - .github/workflows/capturas_tienda.yml
   workflow_dispatch:

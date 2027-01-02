@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/widgets/edge_color.dart';
 import '../l10n/app_localizations.dart';
 
 /// Si se muestra el intro al abrir la app. Las pruebas lo apagan.
@@ -73,7 +75,7 @@ class _IntroGateState extends ConsumerState<IntroGate> {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _close,
-              child: const IntroScreen(),
+              child: AnnotatedRegion<SystemUiOverlayStyle>(value: edgeStyle(introBackground), child: const IntroScreen()),
             ),
           ),
         ),

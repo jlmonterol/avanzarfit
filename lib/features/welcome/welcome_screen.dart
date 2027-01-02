@@ -9,6 +9,7 @@ import '../../app/intro.dart';
 import '../../app/router.dart';
 import '../../core/labels.dart';
 import '../../core/units.dart';
+import '../../core/widgets/edge_color.dart';
 import '../../core/widgets/number_field.dart';
 import '../../data/db/database.dart';
 import '../../data/db/database_provider.dart';
@@ -194,9 +195,12 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
       },
       child: Theme(
         data: theme,
-        child: Scaffold(
-          key: const Key('welcome'),
-          body: SafeArea(child: body),
+        child: EdgeColor(
+          color: theme.scaffoldBackgroundColor,
+          child: Scaffold(
+            key: const Key('welcome'),
+            body: SafeArea(child: body),
+          ),
         ),
       ),
     );

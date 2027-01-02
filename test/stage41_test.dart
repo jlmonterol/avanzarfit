@@ -12,21 +12,23 @@ import 'package:material_ui/material_ui.dart';
 import 'helpers.dart';
 
 void main() {
-  test('la política de la app es la misma de la página web', () {
-    String words(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
-    final html = File('docs/privacidad.html').readAsStringSync();
-    for (final lang in ['es', 'en']) {
-      final section = RegExp('<section id="$lang".*?</section>', dotAll: true).firstMatch(html)![0]!;
-      final web = section
-          .replaceFirst(RegExp('<h1>.*?</h1>'), '')
-          .replaceAll(RegExp('</?(strong|a|code)[^>]*>'), '')
-          .replaceAll(RegExp('<[^>]+>'), ' ');
-      final app = privacyPolicy(lang).replaceAll('**', '').replaceAll(RegExp(r'^(## |> |- )', multiLine: true), '');
-      expect(words(app), words(web), reason: lang);
-      expect(app, contains(AppInfo.developer));
-      expect(app, contains(AppInfo.email));
-    }
-  });
+  for (final (ios, page) in [(false, 'privacidad'), (true, 'privacidad-iphone')]) {
+    test('la política de la app es la misma de la página web: $page', () {
+      String words(String s) => s.replaceAll(RegExp(r'\s+'), ' ').trim();
+      final html = File('docs/$page.html').readAsStringSync();
+      for (final lang in ['es', 'en']) {
+        final section = RegExp('<section id="$lang".*?</section>', dotAll: true).firstMatch(html)![0]!;
+        final web = section
+            .replaceFirst(RegExp('<h1>.*?</h1>'), '')
+            .replaceAll(RegExp('</?(strong|a|code)[^>]*>'), '')
+            .replaceAll(RegExp('<[^>]+>'), ' ');
+        final app = privacyPolicy(lang, ios: ios).replaceAll('**', '').replaceAll(RegExp(r'^(## |> |- )', multiLine: true), '');
+        expect(words(app), words(web), reason: lang);
+        expect(app, contains(AppInfo.developer));
+        expect(app, contains(AppInfo.email));
+      }
+    });
+  }
 
   testWidgets('Acerca de abre la política en el idioma de la app', (tester) async {
     final db = await pumpApp(tester, const Size(320, 640));
