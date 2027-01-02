@@ -2218,7 +2218,7 @@
   "restAlertAllow": "Allow",
   "settingsRestAlert": "Alert with the screen off",
   "settingsRestAlertReady": "On: your phone will alert you when your rest ends.",
-  "settingsRestAlertBlocked": "Notifications or alarms are not allowed yet; without them the alert may be late or never arrive.",
+  "settingsRestAlertBlocked": "A permission is missing. Without it, the alert may be late or never arrive.",
   "settingsHelpTile": "Manual & first steps",
   "settingsHelpTileHint": "Everything, step by step",
   "musclesWeekly": "Sets per week",

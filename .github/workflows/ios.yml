@@ -44,6 +44,7 @@ jobs:
 
   # Abre la app en simuladores, prueba lo que depende de iOS y guarda capturas.
   simulador:
+    name: simulador (${{ matrix.nombre }})
     runs-on: macos-26
     timeout-minutes: 75
     strategy:
@@ -66,13 +67,14 @@ jobs:
         env:
           MODELOS: ${{ matrix.modelos }}
         run: python3 tool/ios_simulador.py
+      - name: Compilar para el simulador
+        timeout-minutes: 20
+        run: flutter build ios --simulator --debug --target=integration_test/app_test.dart
       - name: Probar la app
+        timeout-minutes: 45
         env:
           SHOTS: capturas/${{ matrix.nombre }}
-        run: |
-          flutter drive --driver=test_driver/integration_test.dart \
-            --target=integration_test/app_test.dart -d "$SIMULADOR" 2>&1 | tee registro.txt
-          exit "${PIPESTATUS[0]}"
+        run: python3 tool/ios_recorrido.py
       - name: Guardar capturas y registro
         if: always()
         uses: actions/upload-artifact@v7
@@ -80,5 +82,5 @@ jobs:
           name: ${{ matrix.nombre }}
           path: |
             capturas
-            registro.txt
+            registro*.txt
           if-no-files-found: warn

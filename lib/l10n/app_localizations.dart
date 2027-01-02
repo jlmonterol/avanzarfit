@@ -8462,7 +8462,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsRestAlertBlocked.
   ///
   /// In es, this message translates to:
-  /// **'Falta permitir las notificaciones o las alarmas; sin eso, el aviso puede llegar tarde o no llegar.'**
+  /// **'Falta un permiso. Sin él, el aviso puede llegar tarde o no llegar.'**
   String get settingsRestAlertBlocked;
 
   /// No description provided for @settingsHelpTile.

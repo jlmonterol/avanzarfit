@@ -5379,7 +5379,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsRestAlertBlocked =>
-      'Falta permitir las notificaciones o las alarmas; sin eso, el aviso puede llegar tarde o no llegar.';
+      'Falta un permiso. Sin él, el aviso puede llegar tarde o no llegar.';
 
   @override
   String get settingsHelpTile => 'Manual y primeros pasos';

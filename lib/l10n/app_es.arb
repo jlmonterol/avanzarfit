@@ -2613,7 +2613,7 @@
   "restAlertAllow": "Permitir",
   "settingsRestAlert": "Aviso con la pantalla apagada",
   "settingsRestAlertReady": "Activo: tu teléfono te avisará al terminar el descanso.",
-  "settingsRestAlertBlocked": "Falta permitir las notificaciones o las alarmas; sin eso, el aviso puede llegar tarde o no llegar.",
+  "settingsRestAlertBlocked": "Falta un permiso. Sin él, el aviso puede llegar tarde o no llegar.",
   "settingsHelpTile": "Manual y primeros pasos",
   "settingsHelpTileHint": "Todo, paso a paso",
   "musclesWeekly": "Series por semana",

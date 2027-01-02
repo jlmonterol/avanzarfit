@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:avanzarfit/app/router.dart';
+import 'package:avanzarfit/app/theme.dart';
 import 'package:avanzarfit/core/workout_notification.dart';
 import 'package:avanzarfit/features/backup/data/backup_targets.dart';
 import 'package:avanzarfit/features/backup/domain/backup_plan.dart';
@@ -132,6 +133,14 @@ void main() {
     expect(find.text('Tus datos solo están en este equipo.'), findsOneWidget);
     await expectLater(
         const NoBackupTargets().write(const BackupPlan(), 'a.zip', Uint8List(0)), throwsA(isA<BackupTargetException>()));
+  });
+
+  testWidgets('los títulos van a la izquierda, también en iOS', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: buildTheme(Brightness.light, AppColor.values.first).copyWith(platform: TargetPlatform.iOS),
+      home: Scaffold(appBar: AppBar(title: const Text('Rutinas'))),
+    ));
+    expect(tester.getTopLeft(find.text('Rutinas')).dx, 16);
   });
 
   test('el ícono de iOS es cuadrado y sin transparencia', () {

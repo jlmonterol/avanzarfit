@@ -39,6 +39,8 @@ ThemeData buildTheme(Brightness brightness, [AppColor color = AppColor.green]) {
   return ThemeData(
     colorScheme: scheme,
     useMaterial3: true,
+    // iOS los centra solo en algunas pantallas; así quedan todos iguales.
+    appBarTheme: const AppBarTheme(centerTitle: false),
     // Controles cómodos para usar con una mano en el gimnasio.
     visualDensity: VisualDensity.standard,
     materialTapTargetSize: MaterialTapTargetSize.padded,
