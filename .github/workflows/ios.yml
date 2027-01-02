@@ -36,7 +36,7 @@ jobs:
       - name: Comprobar el contenido de la app
         run: |
           APP=build/ios/iphoneos/Runner.app
-          for f in rest_over.wav rest_over_es.wav rest_over_en.wav es.lproj/InfoPlist.strings en.lproj/InfoPlist.strings; do
+          for f in rest_over.wav rest_over_es.wav rest_over_en.wav es.lproj/InfoPlist.strings en.lproj/InfoPlist.strings PrivacyInfo.xcprivacy; do
             test -f "$APP/$f" || { echo "::error::Falta $f"; exit 1; }
           done
           test "$(plutil -extract CFBundleIdentifier raw "$APP/Info.plist")" = com.jlavanzarfit.app

@@ -1,0 +1,62 @@
+# Capturas para la App Store, en los tamaños que pide Apple: iPhone mediano con
+# Dynamic Island e iPad de 13". Solo se ejecuta al cambiar la prueba que las hace
+# o este archivo.
+name: Capturas de la App Store
+
+on:
+  push:
+    branches: [ios]
+    paths:
+      - integration_test/tienda_test.dart
+      - .github/workflows/capturas_tienda.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.50.3
+
+jobs:
+  capturas:
+    name: capturas (${{ matrix.nombre }})
+    runs-on: macos-26
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nombre: iphone, modelos: 'iPhone 17|iPhone 17 Pro|iPhone 18 Pro|iPhone 16 Pro' }
+          - { nombre: ipad, modelos: 'iPad Pro 13-inch.*|iPad Air 13-inch.*' }
+    env:
+      PRUEBA: integration_test/tienda_test.dart
+      SHOTS: capturas/${{ matrix.nombre }}
+      PUERTO_CAPTURAS: '8123'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Instalar Flutter
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get
+      - name: Encender el simulador
+        env:
+          MODELOS: ${{ matrix.modelos }}
+        run: python3 tool/ios_simulador.py
+      - name: Compilar para el simulador
+        timeout-minutes: 20
+        run: flutter build ios --simulator --debug --target="$PRUEBA" --dart-define=CAPTURADOR="http://127.0.0.1:$PUERTO_CAPTURAS"
+      - name: Tomar las capturas
+        timeout-minutes: 45
+        run: python3 tool/ios_recorrido.py
+      - name: Guardar capturas y registro
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: tienda-${{ matrix.nombre }}
+          path: |
+            capturas
+            registro*.txt
+          if-no-files-found: warn

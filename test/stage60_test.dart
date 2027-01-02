@@ -143,6 +143,13 @@ void main() {
     expect(tester.getTopLeft(find.text('Rutinas')).dx, 16);
   });
 
+  test('el manifiesto de privacidad dice que no se recopila nada y va en la app', () {
+    final manifest = File('ios/Runner/PrivacyInfo.xcprivacy').readAsStringSync().replaceAll(RegExp(r'\s'), '');
+    expect(manifest, contains('<key>NSPrivacyTracking</key><false/>'));
+    expect(manifest, contains('<key>NSPrivacyCollectedDataTypes</key><array/>'));
+    expect(File('ios/Runner.xcodeproj/project.pbxproj').readAsStringSync(), contains('PrivacyInfo.xcprivacy in Resources'));
+  });
+
   test('el ícono de iOS es cuadrado y sin transparencia', () {
     final png = File('ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon.png').readAsBytesSync();
     final header = ByteData.sublistView(png, 16, 26);

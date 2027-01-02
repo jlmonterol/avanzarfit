@@ -20,6 +20,7 @@
 		A1F17000000000000000002B /* rest_over_es.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1F17000000000000000002F /* rest_over_es.wav */; };
 		A1F17000000000000000003B /* rest_over_en.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1F17000000000000000003F /* rest_over_en.wav */; };
 		A1F17000000000000000004B /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1F17000000000000000004F /* InfoPlist.strings */; };
+		A1F17000000000000000007B /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1F17000000000000000007F /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -68,6 +69,7 @@
 		A1F17000000000000000003F /* rest_over_en.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = rest_over_en.wav; sourceTree = "<group>"; };
 		A1F17000000000000000005F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A1F17000000000000000006F /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		A1F17000000000000000007F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -132,6 +134,7 @@
 				A1F17000000000000000002F /* rest_over_es.wav */,
 				A1F17000000000000000003F /* rest_over_en.wav */,
 				A1F17000000000000000004F /* InfoPlist.strings */,
+				A1F17000000000000000007F /* PrivacyInfo.xcprivacy */,
 				1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */,
 				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
@@ -247,6 +250,7 @@
 				A1F17000000000000000002B /* rest_over_es.wav in Resources */,
 				A1F17000000000000000003B /* rest_over_en.wav in Resources */,
 				A1F17000000000000000004B /* InfoPlist.strings in Resources */,
+				A1F17000000000000000007B /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
